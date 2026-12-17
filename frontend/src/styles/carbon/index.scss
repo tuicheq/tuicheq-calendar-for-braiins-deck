@@ -1,0 +1,126 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:list';
+@use 'sass:string';
+
+// Configure Carbon
+@use '@carbon/react/scss/config' with (
+    $prefix: 'cds',
+    /// If true, includes font face mixins in `_css--font-face.scss` depending on the `css--plex` feature flag
+    $css--font-face: false,
+    /// If true, include reset CSS
+    $css--reset: true,
+    /// If true, include default type
+    $css--default-type: true
+);
+@use '@carbon/react/scss/utilities/convert' as *;
+
+// Braiins Sans has no Han glyphs.
+// A system's own CJK face draws them where one matches,
+// so the bundled Noto Sans SC (last) is fetched only where none does.
+$-cjk: "'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'System CJK SC', 'Noto Sans SC Variable'";
+
+// Forward some globally used Carbon utilities
+@forward '@carbon/react/scss/type' with (
+    $font-families: (
+        'sans': string.unquote("'BraiinsSans', #{$-cjk}, sans-serif, serif"),
+        'mono': string.unquote("'IBM Plex Mono', 'Menlo', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', monospace"),
+        'sans-condensed': string.unquote("'BraiinsSans_Regular', #{$-cjk}, sans-serif, serif"),
+        'sans-hebrew': string.unquote("'BraiinsSans_Regular', #{$-cjk}, sans-serif, serif"),
+        'serif': string.unquote("'BraiinsSans_Regular', #{$-cjk}, sans-serif, serif"),
+    )
+);
+@forward '@carbon/react/scss/breakpoint';
+@forward '@carbon/react/scss/utilities/convert';
+@forward '@carbon/react/scss/utilities/z-index';
+
+// Local imports
+@use './colors' as *;
+
+// Forward local imports
+@forward './colors';
+@forward './tokens';
+@forward './vars-css-to-sass';
+
+/// Because those fucking geniuses just removed the export
+/// without exporting it elsewhere, we to copy the function here.
+/// Copyright IBM Corp., Carbon Design System, licensed under Apache-2.0.
+@function mini-units($count) {
+    @return 0.5rem * $count;
+}
+
+$scrollbar-bg: var(--scrollbar-bg);
+$scrollbar-fg: var(--scrollbar-fg);
+
+$scrollbar-bg-hover: var(--scrollbar-bg-hover);
+$scrollbar-fg-hover: var(--scrollbar-fg-hover);
+
+$table-header-bg-color: var(--table-header-bg-color);
+$table-header-text-color: var(--table-header-text-color);
+
+$shell-border-color: var(--shell-border-color);
+
+//
+// Themes mixins
+//
+
+@mixin onDark {
+    :global(.br-theme-dark) {
+        @content;
+    }
+    :global(.br-theme-auto) {
+        @media (prefers-color-scheme: dark) {
+            @content;
+        }
+    }
+    :global(.br-theme-inverse) {
+        @media (prefers-color-scheme: light), not all and (prefers-color-scheme: dark) {
+            @content;
+        }
+    }
+}
+
+@mixin onLight {
+    :global(.br-theme-light) {
+        @content;
+    }
+    :global(.br-theme-auto) {
+        @media (prefers-color-scheme: light), not all and (prefers-color-scheme: dark) {
+            @content;
+        }
+    }
+    :global(.br-theme-inverse) {
+        @media (prefers-color-scheme: dark) {
+            @content;
+        }
+    }
+}
+
+/// Mixes a color with transparency
+/// @link https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix#adding_transparency
+/// @param {Color} $colour - The color to mix with transparency (can be a color value, variable or CSS custom property)
+/// @param {Percentage} $amount - The percentage of the original color to keep (0-100%)
+/// @return {Color} The resulting color with transparency
+@function opacify-color($colour, $amount) {
+    @return color-mix(in srgb, $colour $amount, transparent);
+}

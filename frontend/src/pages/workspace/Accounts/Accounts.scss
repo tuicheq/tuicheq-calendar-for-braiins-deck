@@ -1,0 +1,97 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+
+.root {
+    max-width: to-rem(1280px);
+}
+
+//
+// Header
+//
+
+.header {
+    composes: horizontal justified from 'styles/layout.scss';
+    margin-block-end: mini-units(3);
+
+    container-type: inline-size;
+    width: 100%;
+
+    @media (width <= 600px) {
+        flex-flow: column nowrap;
+        justify-content: start;
+        row-gap: mini-units(2);
+
+        .headerControls {
+            justify-content: start;
+            flex-flow: row wrap;
+        }
+    }
+}
+
+.headerLeft {
+    position: relative;
+}
+.title {
+    composes: heading-06 from 'styles/carbon/typography.scss';
+}
+.subtitle {
+    margin-top: mini-units(2);
+    color: $text-secondary;
+}
+
+.headerControls {
+    composes: flex horizontal center endJustified from 'styles/layout.scss';
+    position: relative;
+    gap: mini-units(2);
+}
+
+// The widgets a delete will unbind.
+.affectedWidgets {
+    margin-block-start: mini-units(2);
+    padding-inline-start: mini-units(3);
+    list-style: disc;
+}
+
+//
+// Main
+//
+
+.main {
+    position: relative;
+    background-color: $layer-01;
+}
+
+.emptyViewWrapper {
+    composes: vertical center from 'styles/layout.scss';
+    padding-block: mini-units(8);
+    padding-inline: mini-units(4);
+
+    .placeholderTable {
+        width: 100%;
+        max-width: to-rem(862px);
+    }
+
+    .heading {
+        @include type-style(heading-04);
+        margin-block: mini-units(4) mini-units(3);
+    }
+}

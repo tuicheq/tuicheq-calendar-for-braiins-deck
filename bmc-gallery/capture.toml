@@ -1,0 +1,717 @@
+# Shots a change to the overlays has to survive, with `capture.json` beside them
+# for a loop to read. Where they land is the recipe's to say — `just
+# gallery::capture` passes an `--out` under the repo's scratch dir.
+size = "1280x720"
+sheet = "sheet.png"
+report = "capture.json"
+settle = true
+
+# A device without languages, as one without the i18n marker;
+# the shots of the language switch opt into a language of their own.
+[globals]
+Language = "und"
+
+[[shot]]
+name = "status-overlay-stale"
+scene = "bmc_gallery::status_overlay::Status Overlay"
+frames = 4
+
+[shot.knobs]
+Variant = "Stale (age)"
+"Last refresh age (s)" = 120
+"Round face" = false
+
+# The round face masks the stage to its inscribed circle and paints a bezel over
+# it — the one stage the kit draws chrome of its own on.
+[[shot]]
+name = "status-overlay-round"
+scene = "bmc_gallery::status_overlay::Status Overlay"
+frames = 4
+
+[shot.knobs]
+Variant = "Stale (age)"
+"Last refresh age (s)" = 120
+"Round face" = true
+
+[[shot]]
+name = "status-overlay-error-round"
+scene = "bmc_gallery::status_overlay::Status Overlay"
+frames = 4
+
+[shot.knobs]
+Variant = "Error (reason)"
+"Error reason" = "Unsupported image"
+"Round face" = true
+
+# The right-hand square is the point: it is drawn after two shadows,
+# and a `drop_shadow` that hands the frame's target back wrongly
+# strands it on the window instead of the stage.
+[[shot]]
+name = "drop-shadow"
+scene = "bmc_gallery::canvas_drop_shadow::Shapes"
+frames = 4
+
+[shot.knobs]
+"Offset X" = 6
+"Offset Y" = 6
+Blur = 8
+"Shadow alpha" = 0.6
+
+# The width is the point: the one stage sized from its content on both axes,
+# so a device-wide render here is a tag column adrift in 1280 pixels.
+[[shot]]
+name = "auto-sized-stage"
+scene = "bmc_gallery::fleet::Status Tags"
+frames = 4
+
+[[shot]]
+name = "ticker-single-closed-market"
+scene = "bmc_gallery::ticker::Ticker Single"
+frames = 4
+
+[shot.knobs]
+"Market open" = false
+
+[[shot]]
+name = "ticker-single-candlestick-open-rising"
+scene = "bmc_gallery::ticker::Ticker Single"
+frames = 4
+
+[shot.knobs]
+"Market open" = true
+View = "Candlestick"
+Trend = "Rising"
+
+[[shot]]
+name = "ticker-single-candlestick-closed-falling"
+scene = "bmc_gallery::ticker::Ticker Single"
+frames = 4
+
+[shot.knobs]
+"Market open" = false
+View = "Candlestick"
+Trend = "Falling"
+
+[[shot]]
+name = "ticker-list-mixed-trends"
+scene = "bmc_gallery::ticker_list::Healthy"
+frames = 4
+
+# The two shots straddle the 92 px cutoff:
+# below it the headline comes from the cache,
+# above it femtovg path-renders the run instead.
+[[shot]]
+name = "glyph-cache-text"
+scene = "bmc_gallery::canvas_text::Glyph Cache"
+frames = 4
+
+[shot.knobs]
+"Headline size" = 40
+
+[[shot]]
+name = "glyph-cache-text-oversized"
+scene = "bmc_gallery::canvas_text::Glyph Cache"
+frames = 4
+
+[shot.knobs]
+"Headline size" = 100
+
+# The corner status shared by the offline chip and the mining-status pickaxe.
+[[shot]]
+name = "offline-mining-tuning"
+scene = "bmc_gallery::overlays::Offline"
+frames = 2
+
+[shot.knobs]
+Offline = false
+Mining = "Tuning"
+
+[[shot]]
+name = "offline-mining-ok"
+scene = "bmc_gallery::overlays::Offline"
+frames = 2
+
+[shot.knobs]
+Offline = false
+Mining = "Ok"
+
+[[shot]]
+name = "offline-mining-low"
+scene = "bmc_gallery::overlays::Offline"
+frames = 2
+
+[shot.knobs]
+Offline = false
+Mining = "Low"
+
+[[shot]]
+name = "offline-chip-over-tuning"
+scene = "bmc_gallery::overlays::Offline"
+frames = 2
+
+[shot.knobs]
+Offline = true
+Mining = "Tuning"
+
+# The device-info screens a BMM101 shows over its cable, and the setup-AP
+# screens beside them, at the product's own 480x320 panel. The `Screen` knob
+# stages one card; the size leaves room for the card's heading and caption.
+[[shot]]
+name = "device-info-bmm101-setup-start-cable"
+scene = "bmc_gallery::overlays::device_info_bmm101::Device Info"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "SetupStart (cable)"
+
+[[shot]]
+name = "device-info-bmm101-setup-start-ap"
+scene = "bmc_gallery::overlays::device_info_bmm101::Device Info"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "SetupStart"
+
+[[shot]]
+name = "device-info-bmm101-ap-pending"
+scene = "bmc_gallery::overlays::device_info_bmm101::Device Info"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "SetupStart (AP pending)"
+
+[[shot]]
+name = "device-info-bmm101-turning-ap-off"
+scene = "bmc_gallery::overlays::device_info_bmm101::Device Info"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "TurningApOff"
+
+[[shot]]
+name = "device-info-bmm101-connecting-cable"
+scene = "bmc_gallery::overlays::device_info_bmm101::Device Info"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "SetupConnecting (cable)"
+
+[[shot]]
+name = "device-info-bmm101-connect-info"
+scene = "bmc_gallery::overlays::device_info_bmm101::Device Info"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "SetupConnectInfo"
+
+[[shot]]
+name = "device-info-bmm101-failed-cable"
+scene = "bmc_gallery::overlays::device_info_bmm101::Device Info"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "Failed (cable)"
+
+# A board with no Wi-Fi to offer asks for the cable instead of a setup network.
+[[shot]]
+name = "device-info-bmm100-cable-only"
+scene = "bmc_gallery::overlays::device_info_bmm100::Device Info"
+size = "480x400"
+frames = 2
+
+[shot.knobs]
+Screen = "SetupStart (AP pending)"
+
+# The Deck's setup-start screen, which none of the above may change.
+[[shot]]
+name = "device-info-bmc100-setup-start"
+scene = "bmc_gallery::overlays::device_info_bmc100::Device Info"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "SetupStart"
+
+# The setup-start screens with the language switch, on a device speaking British English:
+# in the Deck's corner, and after the BMM101's text column.
+[[shot]]
+name = "device-info-bmc100-setup-start-languages"
+scene = "bmc_gallery::overlays::device_info_bmc100::Device Info"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "SetupStart"
+
+[shot.globals]
+Language = "en-GB"
+
+# The Wi-Fi setup on the Deck, one shot per state.
+[[shot]]
+name = "wifi-setup-bmc100-networks"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Networks"
+
+[[shot]]
+name = "wifi-setup-bmc100-last-page"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Networks"
+Page = 3
+
+[[shot]]
+name = "wifi-setup-bmc100-one-page"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "One page"
+
+[[shot]]
+name = "wifi-setup-bmc100-refreshing"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Refreshing"
+
+[[shot]]
+name = "wifi-setup-bmc100-nothing-found"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Nothing found"
+
+[[shot]]
+name = "wifi-setup-bmc100-browser"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Browser"
+
+[[shot]]
+name = "wifi-setup-bmc100-client-joined"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Client joined"
+
+[[shot]]
+name = "wifi-setup-bmc100-ap-pending"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "AP pending"
+
+[[shot]]
+name = "wifi-setup-bmc100-languages"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Networks"
+
+[shot.globals]
+Language = "en-GB"
+
+[[shot]]
+name = "wifi-setup-bmc100-reconfigure"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Networks"
+"Wi-Fi reconfiguration" = true
+
+[[shot]]
+name = "wifi-setup-bmc100-reconfigure-browser"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Browser"
+"Wi-Fi reconfiguration" = true
+
+[[shot]]
+name = "wifi-setup-bmc100-password"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 3
+
+[shot.knobs]
+Screen = "Password"
+
+[[shot]]
+name = "wifi-setup-bmc100-other-network"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Other network"
+
+[[shot]]
+name = "wifi-setup-bmc100-network-name"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 3
+
+[shot.knobs]
+Screen = "Network name"
+
+[[shot]]
+name = "wifi-setup-bmc100-ready-to-connect"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Ready to connect"
+
+[[shot]]
+name = "wifi-setup-bmc100-open-network"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Open network"
+
+[[shot]]
+name = "wifi-setup-bmc100-security"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Security"
+
+[[shot]]
+name = "wifi-setup-bmc100-connecting"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Connecting"
+
+[[shot]]
+name = "wifi-setup-bmc100-join-failed"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Join failed"
+
+[[shot]]
+name = "wifi-setup-bmc100-busy"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Busy"
+
+[[shot]]
+name = "wifi-setup-bmc100-network-gone"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Network gone"
+
+[[shot]]
+name = "wifi-setup-bmc100-no-password"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "No password"
+
+[[shot]]
+name = "wifi-setup-bmc100-setup-ended"
+scene = "bmc_gallery::overlays::wifi_setup_bmc100::Wi-Fi Setup"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Setup ended"
+
+# The same on the BMM101, which adds the cable.
+[[shot]]
+name = "wifi-setup-bmm101-networks"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "Networks"
+
+[[shot]]
+name = "wifi-setup-bmm101-browser"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "Browser"
+
+[[shot]]
+name = "wifi-setup-bmm101-client-joined"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "Client joined"
+
+[[shot]]
+name = "wifi-setup-bmm101-ap-pending"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "AP pending"
+
+[[shot]]
+name = "wifi-setup-bmm101-over-the-cable"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "Over the cable"
+
+[[shot]]
+name = "wifi-setup-bmm101-languages"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "Networks"
+
+[shot.globals]
+Language = "en-GB"
+
+[[shot]]
+name = "wifi-setup-bmm101-password"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 3
+
+[shot.knobs]
+Screen = "Password"
+
+[[shot]]
+name = "wifi-setup-bmm101-other-network"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "Other network"
+
+[[shot]]
+name = "wifi-setup-bmm101-ready-to-connect"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "Ready to connect"
+
+[[shot]]
+name = "wifi-setup-bmm101-open-network"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "Open network"
+
+[[shot]]
+name = "wifi-setup-bmm101-security"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "Security"
+
+[[shot]]
+name = "wifi-setup-bmm101-connecting"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "Connecting"
+
+[[shot]]
+name = "wifi-setup-bmm101-join-failed"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "Join failed"
+
+[[shot]]
+name = "wifi-setup-bmm101-busy"
+scene = "bmc_gallery::overlays::wifi_setup_bmm101::Wi-Fi Setup"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "Busy"
+
+[[shot]]
+name = "device-info-bmm101-setup-start-ap-languages"
+scene = "bmc_gallery::overlays::device_info_bmm101::Device Info"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "SetupStart"
+
+[shot.globals]
+Language = "en-GB"
+
+# A set-up device redoing its Wi-Fi: the eyebrow names the reconfiguration,
+# and a miner switching to its cable says so rather than claiming a setup.
+[[shot]]
+name = "device-info-bmc100-reconfigure-connecting"
+scene = "bmc_gallery::overlays::device_info_bmc100::Device Info"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "SetupConnecting"
+"Wi-Fi reconfiguration" = true
+
+[[shot]]
+name = "device-info-bmm101-reconfigure-turning-ap-off"
+scene = "bmc_gallery::overlays::device_info_bmm101::Device Info"
+size = "640x480"
+frames = 2
+
+[shot.knobs]
+Screen = "TurningApOff"
+"Wi-Fi reconfiguration" = true
+
+# The Deck's connect screen, whose corner hint is one sentence with a bold gesture
+# that each language places where its grammar wants it.
+[[shot]]
+name = "device-info-bmc100-success"
+scene = "bmc_gallery::overlays::device_info_bmc100::Device Info"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Success"
+
+[shot.globals]
+Language = "en-GB"
+
+[[shot]]
+name = "device-info-bmc100-success-zh"
+scene = "bmc_gallery::overlays::device_info_bmc100::Device Info"
+size = "1400x640"
+frames = 2
+
+[shot.knobs]
+Screen = "Success"
+
+[shot.globals]
+Language = "zh"
+
+# Each scene stages every state of its overlay, the tray's declined restart among them.
+[[shot]]
+name = "settings-tray-bmc100"
+scene = "bmc_gallery::overlays::settings_tray_bmc100::Settings Tray"
+frames = 2
+
+[[shot]]
+name = "settings-tray-bmm101"
+scene = "bmc_gallery::overlays::settings_tray_bmm101::Settings Tray"
+frames = 2
+
+[[shot]]
+name = "settings-tray-bfm100"
+scene = "bmc_gallery::overlays::settings_tray_bfm100::Settings Tray"
+frames = 2
+
+[[shot]]
+name = "alarm"
+scene = "bmc_gallery::overlays::Alarm"
+frames = 2
+
+[[shot]]
+name = "upgrade-bmc100"
+scene = "bmc_gallery::overlays::upgrade_bmc100::Upgrade Progress"
+frames = 2
+
+[[shot]]
+name = "upgrade-bmm100"
+scene = "bmc_gallery::overlays::upgrade_bmm100::Upgrade Progress"
+frames = 2
+
+[[shot]]
+name = "upgrade-bmm101"
+scene = "bmc_gallery::overlays::upgrade_bmm101::Upgrade Progress"
+frames = 2
+
+[[shot]]
+name = "stopped-widget"
+scene = "bmc_gallery::notification::Stopped Widget"
+frames = 2
+
+# Every overflow mode cutting an over-wide value, then the same boxes roomy enough
+# that a single line fits and must look exactly as if it had wrapped.
+[[shot]]
+name = "text-overflow-narrow"
+scene = "bmc_gallery::text_overflow::Examples"
+frames = 2
+
+[shot.knobs]
+"Box width" = 120
+
+[[shot]]
+name = "text-overflow-wide"
+scene = "bmc_gallery::text_overflow::Examples"
+frames = 2
+
+[shot.knobs]
+"Box width" = 360

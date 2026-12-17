@@ -1,0 +1,349 @@
+{
+  "$schema": "../../bmc-widget-manifest/manifest.schema.json",
+  "uid": "550e8400-e29b-41d4-a716-446655440300",
+  "version": "0.1.0",
+  "name": "Params Demo",
+  "subname": "Param showcase",
+  "description": "Read-back exemplar for every ParamKind variant + the structural-flag matrix",
+  "author": {
+    "name": "Braiins Forge",
+    "url": "https://braiinsforge.com"
+  },
+  "binary": "bin/params-demo",
+  "icon": "assets/icon.svg",
+  "category": "utility",
+  "settings": [],
+  "supported_viewports": [
+    {
+      "type": "rectangular",
+      "min_width": 317,
+      "max_width": 1280,
+      "min_height": 238,
+      "max_height": 480
+    }
+  ],
+  "params": {
+    "free_string": {
+      "name": "Free-form string",
+      "description": "String with no enum or format constraint",
+      "type": "string",
+      "default_value": "Hello, params"
+    },
+    "string_enum": {
+      "name": "String enum",
+      "description": "String with a closed enum_values set, offered as a radio group",
+      "type": "string",
+      "default_value": "violet",
+      "enum_values": [
+        {
+          "value": "violet",
+          "label": "Violet"
+        },
+        {
+          "value": "green",
+          "label": "Green"
+        },
+        {
+          "value": "amber",
+          "label": "Amber"
+        }
+      ],
+      "enum_control": "radio"
+    },
+    "string_uri": {
+      "name": "URI string",
+      "description": "String with format: \"uri\" structural hint",
+      "type": "string",
+      "format": "uri",
+      "default_value": "https://braiins.com"
+    },
+    "string_date": {
+      "name": "Date string",
+      "description": "String with format: \"date\" structural hint",
+      "type": "string",
+      "format": "date",
+      "default_value": "2026-01-01"
+    },
+    "integer_range": {
+      "name": "Integer with bounds",
+      "description": "Integer with min / max / step constraints and a unit",
+      "type": "integer",
+      "min": 1,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default_value": 25
+    },
+    "integer_enum": {
+      "name": "Integer enum",
+      "description": "Integer with a closed enum_values set, offered as a radio group",
+      "type": "integer",
+      "default_value": 2,
+      "enum_values": [
+        {
+          "value": 1,
+          "label": "One"
+        },
+        {
+          "value": 2,
+          "label": "Two"
+        },
+        {
+          "value": 3,
+          "label": "Three"
+        },
+        {
+          "value": 4,
+          "label": "Four"
+        }
+      ],
+      "enum_control": "radio"
+    },
+    "double_range": {
+      "name": "Double with bounds",
+      "description": "Double with min / max / step constraints",
+      "type": "double",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05,
+      "default_value": 0.5
+    },
+    "double_enum": {
+      "name": "Double enum",
+      "description": "Double with a closed enum_values set",
+      "type": "double",
+      "default_value": 2.2,
+      "enum_values": [
+        {
+          "value": 1.0,
+          "label": "Linear"
+        },
+        {
+          "value": 1.8,
+          "label": "Mac"
+        },
+        {
+          "value": 2.2,
+          "label": "sRGB"
+        }
+      ]
+    },
+    "boolean_flag": {
+      "name": "Boolean",
+      "description": "Plain on/off toggle",
+      "type": "boolean",
+      "default_value": true
+    },
+    "tz": {
+      "name": "Timezone",
+      "description": "IANA timezone identifier",
+      "type": "timezone",
+      "default_value": "Europe/Prague"
+    },
+    "optional_string": {
+      "name": "Optional string",
+      "description": "Optional with no default — exercises null-on-wire for the String variant",
+      "type": "string",
+      "optional": true
+    },
+    "optional_integer": {
+      "name": "Optional integer",
+      "description": "Optional with no default — exercises null-on-wire for the Integer variant",
+      "type": "integer",
+      "optional": true
+    },
+    "optional_double": {
+      "name": "Optional double",
+      "description": "Optional with no default and a unit — exercises null-on-wire for the Double variant",
+      "type": "double",
+      "unit": "s",
+      "optional": true
+    },
+    "optional_boolean": {
+      "name": "Optional boolean",
+      "description": "Optional with no default — exercises null-on-wire for the Boolean variant",
+      "type": "boolean",
+      "optional": true
+    },
+    "string_list": {
+      "name": "String list",
+      "description": "List of free-form strings of 1 to 10 characters, none repeated",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "placeholder": "e.g. BTC or AAPL",
+        "min_length": 1,
+        "max_length": 10
+      },
+      "max_items": 5,
+      "unique_items": true,
+      "default_value": [
+        "BTC",
+        "ETH"
+      ]
+    },
+    "integer_list": {
+      "name": "Integer list",
+      "description": "List of integers, each bounded by the item's min / max",
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "min": 0,
+        "max": 100,
+        "default_value": 50
+      },
+      "max_items": 5,
+      "default_value": [
+        10,
+        20,
+        30
+      ]
+    },
+    "double_list": {
+      "name": "Double list",
+      "description": "List of doubles; min_items keeps at least one",
+      "type": "array",
+      "items": {
+        "type": "double",
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.05
+      },
+      "min_items": 1,
+      "max_items": 4,
+      "default_value": [
+        0.25,
+        0.75
+      ]
+    },
+    "boolean_list": {
+      "name": "Boolean list",
+      "description": "List of on/off toggles",
+      "type": "array",
+      "items": {
+        "type": "boolean",
+        "default_value": true
+      },
+      "max_items": 3,
+      "default_value": [
+        true,
+        false
+      ]
+    },
+    "tz_list": {
+      "name": "Timezone list",
+      "description": "List of IANA timezone identifiers",
+      "type": "array",
+      "items": {
+        "type": "timezone",
+        "default_value": "Europe/Prague"
+      },
+      "max_items": 3,
+      "default_value": [
+        "Europe/Prague",
+        "Asia/Tokyo"
+      ]
+    },
+    "enum_list": {
+      "name": "Enum list",
+      "description": "List whose items come from a closed enum_values set",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "default_value": "violet",
+        "enum_values": [
+          {
+            "value": "violet",
+            "label": "Violet"
+          },
+          {
+            "value": "green",
+            "label": "Green"
+          },
+          {
+            "value": "amber",
+            "label": "Amber"
+          }
+        ]
+      },
+      "min_items": 1,
+      "max_items": 3,
+      "default_value": [
+        "green",
+        "amber"
+      ]
+    },
+    "links": {
+      "name": "Links",
+      "description": "List of object rows, unique by label: a label, an optional URL and an enum tone offered as a radio group",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "fields": {
+          "label": {
+            "name": "Label",
+            "description": "Text shown for the link",
+            "type": "string"
+          },
+          "url": {
+            "name": "URL",
+            "description": "Leave empty to show the label as plain text",
+            "type": "string",
+            "format": "uri",
+            "optional": true
+          },
+          "tone": {
+            "name": "Tone",
+            "type": "string",
+            "default_value": "info",
+            "enum_values": [
+              {
+                "value": "info",
+                "label": "Info"
+              },
+              {
+                "value": "warning",
+                "label": "Warning"
+              }
+            ],
+            "enum_control": "radio"
+          }
+        }
+      },
+      "max_items": 4,
+      "unique_items": [
+        "label"
+      ],
+      "default_value": [
+        {
+          "label": "Braiins",
+          "url": "https://braiins.com",
+          "tone": "info"
+        }
+      ]
+    }
+  },
+  "credentials": {
+    "pool": {
+      "type": "braiins-pool",
+      "label": "Pool account",
+      "description": "Egress-pinned type — its secret may only be sent to api.braiins.com",
+      "required": true
+    },
+    "pool_backup": {
+      "type": "braiins-pool",
+      "label": "Backup pool account",
+      "description": "A second slot of one type — a widget may hold more than one account of it"
+    },
+    "weather": {
+      "type": "generic-token",
+      "label": "Weather service",
+      "description": "Single-token type, no egress pin"
+    },
+    "media": {
+      "type": "generic-userpass",
+      "label": "Media server",
+      "description": "Two-field type — exercises more than one placeholder per slot"
+    }
+  }
+}

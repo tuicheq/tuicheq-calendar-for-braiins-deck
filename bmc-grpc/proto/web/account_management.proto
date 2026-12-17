@@ -1,0 +1,70 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+// Copyright (C) 2026  Braiins Forge s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+syntax = "proto3";
+
+package braiins.bmc.web;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+
+// A saved account — a typed instance of a credential type.
+// Secret field values are write-only: set via UpsertAccount.
+message Account {
+  string id = 1;
+  // Credential-type id (e.g. "braiins-pool").
+  string type_id = 2;
+  string name = 3;
+  google.protobuf.Timestamp created_at = 4;
+  // Widget instances currently bound to this account.
+  repeated string connected_widgets = 5;
+  // Hosts this account's secret may be sent to; empty means unrestricted.
+  // Only accepted for types without an egress pin of their own.
+  repeated string allow_hosts = 6;
+}
+
+message GetAllAccountsResponse {
+  repeated Account accounts = 1;
+}
+
+message UpsertAccountRequest {
+  // Empty to create; an existing account id to update.
+  string id = 1;
+  // Required on create; ignored on update.
+  string type_id = 2;
+  string name = 3;
+  // Secret values keyed by the credential type's field key.
+  // On update, leave empty to keep the stored values.
+  map<string, string> field_values = 4;
+  // Replaces the stored list (see Account.allow_hosts).
+  // Refused for a type carrying its own egress pin.
+  repeated string allow_hosts = 5;
+}
+
+service AccountManagementService {
+  // List saved accounts (without secret values).
+  rpc GetAllAccounts(google.protobuf.Empty) returns (GetAllAccountsResponse);
+  // Create (empty id) or update an account. Returns the account id.
+  rpc UpsertAccount(UpsertAccountRequest) returns (google.protobuf.StringValue);
+  // Delete an account by id.
+  rpc RemoveAccount(google.protobuf.StringValue) returns (google.protobuf.Empty);
+}

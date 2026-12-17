@@ -1,0 +1,342 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+// Copyright (C) 2026  Braiins Forge s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+syntax = "proto3";
+
+package braiins.bmc.web;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/wrappers.proto";
+import "web/field_schema.proto";
+
+message Scene {
+  string id = 1;
+  bool enabled = 2;
+  // optional, empty value means - use default cycle duration, minimum 1
+  optional uint32 cycle_duration_sec = 3;
+  oneof kind {
+    Fullscreen fullscreen = 4;
+    Combined combined = 5;
+  }
+
+  message Fullscreen {
+    Widget widget = 1;
+  }
+
+  message Combined {
+    repeated Widget widgets = 1;
+  }
+}
+
+message GetScenesResponse {
+  // sorted by position, asc
+  repeated Scene scenes = 1;
+  // Widgets running across enabled scenes and any scene admitted for preview.
+  uint32 running_widget_count = 2;
+  // Device-wide cap on running widgets, including widgets admitted for preview.
+  uint32 max_running_widget_count = 3;
+}
+
+message AddFullscreenSceneRequest {
+  WidgetConfig config = 1;
+}
+
+message UpdateSceneRequest {
+  string id = 1;
+  bool enabled = 2;
+  // optional, empty value means - use default cycle duration, minimum 1
+  optional uint32 cycle_duration_sec = 3;
+}
+
+message MoveSceneRequest {
+  string id = 1;
+  // zero based
+  uint32 index = 2;
+}
+
+message SceneResponse {
+  Scene scene = 1;
+  // Widgets running across enabled scenes and any scene admitted for preview.
+  uint32 running_widget_count = 2;
+  // Device-wide cap on running widgets, including widgets admitted for preview.
+  uint32 max_running_widget_count = 3;
+}
+
+// Position of the widget on the combined scene grid.
+// Full screen widget position is row: 0, col: 0.
+message WidgetPosition {
+  uint32 row = 1;
+  uint32 col = 2;
+}
+
+enum WidgetSize {
+  WIDGET_SIZE_UNSPECIFIED = 0;
+  WIDGET_SIZE_SMALL = 1;
+  WIDGET_SIZE_MEDIUM = 2;
+  WIDGET_SIZE_LARGE = 3;
+  WIDGET_SIZE_FULL = 4;
+}
+
+// Account bound per credential slot, keyed by the manifest's slot key.
+// A wrapper rather than a bare map because proto3 maps have no presence,
+// which UpdateWidget needs to tell "keep the stored set" from "unbind all".
+message CredentialBindings {
+  // Slot key -> account id.
+  map<string, string> bindings = 1;
+}
+
+message WidgetConfig {
+  string widget_uid = 1;
+  FieldValues params = 2;
+  CredentialBindings credential_bindings = 3;
+}
+
+// A widget instance placed in a scene. Every widget is driven by a manifest;
+// its identity is the manifest UID, its configuration is the params map.
+message Widget {
+  string id = 1;
+  WidgetPosition position = 2;
+  WidgetSize size = 3;
+  WidgetConfig config = 4;
+}
+
+message AddWidgetRequest {
+  string scene_id = 1;
+  WidgetPosition position = 2;
+  WidgetSize size = 3;
+  WidgetConfig config = 4;
+}
+
+message UpdateWidgetRequest {
+  string id = 1;
+  string scene_id = 2;
+  WidgetPosition position = 3;
+  WidgetSize size = 4;
+  // Absent keeps the stored params,
+  // so a placement-only update need not resend ones a newer manifest refuses.
+  // Present, it replaces them whole.
+  FieldValues params = 5;
+  // Absent keeps the stored bindings, so a caller that rebuilds this request
+  // from a cached widget cannot unbind an account it never knew about.
+  CredentialBindings credential_bindings = 6;
+}
+
+message RemoveWidgetRequest {
+  string id = 1;
+  string scene_id = 2;
+}
+
+message WidgetResponse {
+  Widget widget = 1;
+}
+
+enum SceneCyclingTransition {
+  SCENE_CYCLING_TRANSITION_UNSPECIFIED = 0;
+  SCENE_CYCLING_TRANSITION_SLIDE = 1;
+  SCENE_CYCLING_TRANSITION_FADE = 2;
+  // Instant scene switch with no animation.
+  SCENE_CYCLING_TRANSITION_NONE = 3;
+}
+
+message SceneCycling {
+  bool automatic_cycling_enabled = 1;
+  // minimum 1
+  uint32 automatic_cycling_default_duration_sec = 2;
+  SceneCyclingTransition transition = 3;
+}
+
+message GetSceneCyclingResponse {
+  SceneCycling scene_cycling = 1;
+}
+
+message SetSceneCyclingRequest {
+  SceneCycling scene_cycling = 1;
+}
+
+// ── Manifest-driven widget system ──────────────────────────────────────
+//
+// Widget parameters are described by custom manifest format.
+
+// Catalog grouping a widget belongs to. Mirrors `WidgetCategory` in
+// bmc-widget-manifest. The backend always sets a concrete value; UNSPECIFIED
+// exists only to satisfy the proto3 zero-value requirement.
+enum WidgetCategory {
+  WIDGET_CATEGORY_UNSPECIFIED = 0;
+  WIDGET_CATEGORY_MINING = 1;
+  WIDGET_CATEGORY_CLOCK = 2;
+  WIDGET_CATEGORY_WEATHER = 3;
+  WIDGET_CATEGORY_SPACE = 4;
+  WIDGET_CATEGORY_UTILITY = 5;
+  WIDGET_CATEGORY_MISC = 6;
+  WIDGET_CATEGORY_CALENDAR = 7;
+  WIDGET_CATEGORY_MEDIA = 8;
+  WIDGET_CATEGORY_KNOWLEDGE = 9;
+  WIDGET_CATEGORY_FINANCE = 10;
+  WIDGET_CATEGORY_SPORTS = 11;
+}
+
+message WidgetManifest {
+  // UUID v4 from manifest.json
+  string uid = 1;
+  string name = 2;
+  string description = 3;
+  string version = 4;
+  repeated WidgetSize supported_sizes = 7;
+  // Ordered: the FE renders fields in this order.
+  // Uniqueness of `key` is enforced server-side.
+  repeated ManifestParamDefinition params = 8;
+  // URL the FE loads the widget icon from.
+  // May be an absolute external or host relative internal.
+  optional string icon_url = 9;
+  // Optional short secondary label shown grayed beside `name`
+  optional string subname = 10;
+  // Catalog grouping the FE uses to section the Add-widget picker.
+  WidgetCategory category = 11;
+  // Optional Markdown rendered in the widget-config window.
+  optional string config_help = 12;
+  // Ordered like `params`: the FE renders one account picker per entry.
+  repeated CredentialSlotDefinition credentials = 13;
+}
+
+// A kind of account the widget needs bound before it can reach its service.
+// The secret never reaches the widget: it references the slot's fields
+// as `{{ credential.<key>.<field> }}` and the host substitutes them at egress.
+message CredentialSlotDefinition {
+  // Slot key, as declared in the manifest.
+  string key = 1;
+  // Credential type this slot accepts, from the firmware catalog.
+  string type_id = 2;
+  // Operator-facing label shown beside the picker.
+  string label = 3;
+  // Help text shown under the picker.
+  optional string description = 4;
+  // A required but unbound slot warns the operator; it never blocks saving.
+  bool required = 5;
+}
+
+message GetAvailableWidgetsResponse {
+  repeated WidgetManifest widgets = 1;
+}
+
+// Configures scenes & widgets for individual scenes.
+// CQRS pattern: commands only modify state, queries only return state.
+// FE should fetch scene(s) after executing a command to sync its view.
+//
+// FE implementation tips:
+//
+// add new scene:
+// - combined:
+//   - call `AddCombinedScene`
+//     - creates empty scene without any widgets
+//     - response contains ID of newly created scene
+//   - redirect user to page with grid
+//   - call `GetScene`
+//   - call `PreviewScene` & keep stream open while user is on grid page
+// - fullscreen:
+//   - call `AddFullscreenScene` with the chosen widget manifest UID
+//     - creates scene with single fullscreen widget (with manifest defaults
+//       unless overridden in `params`)
+//     - response contains ID of newly created scene
+//   - call `GetScene` & show modal to edit fullscreen widget
+//   - call `PreviewScene` & keep stream open while modal is open
+//
+// update scene:
+// - combined & fullscreen:
+//   - call `UpdateScene`
+//   - call `GetScene`
+//
+// move scene:
+// - combined & fullscreen:
+//   - call `MoveScene`
+//   - call `GetScenes`
+//
+// clone scene:
+// - combined & fullscreen:
+//   - call `CloneScene`
+//   - call `GetScenes`
+//
+// remove scene:
+// - combined & fullscreen:
+//   - call `RemoveScene`
+//   - call `GetScenes`
+//
+// add widget:
+// - combined:
+//   - call `AddWidget` with the chosen widget manifest UID and optional
+//     param overrides.
+//     - response contains ID of newly created widget
+//   - call `GetScene` & show modal to edit new widget
+//
+// update widget:
+// - combined & fullscreen:
+//   - call `UpdateWidget` with the full params map
+//   - call `GetScene`
+//
+// move widget:
+// - combined:
+//   - call `UpdateWidget` with the new position and no params
+//   - call `GetScene`
+//
+// remove widget:
+// - combined & fullscreen:
+//   - call `RemoveWidget`
+//   - call `GetScene`
+service SceneManagementService {
+  // Get all scenes
+  rpc GetScenes(google.protobuf.Empty) returns (GetScenesResponse);
+  // Get single scene by ID. Optimization for FE to avoid fetching all scenes.
+  rpc GetScene(google.protobuf.StringValue) returns (SceneResponse);
+  // Add fullscreen scene containing a single widget at position (0, 0).
+  // Returns ID of the new scene.
+  rpc AddFullscreenScene(AddFullscreenSceneRequest) returns (google.protobuf.StringValue);
+  // Add combined scene without any widgets.
+  // Returns ID of the new scene.
+  rpc AddCombinedScene(google.protobuf.Empty) returns (google.protobuf.StringValue);
+  // Update common properties of a scene (enabled, cycle duration). Not widgets.
+  // Full update, not patch.
+  rpc UpdateScene(UpdateSceneRequest) returns (google.protobuf.Empty);
+  // Move scene to a different index.
+  rpc MoveScene(MoveSceneRequest) returns (google.protobuf.Empty);
+  // Clone scene by ID, placed right next to it (index + 1).
+  // Returns ID of the new scene.
+  rpc CloneScene(google.protobuf.StringValue) returns (google.protobuf.StringValue);
+  // Remove scene by ID.
+  rpc RemoveScene(google.protobuf.StringValue) returns (google.protobuf.Empty);
+  // Keep preview scene shown on the display while the stream is open.
+  // Takes scene ID as an argument.
+  rpc PreviewScene(google.protobuf.StringValue) returns (stream google.protobuf.Empty);
+  // Add widget to a scene from a manifest. Returns ID of the new widget.
+  rpc AddWidget(AddWidgetRequest) returns (google.protobuf.StringValue);
+  // Update widget by ID. Params, when sent, replace the stored map whole, not as a patch.
+  rpc UpdateWidget(UpdateWidgetRequest) returns (google.protobuf.Empty);
+  // Remove widget by ID.
+  rpc RemoveWidget(RemoveWidgetRequest) returns (google.protobuf.Empty);
+  // Get scene cycling configuration.
+  rpc GetSceneCycling(google.protobuf.Empty) returns (GetSceneCyclingResponse);
+  // Set scene cycling configuration.
+  rpc SetSceneCycling(SetSceneCyclingRequest) returns (google.protobuf.Empty);
+
+  // ── Manifest registry RPCs ──────────────────────────────────────
+  // Get all installed widget manifests (for the widget picker UI).
+  rpc GetAvailableWidgets(google.protobuf.Empty) returns (GetAvailableWidgetsResponse);
+  // Get a single widget manifest by UID.
+  rpc GetWidgetManifest(google.protobuf.StringValue) returns (WidgetManifest);
+}

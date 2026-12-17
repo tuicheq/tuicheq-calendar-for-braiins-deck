@@ -1,0 +1,1997 @@
+{
+  "+3X2Fc3/3s": {
+    "source": "Failed to check current password!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ƈħḗḗƈķ ƈŭŭřřḗḗƞŧ ƥȧȧşşẇǿǿřḓ!]",
+    "description": "Error when the device could not compare the current password while changing or removing it, so it may well be right"
+  },
+  "+SR1j9Py5N": {
+    "source": "Starting setup Wi-Fi...",
+    "translation": "[Şŧȧȧřŧīƞɠ şḗḗŧŭŭƥ Ẇī-Ƒī...]",
+    "description": "Device-info setup title while the device's own network is coming up"
+  },
+  "+oTfHJv+oS": {
+    "source": "Choose the first day of the week",
+    "translation": "[Ƈħǿǿǿǿşḗḗ ŧħḗḗ ƒīřşŧ ḓȧȧẏ ǿǿƒ ŧħḗḗ ẇḗḗḗḗķ]",
+    "description": "Error under the first day of the week field when nothing is chosen"
+  },
+  "+y8tisHeJ9": {
+    "source": "The sound volume must be between {min} and {max}.",
+    "translation": "[Ŧħḗḗ şǿǿŭŭƞḓ ṽǿǿŀŭŭḿḗḗ ḿŭŭşŧ ƀḗḗ ƀḗḗŧẇḗḗḗḗƞ {min} ȧȧƞḓ {max}.]",
+    "description": "Error when a sound volume is out of range; min and max are whole numbers"
+  },
+  "/+zXctfkgA": {
+    "source": "This device does not support combined scenes.",
+    "translation": "[Ŧħīş ḓḗḗṽīƈḗḗ ḓǿǿḗḗş ƞǿǿŧ şŭŭƥƥǿǿřŧ ƈǿǿḿƀīƞḗḗḓ şƈḗḗƞḗḗş.]",
+    "description": "Error when using a combined scene on a device whose screen has no slots"
+  },
+  "//NWDATvZK": {
+    "source": "Your {device_name} is connected!",
+    "translation": "[Ẏǿǿŭŭř {device_name} īş ƈǿǿƞƞḗḗƈŧḗḗḓ!]",
+    "description": "Device-info setup title once the chosen Wi-Fi is joined; device_name is the product name"
+  },
+  "/2EDRFyDcn": {
+    "source": "Check the Ethernet cable",
+    "translation": "[Ƈħḗḗƈķ ŧħḗḗ Ḗŧħḗḗřƞḗḗŧ ƈȧȧƀŀḗḗ]",
+    "description": "Device-info line under the no-network title, asking to check the wired connection"
+  },
+  "/63gzLr1BA": {
+    "source": "This widget does not support that size.",
+    "translation": "[Ŧħīş ẇīḓɠḗḗŧ ḓǿǿḗḗş ƞǿǿŧ şŭŭƥƥǿǿřŧ ŧħȧȧŧ şīẑḗḗ.]",
+    "description": "Error when placing a widget at a size it cannot draw itself in"
+  },
+  "/CqPTduXiE": {
+    "source": "This is only available at the device settings step of the setup.",
+    "translation": "[Ŧħīş īş ǿǿƞŀẏ ȧȧṽȧȧīŀȧȧƀŀḗḗ ȧȧŧ ŧħḗḗ ḓḗḗṽīƈḗḗ şḗḗŧŧīƞɠş şŧḗḗƥ ǿǿƒ ŧħḗḗ şḗḗŧŭŭƥ.]",
+    "description": "Error when the setup's device settings form is used while the device is at another step"
+  },
+  "/Df88alVXl": {
+    "source": "Braiins Pool gave an unexpected response, so this token is unverified.",
+    "translation": "[Ɓřȧȧīīƞş Ƥǿǿǿǿŀ ɠȧȧṽḗḗ ȧȧƞ ŭŭƞḗḗẋƥḗḗƈŧḗḗḓ řḗḗşƥǿǿƞşḗḗ, şǿǿ ŧħīş ŧǿǿķḗḗƞ īş ŭŭƞṽḗḗřīƒīḗḗḓ.]",
+    "description": "Error under an account's token field when the check got an answer it cannot read; Braiins Pool is a product name"
+  },
+  "/O8a7d0o4J": {
+    "source": "Back",
+    "translation": "[Ɓȧȧƈķ]",
+    "description": "Device-info Wi-Fi setup, the on-screen keyboard's button that closes it unchanged and returns to the form of a network typed in by hand; keep it short"
+  },
+  "/UsRkMLyI2": {
+    "source": "Setting up…",
+    "translation": "[Şḗḗŧŧīƞɠ ŭŭƥ…]",
+    "description": "Device-info setup, the dialog's Continue button once tapped, while the device finishes its setup; keep it short"
+  },
+  "/UvA/X77Kt": {
+    "source": "Building",
+    "translation": "[Ɓŭŭīŀḓīƞɠ]",
+    "description": "Upgrade overlay, short title before a percentage on a small display: building packages"
+  },
+  "/bog61Qqsv": {
+    "source": "Must be a number",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ȧȧ ƞŭŭḿƀḗḗř]",
+    "description": "Error under a numeric widget setting"
+  },
+  "/lA4E/MHR1": {
+    "source": "Restart the device?",
+    "translation": "[Řḗḗşŧȧȧřŧ ŧħḗḗ ḓḗḗṽīƈḗḗ?]",
+    "description": "Settings tray notice title while the restart button is held"
+  },
+  "0/a3gsKAgV": {
+    "source": "Initial Setup",
+    "translation": "[Īƞīŧīȧȧŀ Şḗḗŧŭŭƥ]",
+    "description": "Device-info eyebrow above every first-boot setup screen"
+  },
+  "0AXETv06DQ": {
+    "source": "Failed to save the widgets!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ẇīḓɠḗḗŧş!]",
+    "description": "Error when the device could not store a change to its widgets and scenes"
+  },
+  "0CxHW8Ps7w": {
+    "source": "The password for {ssid} was rejected.",
+    "translation": "[Ŧħḗḗ ƥȧȧşşẇǿǿřḓ ƒǿǿř {ssid} ẇȧȧş řḗḗĵḗḗƈŧḗḗḓ.]",
+    "description": "Error when connecting to a Wi-Fi network with a wrong password; ssid is the network's name"
+  },
+  "0bkJP9Nd1C": {
+    "source": "Until {time}",
+    "translation": "[Ŭƞŧīŀ {time}]",
+    "description": "Settings tray, under the night mode button; time is when the current state ends, a time of day as the device formats it"
+  },
+  "0yyipdvLtT": {
+    "source": "Failed to save the temperature unit!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ŧḗḗḿƥḗḗřȧȧŧŭŭřḗḗ ŭŭƞīŧ!]",
+    "description": "Error when the device could not store whether it shows Celsius or Fahrenheit"
+  },
+  "1KxN6IjflZ": {
+    "source": "This language is not available on this device.",
+    "translation": "[Ŧħīş ŀȧȧƞɠŭŭȧȧɠḗḗ īş ƞǿǿŧ ȧȧṽȧȧīŀȧȧƀŀḗḗ ǿǿƞ ŧħīş ḓḗḗṽīƈḗḗ.]",
+    "description": "Error under the language picker when the chosen language is not on the device"
+  },
+  "1TqChrpE9v": {
+    "source": "Cannot check for upgrade: package index fetch failed.",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ƥȧȧƈķȧȧɠḗḗ īƞḓḗḗẋ ƒḗḗŧƈħ ƒȧȧīŀḗḗḓ.]",
+    "description": "Error when checking for an upgrade and the list of available packages cannot be downloaded"
+  },
+  "1aAnak/CwP": {
+    "source": "{count, plural, one {Must be at most {count} character} other {Must be at most {count} characters}}",
+    "translation": "[{count, plural, one {Ḿŭŭşŧ ƀḗḗ ȧȧŧ ḿǿǿşŧ {count} ƈħȧȧřȧȧƈŧḗḗř} other {Ḿŭŭşŧ ƀḗḗ ȧȧŧ ḿǿǿşŧ {count} ƈħȧȧřȧȧƈŧḗḗřş}}]",
+    "description": "Error under a widget text setting; count is the longest allowed"
+  },
+  "1cXvAKA3/1": {
+    "source": "Invalid sound!",
+    "translation": "[Īƞṽȧȧŀīḓ şǿǿŭŭƞḓ!]",
+    "description": "Error when playing a sound the device does not have"
+  },
+  "1whICLmRUk": {
+    "source": "Failed to apply the network settings!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ȧȧƥƥŀẏ ŧħḗḗ ƞḗḗŧẇǿǿřķ şḗḗŧŧīƞɠş!]",
+    "description": "Error when the device could not apply the network settings just saved"
+  },
+  "1xwCenmRan": {
+    "source": "{device_name} keeps its default settings. You can change them later in a web browser.",
+    "translation": "[{device_name} ķḗḗḗḗƥş īŧş ḓḗḗƒȧȧŭŭŀŧ şḗḗŧŧīƞɠş. Ẏǿǿŭŭ ƈȧȧƞ ƈħȧȧƞɠḗḗ ŧħḗḗḿ ŀȧȧŧḗḗř īƞ ȧȧ ẇḗḗƀ ƀřǿǿẇşḗḗř.]",
+    "description": "Device-info setup, the text of the dialog that asks before finishing the setup with the settings the device has; device_name is the product name"
+  },
+  "23LBHg/Pgh": {
+    "source": "The device hit an internal error.",
+    "translation": "[Ŧħḗḗ ḓḗḗṽīƈḗḗ ħīŧ ȧȧƞ īƞŧḗḗřƞȧȧŀ ḗḗřřǿǿř.]",
+    "description": "Error for a failure that should never happen; the details are in the device's log"
+  },
+  "2D5xRkSeHq": {
+    "source": "Verifying firmware",
+    "translation": "[Ṽḗḗřīƒẏīƞɠ ƒīřḿẇȧȧřḗḗ]",
+    "description": "Upgrade overlay title while the downloaded firmware is checked"
+  },
+  "2Iz1yoG1of": {
+    "source": "{label} {percent}%...",
+    "translation": "[{label} {percent}%...]",
+    "description": "Upgrade overlay title during a download; label is the phase title (e.g. Downloading firmware), percent a whole number"
+  },
+  "2i5/kMtWOy": {
+    "source": "Cannot check for upgrade: package upgrade plan failed.",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ƥȧȧƈķȧȧɠḗḗ ŭŭƥɠřȧȧḓḗḗ ƥŀȧȧƞ ƒȧȧīŀḗḗḓ.]",
+    "description": "Error when checking for an upgrade and the device cannot work out which packages to change"
+  },
+  "2mO8NLt/kA": {
+    "source": "Failed to apply factory settings!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ȧȧƥƥŀẏ ƒȧȧƈŧǿǿřẏ şḗḗŧŧīƞɠş!]",
+    "description": "Error when the device could not carry out a factory reset"
+  },
+  "2nTvm7AyE8": {
+    "source": "Update Finished",
+    "translation": "[Ŭƥḓȧȧŧḗḗ Ƒīƞīşħḗḗḓ]",
+    "description": "Device-info title on the first boot after a firmware upgrade"
+  },
+  "33QD0tiSvb": {
+    "source": "Invalid field name: {key}!",
+    "translation": "[Īƞṽȧȧŀīḓ ƒīḗḗŀḓ ƞȧȧḿḗḗ: {key}!]",
+    "description": "Error on a widget setting with a malformed field; key is the field's name"
+  },
+  "3KMjhU/aZV": {
+    "source": "Restarting {device_name}...",
+    "translation": "[Řḗḗşŧȧȧřŧīƞɠ {device_name}...]",
+    "description": "Device-info setup failure line while the BMC application restarts the device; device_name is the product name"
+  },
+  "3POrQLfFIe": {
+    "source": "Password",
+    "translation": "[Ƥȧȧşşẇǿǿřḓ]",
+    "description": "Device-info Wi-Fi setup, the placeholder in the empty field the network's password is typed into"
+  },
+  "3quk+sAOTG": {
+    "source": "{limit, plural, one {Widget package rejected: archive holds more than {limit} file or folder.} other {Widget package rejected: archive holds more than {limit} files and folders.}}",
+    "translation": "[{limit, plural, one {Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ȧȧřƈħīṽḗḗ ħǿǿŀḓş ḿǿǿřḗḗ ŧħȧȧƞ {limit} ƒīŀḗḗ ǿǿř ƒǿǿŀḓḗḗř.} other {Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ȧȧřƈħīṽḗḗ ħǿǿŀḓş ḿǿǿřḗḗ ŧħȧȧƞ {limit} ƒīŀḗḗş ȧȧƞḓ ƒǿǿŀḓḗḗřş.}}]",
+    "description": "Error when an uploaded widget package has too many files; limit is the most files and folders it may hold"
+  },
+  "40UMft8l9G": {
+    "source": "Missing or invalid session!",
+    "translation": "[Ḿīşşīƞɠ ǿǿř īƞṽȧȧŀīḓ şḗḗşşīǿǿƞ!]",
+    "description": "Error when a request needs signing in and the session is missing or has expired"
+  },
+  "440xDtDIa/": {
+    "source": "Invalid account ID!",
+    "translation": "[Īƞṽȧȧŀīḓ ȧȧƈƈǿǿŭŭƞŧ ĪḒ!]",
+    "description": "Error when a request names a credentials account by an identifier that is malformed"
+  },
+  "465v/DJW3P": {
+    "source": "WPA",
+    "translation": "[ẆƤȦ]",
+    "description": "Device-info Wi-Fi setup, a security type; WPA is a product name"
+  },
+  "5E2DQVd7xu": {
+    "source": "This widget has been stopped",
+    "translation": "[Ŧħīş ẇīḓɠḗḗŧ ħȧȧş ƀḗḗḗḗƞ şŧǿǿƥƥḗḗḓ]",
+    "description": "Banner title over a widget the host suspended for using too many resources"
+  },
+  "5G6S3R/wX9": {
+    "source": "Scan the code!",
+    "translation": "[Şƈȧȧƞ ŧħḗḗ ƈǿǿḓḗḗ!]",
+    "description": "Device-info setup, second line of the headline above the QR code"
+  },
+  "5MRDD18SBl": {
+    "source": "Connect to {device_name} Wi-Fi",
+    "translation": "[Ƈǿǿƞƞḗḗƈŧ ŧǿǿ {device_name} Ẇī-Ƒī]",
+    "description": "Device-info setup title asking to join the device's own network; device_name is the product name"
+  },
+  "5RW3NcOhU6": {
+    "source": "Not enough space on disk to perform upgrade!",
+    "translation": "[Ƞǿǿŧ ḗḗƞǿǿŭŭɠħ şƥȧȧƈḗḗ ǿǿƞ ḓīşķ ŧǿǿ ƥḗḗřƒǿǿřḿ ŭŭƥɠřȧȧḓḗḗ!]",
+    "description": "Error when the device has too little free storage for an upgrade"
+  },
+  "5cpSLnDaAQ": {
+    "source": "Building packages",
+    "translation": "[Ɓŭŭīŀḓīƞɠ ƥȧȧƈķȧȧɠḗḗş]",
+    "description": "Upgrade overlay title while the packages are built"
+  },
+  "5fIY5JPOR4": {
+    "source": "Invalid timezone!",
+    "translation": "[Īƞṽȧȧŀīḓ ŧīḿḗḗẑǿǿƞḗḗ!]",
+    "description": "Error under the timezone field when the device does not know the chosen timezone"
+  },
+  "5fmFBFxaKi": {
+    "source": "Failed to set timezone!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şḗḗŧ ŧīḿḗḗẑǿǿƞḗḗ!]",
+    "description": "Error when the device could not apply the chosen timezone"
+  },
+  "5kQYXsPgl4": {
+    "source": "Waiting for Wi-Fi connection",
+    "translation": "[Ẇȧȧīŧīƞɠ ƒǿǿř Ẇī-Ƒī ƈǿǿƞƞḗḗƈŧīǿǿƞ]",
+    "description": "Device-info connect progress line while no network is joined yet"
+  },
+  "5z04qGv9CU": {
+    "source": "Choose a unit system",
+    "translation": "[Ƈħǿǿǿǿşḗḗ ȧȧ ŭŭƞīŧ şẏşŧḗḗḿ]",
+    "description": "Error under the metric or imperial field when nothing is chosen"
+  },
+  "60DqZHm87/": {
+    "source": "No network connection",
+    "translation": "[Ƞǿǿ ƞḗḗŧẇǿǿřķ ƈǿǿƞƞḗḗƈŧīǿǿƞ]",
+    "description": "Device-info title when the boot connect over the Ethernet cable got no address"
+  },
+  "62xcXwpGep": {
+    "source": "{primary} {secondary}",
+    "translation": "[{primary} {secondary}]",
+    "description": "Relative time, the two segments side by side: 7m 30s"
+  },
+  "6g85nAn7eL": {
+    "source": "Package upgrade failed!",
+    "translation": "[Ƥȧȧƈķȧȧɠḗḗ ŭŭƥɠřȧȧḓḗḗ ƒȧȧīŀḗḗḓ!]",
+    "description": "Error when an upgrade of the device's software packages did not finish"
+  },
+  "6t/8ij3Sy+": {
+    "source": "Choose your Wi-Fi",
+    "translation": "[Ƈħǿǿǿǿşḗḗ ẏǿǿŭŭř Ẇī-Ƒī]",
+    "description": "Device-info setup title above the list of Wi-Fi networks the device can join"
+  },
+  "7UrNWaPTul": {
+    "source": "Same as item {position}!",
+    "translation": "[Şȧȧḿḗḗ ȧȧş īŧḗḗḿ {position}!]",
+    "description": "Error on a widget list row's field; position is the earlier row's number"
+  },
+  "7ggyx5LkEZ": {
+    "source": "Failed to read the network settings!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ řḗḗȧȧḓ ŧħḗḗ ƞḗḗŧẇǿǿřķ şḗḗŧŧīƞɠş!]",
+    "description": "Error when the device could not read its network settings"
+  },
+  "7lNDqfhO4P": {
+    "source": "Choose an encryption type",
+    "translation": "[Ƈħǿǿǿǿşḗḗ ȧȧƞ ḗḗƞƈřẏƥŧīǿǿƞ ŧẏƥḗḗ]",
+    "description": "Error under the Wi-Fi encryption field when nothing is chosen"
+  },
+  "7nw60JTpaS": {
+    "source": "Don't start or end the name, or a part between dots, with a hyphen",
+    "translation": "[Ḓǿǿƞ'ŧ şŧȧȧřŧ ǿǿř ḗḗƞḓ ŧħḗḗ ƞȧȧḿḗḗ, ǿǿř ȧȧ ƥȧȧřŧ ƀḗḗŧẇḗḗḗḗƞ ḓǿǿŧş, ẇīŧħ ȧȧ ħẏƥħḗḗƞ]",
+    "description": "Error under the device's hostname field when a part between dots starts or ends with a hyphen"
+  },
+  "7on05V2ELv": {
+    "source": "Widget package rejected: manifest.json declares binary \"{declared}\", expected \"{expected}\".",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ḿȧȧƞīƒḗḗşŧ.ĵşǿǿƞ ḓḗḗƈŀȧȧřḗḗş ƀīƞȧȧřẏ \"{declared}\", ḗḗẋƥḗḗƈŧḗḗḓ \"{expected}\".]",
+    "description": "Error on an uploaded widget package naming the wrong program; declared and expected are paths in the package; manifest.json stays as it is"
+  },
+  "7yohenZMri": {
+    "source": "Line {line}: one leading \"*.\" is the only wildcard there is.",
+    "translation": "[Ŀīƞḗḗ {line}: ǿǿƞḗḗ ŀḗḗȧȧḓīƞɠ \"*.\" īş ŧħḗḗ ǿǿƞŀẏ ẇīŀḓƈȧȧřḓ ŧħḗḗřḗḗ īş.]",
+    "description": "Error under an account's allowed hosts list; line is the entry's line number"
+  },
+  "83Aw9xuE7S": {
+    "source": "Line {line}: an entry cannot contain spaces.",
+    "translation": "[Ŀīƞḗḗ {line}: ȧȧƞ ḗḗƞŧřẏ ƈȧȧƞƞǿǿŧ ƈǿǿƞŧȧȧīƞ şƥȧȧƈḗḗş.]",
+    "description": "Error under an account's allowed hosts list; line is the entry's line number"
+  },
+  "87vrLqOw4c": {
+    "source": "Invalid field name at {at}: {key}!",
+    "translation": "[Īƞṽȧȧŀīḓ ƒīḗḗŀḓ ƞȧȧḿḗḗ ȧȧŧ {at}: {key}!]",
+    "description": "Error on a widget setting's nested value with a malformed field; key is the field's name, at its position"
+  },
+  "8BOw7Y4pqI": {
+    "source": "Open the setup in a web browser",
+    "translation": "[Ǿƥḗḗƞ ŧħḗḗ şḗḗŧŭŭƥ īƞ ȧȧ ẇḗḗƀ ƀřǿǿẇşḗḗř]",
+    "description": "Device-info Wi-Fi setup over the Ethernet cable, headline beside the QR code that opens the device's setup page"
+  },
+  "8ZWH4IGPC2": {
+    "source": "Invalid password!",
+    "translation": "[Īƞṽȧȧŀīḓ ƥȧȧşşẇǿǿřḓ!]",
+    "description": "Error under the Wi-Fi password field when the password holds a character no password can"
+  },
+  "9552cBcduS": {
+    "source": "Widget package rejected: \"{path}\" must be executable.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{path}\" ḿŭŭşŧ ƀḗḗ ḗḗẋḗḗƈŭŭŧȧȧƀŀḗḗ.]",
+    "description": "Error on an uploaded widget package with a launcher not marked as a program; path is its path in the package"
+  },
+  "97LQdzs6/Y": {
+    "source": "{device_name} is ready!",
+    "translation": "[{device_name} īş řḗḗȧȧḓẏ!]",
+    "description": "Device-info title once setup is complete; device_name is the product name"
+  },
+  "99zNTfTHjC": {
+    "source": "Check the password and that the network is in range, then try again.",
+    "translation": "[Ƈħḗḗƈķ ŧħḗḗ ƥȧȧşşẇǿǿřḓ ȧȧƞḓ ŧħȧȧŧ ŧħḗḗ ƞḗḗŧẇǿǿřķ īş īƞ řȧȧƞɠḗḗ, ŧħḗḗƞ ŧřẏ ȧȧɠȧȧīƞ.]",
+    "description": "Device-info Wi-Fi setup, the body of the dialog after the device tried to join a network and could not; it cannot tell a wrong password from a weak signal"
+  },
+  "9Jzi3MNKhb": {
+    "source": "Hostname",
+    "translation": "[Ħǿǿşŧƞȧȧḿḗḗ]",
+    "description": "Settings tray, label of the device's host name"
+  },
+  "9Tuj5FXuUB": {
+    "source": "Problem with connection",
+    "translation": "[Ƥřǿǿƀŀḗḗḿ ẇīŧħ ƈǿǿƞƞḗḗƈŧīǿǿƞ]",
+    "description": "Device-info title when the boot connect got no address"
+  },
+  "9UibXl5+5Q": {
+    "source": "Continue",
+    "translation": "[Ƈǿǿƞŧīƞŭŭḗḗ]",
+    "description": "Device-info setup, the confirm button of the dialog titled \"Continue with defaults?\"; keep it short"
+  },
+  "A9NSGYZlJ8": {
+    "source": "Password for {network}",
+    "translation": "[Ƥȧȧşşẇǿǿřḓ ƒǿǿř {network}]",
+    "description": "Device-info Wi-Fi setup, the title over the on-screen keyboard a secured network's password is typed on; network is the network's name"
+  },
+  "ABUUI4JrGe": {
+    "source": "Continue with defaults",
+    "translation": "[Ƈǿǿƞŧīƞŭŭḗḗ ẇīŧħ ḓḗḗƒȧȧŭŭŀŧş]",
+    "description": "Device-info setup, a button on the settings step that finishes the setup on the device itself, keeping the settings it already has, instead of in a web browser; keep it short"
+  },
+  "BsQpa08si4": {
+    "source": "Color is required for this effect type.",
+    "translation": "[Ƈǿǿŀǿǿř īş řḗḗɋŭŭīřḗḗḓ ƒǿǿř ŧħīş ḗḗƒƒḗḗƈŧ ŧẏƥḗḗ.]",
+    "description": "Error on the LED test page when the chosen light effect needs a color and none is given"
+  },
+  "C9S9Si98Va": {
+    "source": "Invalid ID!",
+    "translation": "[Īƞṽȧȧŀīḓ ĪḒ!]",
+    "description": "Error on a form field holding a malformed ID"
+  },
+  "CZXaPkl37T": {
+    "source": "Couldn't continue with defaults. Try again.",
+    "translation": "[Ƈǿǿŭŭŀḓƞ'ŧ ƈǿǿƞŧīƞŭŭḗḗ ẇīŧħ ḓḗḗƒȧȧŭŭŀŧş. Ŧřẏ ȧȧɠȧȧīƞ.]",
+    "description": "Device-info setup, the text of the dialog titled \"Continue with defaults?\" once finishing the setup on the device failed; its Continue button tries again"
+  },
+  "Cc6ld21VRG": {
+    "source": "Failed to set the display brightness!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şḗḗŧ ŧħḗḗ ḓīşƥŀȧȧẏ ƀřīɠħŧƞḗḗşş!]",
+    "description": "Error when the device could not apply the screen brightness setting"
+  },
+  "D9c6K7VMVn": {
+    "source": "Another scene is already being previewed.",
+    "translation": "[Ȧƞǿǿŧħḗḗř şƈḗḗƞḗḗ īş ȧȧŀřḗḗȧȧḓẏ ƀḗḗīƞɠ ƥřḗḗṽīḗḗẇḗḗḓ.]",
+    "description": "Error when opening a scene's settings while another scene's are open"
+  },
+  "DO+yTHletr": {
+    "source": "Enter Wi-Fi details manually",
+    "translation": "[Ḗƞŧḗḗř Ẇī-Ƒī ḓḗḗŧȧȧīŀş ḿȧȧƞŭŭȧȧŀŀẏ]",
+    "description": "Device-info Wi-Fi setup, the title of the form a network the list does not show, such as a hidden one, is typed into"
+  },
+  "DShSOKnbDN": {
+    "source": "Must be at least {min}",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ȧȧŧ ŀḗḗȧȧşŧ {min}]",
+    "description": "Error under a numeric widget setting; min is a number"
+  },
+  "DWHJR5qqsV": {
+    "source": "Effect type not specified!",
+    "translation": "[Ḗƒƒḗḗƈŧ ŧẏƥḗḗ ƞǿǿŧ şƥḗḗƈīƒīḗḗḓ!]",
+    "description": "Error on the LED test page when no light effect is chosen"
+  },
+  "Dz+5UdixMb": {
+    "source": "Input too long!",
+    "translation": "[Īƞƥŭŭŧ ŧǿǿǿǿ ŀǿǿƞɠ!]",
+    "description": "Error under an account's name field when it is too long"
+  },
+  "E/6Fq+RKSo": {
+    "source": "Access the device at",
+    "translation": "[Ȧƈƈḗḗşş ŧħḗḗ ḓḗḗṽīƈḗḗ ȧȧŧ]",
+    "description": "Device-info connect-info title above the device address after boot"
+  },
+  "EBXH9L6MKo": {
+    "source": "Restarting the device…",
+    "translation": "[Řḗḗşŧȧȧřŧīƞɠ ŧħḗḗ ḓḗḗṽīƈḗḗ…]",
+    "description": "Settings tray notice title after the restart hold completed"
+  },
+  "EUUzbYRCy6": {
+    "source": "Must be a timezone",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ȧȧ ŧīḿḗḗẑǿǿƞḗḗ]",
+    "description": "Error under a timezone widget setting"
+  },
+  "EUqEQTTdQr": {
+    "source": "Widget package rejected: manifest.json is invalid: {detail}.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ḿȧȧƞīƒḗḗşŧ.ĵşǿǿƞ īş īƞṽȧȧŀīḓ: {detail}.]",
+    "description": "Error on an uploaded widget package with a broken manifest; detail is an untranslated technical explanation for the widget's author; manifest.json stays as it is"
+  },
+  "EXlo7pbX6t": {
+    "source": "Failed to log out!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ŀǿǿɠ ǿǿŭŭŧ!]",
+    "description": "Error when the device could not end the session after the user chose to log out"
+  },
+  "EgohaeVxCG": {
+    "source": "Failed to change automatic updates!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ƈħȧȧƞɠḗḗ ȧȧŭŭŧǿǿḿȧȧŧīƈ ŭŭƥḓȧȧŧḗḗş!]",
+    "description": "Error when turning automatic updates on or off fails"
+  },
+  "Ep9jX08a/n": {
+    "source": "{downloaded} MB of {total} MB",
+    "translation": "[{downloaded} ḾƁ ǿǿƒ {total} ḾƁ]",
+    "description": "Upgrade overlay, below the progress bar; downloaded and total are amounts in megabytes, e.g. 82 and 151"
+  },
+  "EpfB6Wk/6D": {
+    "source": "Not enough space on the device to install the widget!",
+    "translation": "[Ƞǿǿŧ ḗḗƞǿǿŭŭɠħ şƥȧȧƈḗḗ ǿǿƞ ŧħḗḗ ḓḗḗṽīƈḗḗ ŧǿǿ īƞşŧȧȧŀŀ ŧħḗḗ ẇīḓɠḗḗŧ!]",
+    "description": "Error when the device has too little free storage for an uploaded widget"
+  },
+  "EwQyQi22lh": {
+    "source": "Line {line}: \"/\" makes this a CIDR range, and it does not parse as one.",
+    "translation": "[Ŀīƞḗḗ {line}: \"/\" ḿȧȧķḗḗş ŧħīş ȧȧ ƇĪḒŘ řȧȧƞɠḗḗ, ȧȧƞḓ īŧ ḓǿǿḗḗş ƞǿǿŧ ƥȧȧřşḗḗ ȧȧş ǿǿƞḗḗ.]",
+    "description": "Error under an account's allowed hosts list; line is the entry's line number, CIDR is a network notation"
+  },
+  "F+rIoXqhAM": {
+    "source": "The network is no longer in range.{br}Refresh the list and try again.",
+    "translation": "[Ŧħḗḗ ƞḗḗŧẇǿǿřķ īş ƞǿǿ ŀǿǿƞɠḗḗř īƞ řȧȧƞɠḗḗ.{br}Řḗḗƒřḗḗşħ ŧħḗḗ ŀīşŧ ȧȧƞḓ ŧřẏ ȧȧɠȧȧīƞ.]",
+    "description": "Device-info Wi-Fi setup, the body of the dialog when the network picked was gone from the device's last scan. br breaks the line; place it between the sentences"
+  },
+  "FS/TsScuu+": {
+    "source": "in {hours, plural, one {{hours} hour} other {{hours} hours}} {minutes, plural, one {{minutes} minute} other {{minutes} minutes}}",
+    "translation": "[īƞ {hours, plural, one {{hours} ħǿǿŭŭř} other {{hours} ħǿǿŭŭřş}} {minutes, plural, one {{minutes} ḿīƞŭŭŧḗḗ} other {{minutes} ḿīƞŭŭŧḗḗş}}]",
+    "description": "Relative time label for a moment ahead, hours and minutes spelled out; both are whole numbers"
+  },
+  "FXafNB0ZLr": {
+    "source": "Failed to save the device settings!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ḓḗḗṽīƈḗḗ şḗḗŧŧīƞɠş!]",
+    "description": "Error when the device could not apply the settings from the setup's final form"
+  },
+  "FcloNeoS34": {
+    "source": "Verifying",
+    "translation": "[Ṽḗḗřīƒẏīƞɠ]",
+    "description": "Upgrade overlay, short title before a percentage on a small display: verifying"
+  },
+  "FfSjpAlflF": {
+    "source": "Must be a valid timezone",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ȧȧ ṽȧȧŀīḓ ŧīḿḗḗẑǿǿƞḗḗ]",
+    "description": "Error under a timezone widget setting naming an unknown one"
+  },
+  "FnqgN2Rm7X": {
+    "source": "To access the controls, IP and Wi-Fi info, <b>swipe down</b>",
+    "translation": "[Ŧǿǿ ȧȧƈƈḗḗşş ŧħḗḗ ƈǿǿƞŧřǿǿŀş, ĪƤ ȧȧƞḓ Ẇī-Ƒī īƞƒǿǿ, <b>şẇīƥḗḗ ḓǿǿẇƞ</b>]",
+    "description": "Device-info connect screen, corner hint; <b> marks the gesture that opens the settings tray, drawn bold, and may go wherever the sentence needs it"
+  },
+  "FrJx6Co2uL": {
+    "source": "Set up on{br}this device",
+    "translation": "[Şḗḗŧ ŭŭƥ ǿǿƞ{br}ŧħīş ḓḗḗṽīƈḗḗ]",
+    "description": "Device-info Wi-Fi setup, a two-line switch segment: pick the network on the device's own screen. The other segment reads 'Set up in a web browser'. br breaks the name onto its second line; place it to split the name into two even lines"
+  },
+  "G57QrXQYg5": {
+    "source": "Other…",
+    "translation": "[Ǿŧħḗḗř…]",
+    "description": "Device-info Wi-Fi setup, a button beside the list's title, or at the foot of the list on a small screen, that opens a form to type in a network the list does not show, such as a hidden one; keep it short"
+  },
+  "G5SyeWXGmD": {
+    "source": "Widget package rejected: \"{path}\" must not be executable.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{path}\" ḿŭŭşŧ ƞǿǿŧ ƀḗḗ ḗḗẋḗḗƈŭŭŧȧȧƀŀḗḗ.]",
+    "description": "Error on an uploaded widget package with a file wrongly marked as a program; path is its path in the package"
+  },
+  "G6HOmKPErt": {
+    "source": "Another install or upgrade is in progress.",
+    "translation": "[Ȧƞǿǿŧħḗḗř īƞşŧȧȧŀŀ ǿǿř ŭŭƥɠřȧȧḓḗḗ īş īƞ ƥřǿǿɠřḗḗşş.]",
+    "description": "Error when uploading a widget package while the device is changing its software"
+  },
+  "G6sIhVSHoo": {
+    "source": "The widget does not fit in that slot.",
+    "translation": "[Ŧħḗḗ ẇīḓɠḗḗŧ ḓǿǿḗḗş ƞǿǿŧ ƒīŧ īƞ ŧħȧȧŧ şŀǿǿŧ.]",
+    "description": "Error when placing a widget in a combined scene past the screen's edge"
+  },
+  "GV73Mv0z8i": {
+    "source": "Widget package rejected: archive must contain exactly one widget folder (holding manifest.json) under lib/bmc-widgets/, found none.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ȧȧřƈħīṽḗḗ ḿŭŭşŧ ƈǿǿƞŧȧȧīƞ ḗḗẋȧȧƈŧŀẏ ǿǿƞḗḗ ẇīḓɠḗḗŧ ƒǿǿŀḓḗḗř (ħǿǿŀḓīƞɠ ḿȧȧƞīƒḗḗşŧ.ĵşǿǿƞ) ŭŭƞḓḗḗř ŀīƀ/ƀḿƈ-ẇīḓɠḗḗŧş/, ƒǿǿŭŭƞḓ ƞǿǿƞḗḗ.]",
+    "description": "Error on an uploaded widget package with no widget in it; manifest.json and lib/bmc-widgets/ stay as they are"
+  },
+  "GX3xtlUQ6P": {
+    "source": "Could not reach Braiins Pool, so this token is unverified.",
+    "translation": "[Ƈǿǿŭŭŀḓ ƞǿǿŧ řḗḗȧȧƈħ Ɓřȧȧīīƞş Ƥǿǿǿǿŀ, şǿǿ ŧħīş ŧǿǿķḗḗƞ īş ŭŭƞṽḗḗřīƒīḗḗḓ.]",
+    "description": "Error under an account's token field when the Braiins Pool service did not answer the check; Braiins Pool is a product name"
+  },
+  "Gb8+pfX61H": {
+    "source": "Invalid field name: {key}!",
+    "translation": "[Īƞṽȧȧŀīḓ ƒīḗḗŀḓ ƞȧȧḿḗḗ: {key}!]",
+    "description": "Error when saving an account with a malformed field name; key is that name"
+  },
+  "GhuimBN087": {
+    "source": "Connected but nothing happens?",
+    "translation": "[Ƈǿǿƞƞḗḗƈŧḗḗḓ ƀŭŭŧ ƞǿǿŧħīƞɠ ħȧȧƥƥḗḗƞş?]",
+    "description": "Device-info setup, first line of the headline above the QR code"
+  },
+  "H/F400Zh8S": {
+    "source": "{value} is not a valid IPv4.",
+    "translation": "[{value} īş ƞǿǿŧ ȧȧ ṽȧȧŀīḓ ĪƤṽ4.]",
+    "description": "Error under a network address field; value is what was typed"
+  },
+  "HfwpNDwXu6": {
+    "source": "Failed to save the date format!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ḓȧȧŧḗḗ ƒǿǿřḿȧȧŧ!]",
+    "description": "Error when the device could not store how dates are written"
+  },
+  "Hg6RZ11088": {
+    "source": "Back",
+    "translation": "[Ɓȧȧƈķ]",
+    "description": "Device-info Wi-Fi setup, a button that leaves the security picker for the form unchanged; keep it short"
+  },
+  "HsiwpZhFtX": {
+    "source": "Can't restart now",
+    "translation": "[Ƈȧȧƞ'ŧ řḗḗşŧȧȧřŧ ƞǿǿẇ]",
+    "description": "Settings tray notice title when the device declined to restart; its reason follows under it"
+  },
+  "Hyj2FLeG53": {
+    "source": "Snooze",
+    "translation": "[Şƞǿǿǿǿẑḗḗ]",
+    "description": "Ringing alarm screen, button that silences the alarm and rings it again a few minutes later"
+  },
+  "HzB8UpC34D": {
+    "source": "OFFLINE",
+    "translation": "[ǾƑƑĿĪȠḖ]",
+    "description": "Small chip in the screen corner while the device has no network connection; shown in capitals where the script has them"
+  },
+  "IDaiHN/uXI": {
+    "source": "Unexpected Boser response!",
+    "translation": "[Ŭƞḗḗẋƥḗḗƈŧḗḗḓ Ɓǿǿşḗḗř řḗḗşƥǿǿƞşḗḗ!]",
+    "description": "Error when Boser's answer to an upgrade request cannot be understood; Boser is a product name"
+  },
+  "IFEBgytc3R": {
+    "source": "Failed to join the Wi-Fi network!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ĵǿǿīƞ ŧħḗḗ Ẇī-Ƒī ƞḗḗŧẇǿǿřķ!]",
+    "description": "Error when connecting to a Wi-Fi network failed and the cause is neither a wrong password nor a missing network"
+  },
+  "IguTkPDg/H": {
+    "source": "Choose a snooze duration",
+    "translation": "[Ƈħǿǿǿǿşḗḗ ȧȧ şƞǿǿǿǿẑḗḗ ḓŭŭřȧȧŧīǿǿƞ]",
+    "description": "Error under an alarm's snooze duration field when nothing is chosen"
+  },
+  "IyPL5sYhJO": {
+    "source": "Choose a transition effect",
+    "translation": "[Ƈħǿǿǿǿşḗḗ ȧȧ ŧřȧȧƞşīŧīǿǿƞ ḗḗƒƒḗḗƈŧ]",
+    "description": "Error when saving widget cycling with no transition between widgets"
+  },
+  "J2yn46B7o8": {
+    "source": "{page} / {count}",
+    "translation": "[{page} / {count}]",
+    "description": "Device-info Wi-Fi list, between the pager's arrows: the page shown and how many pages there are"
+  },
+  "JaclmV/9sO": {
+    "source": "Must be an absolute path",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ȧȧƞ ȧȧƀşǿǿŀŭŭŧḗḗ ƥȧȧŧħ]",
+    "description": "Error under the token file path field when the path does not start at the root of the file system"
+  },
+  "JdGGKBEmmO": {
+    "source": "Complete the setup{br}by accessing",
+    "translation": "[Ƈǿǿḿƥŀḗḗŧḗḗ ŧħḗḗ şḗḗŧŭŭƥ{br}ƀẏ ȧȧƈƈḗḗşşīƞɠ]",
+    "description": "Device-info setup title above the device address; {br} is the line break between its two lines"
+  },
+  "JkfoKLzFy/": {
+    "source": "{hours, plural, one {{hours} hour} other {{hours} hours}} {minutes, plural, one {{minutes} minute} other {{minutes} minutes}} ago",
+    "translation": "[{hours, plural, one {{hours} ħǿǿŭŭř} other {{hours} ħǿǿŭŭřş}} {minutes, plural, one {{minutes} ḿīƞŭŭŧḗḗ} other {{minutes} ḿīƞŭŭŧḗḗş}} ȧȧɠǿǿ]",
+    "description": "Relative time label for a moment behind, hours and minutes spelled out; both are whole numbers"
+  },
+  "JmnNjQ/nYo": {
+    "source": "Widget package rejected: \"{path}\" is not a WASM module.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{path}\" īş ƞǿǿŧ ȧȧ ẆȦŞḾ ḿǿǿḓŭŭŀḗḗ.]",
+    "description": "Error on an uploaded widget package whose program is of the wrong kind; path is its path in the package; WASM is a technology name"
+  },
+  "Jt/Y49BQJQ": {
+    "source": "The value at {at} has no type!",
+    "translation": "[Ŧħḗḗ ṽȧȧŀŭŭḗḗ ȧȧŧ {at} ħȧȧş ƞǿǿ ŧẏƥḗḗ!]",
+    "description": "Error on a widget setting's nested value sent without its kind; at is its position, such as [3]"
+  },
+  "KBEVLkL2TJ": {
+    "source": "Continue with defaults?",
+    "translation": "[Ƈǿǿƞŧīƞŭŭḗḗ ẇīŧħ ḓḗḗƒȧȧŭŭŀŧş?]",
+    "description": "Device-info setup, the title of the dialog that asks before finishing the setup on the device itself, keeping the settings it already has, instead of in a web browser"
+  },
+  "KHno+BRDQE": {
+    "source": "Use only letters, digits and hyphens, separated by dots",
+    "translation": "[Ŭşḗḗ ǿǿƞŀẏ ŀḗḗŧŧḗḗřş, ḓīɠīŧş ȧȧƞḓ ħẏƥħḗḗƞş, şḗḗƥȧȧřȧȧŧḗḗḓ ƀẏ ḓǿǿŧş]",
+    "description": "Error under the device's hostname field"
+  },
+  "L/dnAG21CY": {
+    "source": "Failed to set the night mode screen-off timeout!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şḗḗŧ ŧħḗḗ ƞīɠħŧ ḿǿǿḓḗḗ şƈřḗḗḗḗƞ-ǿǿƒƒ ŧīḿḗḗǿǿŭŭŧ!]",
+    "description": "Error when the device could not apply how long night mode waits before turning the screen off"
+  },
+  "LAePGnz2n7": {
+    "source": "A picture is no longer on the device. Upload it again.",
+    "translation": "[Ȧ ƥīƈŧŭŭřḗḗ īş ƞǿǿ ŀǿǿƞɠḗḗř ǿǿƞ ŧħḗḗ ḓḗḗṽīƈḗḗ. Ŭƥŀǿǿȧȧḓ īŧ ȧȧɠȧȧīƞ.]",
+    "description": "Error on saving a widget whose picture the device has deleted, e.g. after the settings stayed open for a day"
+  },
+  "LDBHp/p81S": {
+    "source": "Invalid time format!",
+    "translation": "[Īƞṽȧȧŀīḓ ŧīḿḗḗ ƒǿǿřḿȧȧŧ!]",
+    "description": "Error when a time of day, such as when night mode starts, is not in hours and minutes"
+  },
+  "LdJ3IbQFiJ": {
+    "source": "Line {line}: brackets must hold an IPv6 address.",
+    "translation": "[Ŀīƞḗḗ {line}: ƀřȧȧƈķḗḗŧş ḿŭŭşŧ ħǿǿŀḓ ȧȧƞ ĪƤṽ6 ȧȧḓḓřḗḗşş.]",
+    "description": "Error under an account's allowed hosts list; line is the entry's line number"
+  },
+  "Lfe9zEjKaa": {
+    "source": "Line {line}: a wildcard needs a domain right after \"*.\".",
+    "translation": "[Ŀīƞḗḗ {line}: ȧȧ ẇīŀḓƈȧȧřḓ ƞḗḗḗḗḓş ȧȧ ḓǿǿḿȧȧīƞ řīɠħŧ ȧȧƒŧḗḗř \"*.\".]",
+    "description": "Error under an account's allowed hosts list; line is the entry's line number"
+  },
+  "LhOOlpx6Af": {
+    "source": "The upload ended before the archive was complete.",
+    "translation": "[Ŧħḗḗ ŭŭƥŀǿǿȧȧḓ ḗḗƞḓḗḗḓ ƀḗḗƒǿǿřḗḗ ŧħḗḗ ȧȧřƈħīṽḗḗ ẇȧȧş ƈǿǿḿƥŀḗḗŧḗḗ.]",
+    "description": "Error when a widget package upload broke off midway"
+  },
+  "LloWt957Ez": {
+    "source": "This slot does not exist!",
+    "translation": "[Ŧħīş şŀǿǿŧ ḓǿǿḗḗş ƞǿǿŧ ḗḗẋīşŧ!]",
+    "description": "Error on a widget's row or column in a combined scene"
+  },
+  "LmOJe5rX2r": {
+    "source": "Wi-Fi Connection",
+    "translation": "[Ẇī-Ƒī Ƈǿǿƞƞḗḗƈŧīǿǿƞ]",
+    "description": "Settings tray, header over the connected network"
+  },
+  "LyJkem2Xkh": {
+    "source": "or scan the QR code",
+    "translation": "[ǿǿř şƈȧȧƞ ŧħḗḗ ɊŘ ƈǿǿḓḗḗ]",
+    "description": "Device-info connect screen, under the address: the QR code beside it opens the same page"
+  },
+  "M4vLI4nG4+": {
+    "source": "or connect the Ethernet cable",
+    "translation": "[ǿǿř ƈǿǿƞƞḗḗƈŧ ŧħḗḗ Ḗŧħḗḗřƞḗḗŧ ƈȧȧƀŀḗḗ]",
+    "description": "Device-info setup line under the Wi-Fi instructions, the wired alternative on a board with an Ethernet port"
+  },
+  "MA60bY5quH": {
+    "source": "Cannot check for upgrade: no package server offers \"{package}\".",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ƞǿǿ ƥȧȧƈķȧȧɠḗḗ şḗḗřṽḗḗř ǿǿƒƒḗḗřş \"{package}\".]",
+    "description": "Error when checking for an upgrade that was to install a package no package server offers; package is its name"
+  },
+  "MKzfvLJWUZ": {
+    "source": "This is only available while the device's Wi-Fi is being set up.",
+    "translation": "[Ŧħīş īş ǿǿƞŀẏ ȧȧṽȧȧīŀȧȧƀŀḗḗ ẇħīŀḗḗ ŧħḗḗ ḓḗḗṽīƈḗḗ'ş Ẇī-Ƒī īş ƀḗḗīƞɠ şḗḗŧ ŭŭƥ.]",
+    "description": "Error when the setup's Wi-Fi step is used while the device is not waiting for Wi-Fi settings"
+  },
+  "Mqtr+zrQRo": {
+    "source": "Line {line}: only \":port\" may follow the \"]\".",
+    "translation": "[Ŀīƞḗḗ {line}: ǿǿƞŀẏ \":ƥǿǿřŧ\" ḿȧȧẏ ƒǿǿŀŀǿǿẇ ŧħḗḗ \"]\".]",
+    "description": "Error under an account's allowed hosts list; line is the entry's line number, port is written as it must be typed"
+  },
+  "N2MV6RUHdn": {
+    "source": "Scene not found!",
+    "translation": "[Şƈḗḗƞḗḗ ƞǿǿŧ ƒǿǿŭŭƞḓ!]",
+    "description": "Error when a scene no longer exists on the device"
+  },
+  "N2SWYpiACP": {
+    "source": "Must be an object",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ȧȧƞ ǿǿƀĵḗḗƈŧ]",
+    "description": "Error on a widget list row; an object is a set of fields"
+  },
+  "N3uTWaGA5X": {
+    "source": "Failed to save language!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŀȧȧƞɠŭŭȧȧɠḗḗ!]",
+    "description": "Error when the device could not store the language just chosen"
+  },
+  "N688POkDYl": {
+    "source": "The device did not start the connection. Try again.",
+    "translation": "[Ŧħḗḗ ḓḗḗṽīƈḗḗ ḓīḓ ƞǿǿŧ şŧȧȧřŧ ŧħḗḗ ƈǿǿƞƞḗḗƈŧīǿǿƞ. Ŧřẏ ȧȧɠȧȧīƞ.]",
+    "description": "Device-info Wi-Fi setup, the body of the dialog when the device refused to join for a reason this screen has no words for"
+  },
+  "NLjMorW7LO": {
+    "source": "Lost track of the upgrade; it may still be running.",
+    "translation": "[Ŀǿǿşŧ ŧřȧȧƈķ ǿǿƒ ŧħḗḗ ŭŭƥɠřȧȧḓḗḗ; īŧ ḿȧȧẏ şŧīŀŀ ƀḗḗ řŭŭƞƞīƞɠ.]",
+    "description": "Error when the device stopped seeing the progress of an upgrade it started"
+  },
+  "O/OiMgIk4g": {
+    "source": "Cannot check for upgrade: no packages are published for firmware {firmware} yet.",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ƞǿǿ ƥȧȧƈķȧȧɠḗḗş ȧȧřḗḗ ƥŭŭƀŀīşħḗḗḓ ƒǿǿř ƒīřḿẇȧȧřḗḗ {firmware} ẏḗḗŧ.]",
+    "description": "Error when checking for an upgrade before the packages for a firmware version are released; firmware is a version such as 26.10"
+  },
+  "OCm3mUiaLn": {
+    "source": "Choose a temperature unit",
+    "translation": "[Ƈħǿǿǿǿşḗḗ ȧȧ ŧḗḗḿƥḗḗřȧȧŧŭŭřḗḗ ŭŭƞīŧ]",
+    "description": "Error under the temperature unit field when nothing is chosen"
+  },
+  "OWV4zp14B/": {
+    "source": "Activating packages",
+    "translation": "[Ȧƈŧīṽȧȧŧīƞɠ ƥȧȧƈķȧȧɠḗḗş]",
+    "description": "Upgrade overlay title while the new packages are switched in"
+  },
+  "OmR2aYaKW7": {
+    "source": "This widget is not installed.",
+    "translation": "[Ŧħīş ẇīḓɠḗḗŧ īş ƞǿǿŧ īƞşŧȧȧŀŀḗḗḓ.]",
+    "description": "Error when adding or editing a widget whose package is gone from the device"
+  },
+  "P8lT7FDrGZ": {
+    "source": "Starting Wi-Fi setup…",
+    "translation": "[Şŧȧȧřŧīƞɠ Ẇī-Ƒī şḗḗŧŭŭƥ…]",
+    "description": "Settings tray notice title after the Wi-Fi reconfigure hold completed"
+  },
+  "PSTdgryZCA": {
+    "source": "Activating",
+    "translation": "[Ȧƈŧīṽȧȧŧīƞɠ]",
+    "description": "Upgrade overlay, short title before a percentage on a small display: activating packages"
+  },
+  "PbuJa42pVy": {
+    "source": "Failed to schedule the alarm!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şƈħḗḗḓŭŭŀḗḗ ŧħḗḗ ȧȧŀȧȧřḿ!]",
+    "description": "Error when the device could not set up an alarm to ring at its time"
+  },
+  "PwCjWKN6cR": {
+    "source": "A full screen widget cannot be resized.",
+    "translation": "[Ȧ ƒŭŭŀŀ şƈřḗḗḗḗƞ ẇīḓɠḗḗŧ ƈȧȧƞƞǿǿŧ ƀḗḗ řḗḗşīẑḗḗḓ.]",
+    "description": "Error when changing the size of a full screen scene's widget"
+  },
+  "PwddTctIJq": {
+    "source": "Ethernet is not connected, so Wi-Fi setup is required.",
+    "translation": "[Ḗŧħḗḗřƞḗḗŧ īş ƞǿǿŧ ƈǿǿƞƞḗḗƈŧḗḗḓ, şǿǿ Ẇī-Ƒī şḗḗŧŭŭƥ īş řḗḗɋŭŭīřḗḗḓ.]",
+    "description": "Error when skipping the setup's Wi-Fi step while no Ethernet cable is plugged in"
+  },
+  "Q1wMBRqo8Z": {
+    "source": "{uploaded} has the uid of the installed widget {installed}: only one of them would show.",
+    "translation": "[{uploaded} ħȧȧş ŧħḗḗ ŭŭīḓ ǿǿƒ ŧħḗḗ īƞşŧȧȧŀŀḗḗḓ ẇīḓɠḗḗŧ {installed}: ǿǿƞŀẏ ǿǿƞḗḗ ǿǿƒ ŧħḗḗḿ ẇǿǿŭŭŀḓ şħǿǿẇ.]",
+    "description": "Error when an uploaded widget has the identifier of an installed one; uploaded and installed are folder names; uid is short for unique identifier"
+  },
+  "Q2f5ufkQwL": {
+    "source": "Failed to save the data collection setting!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ḓȧȧŧȧȧ ƈǿǿŀŀḗḗƈŧīǿǿƞ şḗḗŧŧīƞɠ!]",
+    "description": "Error when the device could not store whether it may collect usage data"
+  },
+  "Q8SgKnJKOg": {
+    "source": "Widget package rejected: widget was built with WASM protocol v{package}, but this device supports only v{device}. Rebuild it with a matching SDK, or update the device if the widget's protocol is newer.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ẇīḓɠḗḗŧ ẇȧȧş ƀŭŭīŀŧ ẇīŧħ ẆȦŞḾ ƥřǿǿŧǿǿƈǿǿŀ ṽ{package}, ƀŭŭŧ ŧħīş ḓḗḗṽīƈḗḗ şŭŭƥƥǿǿřŧş ǿǿƞŀẏ ṽ{device}. Řḗḗƀŭŭīŀḓ īŧ ẇīŧħ ȧȧ ḿȧȧŧƈħīƞɠ ŞḒĶ, ǿǿř ŭŭƥḓȧȧŧḗḗ ŧħḗḗ ḓḗḗṽīƈḗḗ īƒ ŧħḗḗ ẇīḓɠḗḗŧ'ş ƥřǿǿŧǿǿƈǿǿŀ īş ƞḗḗẇḗḗř.]",
+    "description": "Error on an uploaded widget package built for another version of the device's interface; package and device are whole version numbers; WASM and SDK are technology names"
+  },
+  "Q9VD2/VVOE": {
+    "source": "Password",
+    "translation": "[Ƥȧȧşşẇǿǿřḓ]",
+    "description": "Device-info Wi-Fi setup, the label of the form's row for the password of the network typed in by hand"
+  },
+  "QOg9GHpuiu": {
+    "source": "Invalid time!",
+    "translation": "[Īƞṽȧȧŀīḓ ŧīḿḗḗ!]",
+    "description": "Error under an alarm's time field when it is not a time of day"
+  },
+  "QwaVGAL8KH": {
+    "source": "Reconfigure Wi-Fi",
+    "translation": "[Řḗḗƈǿǿƞƒīɠŭŭřḗḗ Ẇī-Ƒī]",
+    "description": "Device-info Wi-Fi setup, the screen's one-line heading while a device redoes its Wi-Fi; keep it about as short as the English"
+  },
+  "RKPljShnpm": {
+    "source": "Update Failed",
+    "translation": "[Ŭƥḓȧȧŧḗḗ Ƒȧȧīŀḗḗḓ]",
+    "description": "Upgrade overlay title once the upgrade has failed"
+  },
+  "RKTaOddcJj": {
+    "source": "Connecting to Wi-Fi...",
+    "translation": "[Ƈǿǿƞƞḗḗƈŧīƞɠ ŧǿǿ Ẇī-Ƒī...]",
+    "description": "Device-info screen title while the device joins a Wi-Fi network"
+  },
+  "ROOuiaa8x5": {
+    "source": "Failed to apply the settings to the widget!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ȧȧƥƥŀẏ ŧħḗḗ şḗḗŧŧīƞɠş ŧǿǿ ŧħḗḗ ẇīḓɠḗḗŧ!]",
+    "description": "Error when a running widget did not take its changed settings"
+  },
+  "Rh2wsuyizL": {
+    "source": "Invalid URL!",
+    "translation": "[Īƞṽȧȧŀīḓ ŬŘĿ!]",
+    "description": "Error under the mining pool's address field"
+  },
+  "Rn6ggDTH9e": {
+    "source": "Failed to save the number format!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ƞŭŭḿƀḗḗř ƒǿǿřḿȧȧŧ!]",
+    "description": "Error when the device could not store how numbers are grouped and punctuated"
+  },
+  "S615Bp6/AD": {
+    "source": "Widget package rejected: not a valid NAR archive.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ƞǿǿŧ ȧȧ ṽȧȧŀīḓ ȠȦŘ ȧȧřƈħīṽḗḗ.]",
+    "description": "Error when an uploaded file cannot be read as an archive; NAR is a file format"
+  },
+  "S6DYT1b/D3": {
+    "source": "Alarm",
+    "translation": "[Ȧŀȧȧřḿ]",
+    "description": "Ringing alarm screen, above the time, when the owner gave the alarm no name"
+  },
+  "S90IlkNK3l": {
+    "source": "Failed to detect current version!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ḓḗḗŧḗḗƈŧ ƈŭŭřřḗḗƞŧ ṽḗḗřşīǿǿƞ!]",
+    "description": "Error when the device cannot tell which firmware version it runs"
+  },
+  "SRD3jRV1NY": {
+    "source": "Upgrade failed!",
+    "translation": "[Ŭƥɠřȧȧḓḗḗ ƒȧȧīŀḗḗḓ!]",
+    "description": "Error when a system upgrade that had started did not finish"
+  },
+  "ST1ER9g1Xg": {
+    "source": "{uploaded} cannot be installed next to the widgets installed under {name}/: only one of them would show.",
+    "translation": "[{uploaded} ƈȧȧƞƞǿǿŧ ƀḗḗ īƞşŧȧȧŀŀḗḗḓ ƞḗḗẋŧ ŧǿǿ ŧħḗḗ ẇīḓɠḗḗŧş īƞşŧȧȧŀŀḗḗḓ ŭŭƞḓḗḗř {name}/: ǿǿƞŀẏ ǿǿƞḗḗ ǿǿƒ ŧħḗḗḿ ẇǿǿŭŭŀḓ şħǿǿẇ.]",
+    "description": "Error when an uploaded widget's folder clashes with a folder of installed widgets; uploaded and name are folder names"
+  },
+  "Sd6MP8bjly": {
+    "source": "Unknown field!",
+    "translation": "[Ŭƞķƞǿǿẇƞ ƒīḗḗŀḓ!]",
+    "description": "Error when saving an account with a field its credential type does not have"
+  },
+  "SfQ6MwX6ZT": {
+    "source": "It used too many resources and was suspended.",
+    "translation": "[Īŧ ŭŭşḗḗḓ ŧǿǿǿǿ ḿȧȧƞẏ řḗḗşǿǿŭŭřƈḗḗş ȧȧƞḓ ẇȧȧş şŭŭşƥḗḗƞḓḗḗḓ.]",
+    "description": "Banner line under the stopped-widget title"
+  },
+  "SjBe8OZpAo": {
+    "source": "{count, plural, one {Must have at most {count} item} other {Must have at most {count} items}}",
+    "translation": "[{count, plural, one {Ḿŭŭşŧ ħȧȧṽḗḗ ȧȧŧ ḿǿǿşŧ {count} īŧḗḗḿ} other {Ḿŭŭşŧ ħȧȧṽḗḗ ȧȧŧ ḿǿǿşŧ {count} īŧḗḗḿş}}]",
+    "description": "Error under a widget list setting; count is the most rows allowed"
+  },
+  "SrvTP45c6R": {
+    "source": "Failed to get MAC address!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ɠḗḗŧ ḾȦƇ ȧȧḓḓřḗḗşş!]",
+    "description": "Error when the device could not read its own MAC address, the network card's hardware address"
+  },
+  "SyLMkEaaR6": {
+    "source": "The archive must be sent as {content_type}.",
+    "translation": "[Ŧħḗḗ ȧȧřƈħīṽḗḗ ḿŭŭşŧ ƀḗḗ şḗḗƞŧ ȧȧş {content_type}.]",
+    "description": "Error when a widget package upload does not say it is an archive; content_type is a technical name"
+  },
+  "T5TLaa0vPb": {
+    "source": "Must be a finite number",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ȧȧ ƒīƞīŧḗḗ ƞŭŭḿƀḗḗř]",
+    "description": "Error under a numeric widget setting holding infinity"
+  },
+  "T74EXvLiN4": {
+    "source": "System upgrade is in progress.",
+    "translation": "[Şẏşŧḗḗḿ ŭŭƥɠřȧȧḓḗḗ īş īƞ ƥřǿǿɠřḗḗşş.]",
+    "description": "Error when an upgrade is asked for while another is running"
+  },
+  "T8w3QvnUMe": {
+    "source": "Failed to verify downloaded firmware!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ṽḗḗřīƒẏ ḓǿǿẇƞŀǿǿȧȧḓḗḗḓ ƒīřḿẇȧȧřḗḗ!]",
+    "description": "Error when a downloaded firmware image cannot be checked against its expected hash"
+  },
+  "TDA31Tk5dv": {
+    "source": "This credential type already sets where its secret may go.",
+    "translation": "[Ŧħīş ƈřḗḗḓḗḗƞŧīȧȧŀ ŧẏƥḗḗ ȧȧŀřḗḗȧȧḓẏ şḗḗŧş ẇħḗḗřḗḗ īŧş şḗḗƈřḗḗŧ ḿȧȧẏ ɠǿǿ.]",
+    "description": "Error under an account's allowed hosts list on a credential type whose hosts are fixed"
+  },
+  "THxf/nn+kP": {
+    "source": "Another widget is already in that slot.",
+    "translation": "[Ȧƞǿǿŧħḗḗř ẇīḓɠḗḗŧ īş ȧȧŀřḗḗȧȧḓẏ īƞ ŧħȧȧŧ şŀǿǿŧ.]",
+    "description": "Error when placing a widget in a combined scene over another one"
+  },
+  "TK0DK0guj4": {
+    "source": "Incorrect current password!",
+    "translation": "[Īƞƈǿǿřřḗḗƈŧ ƈŭŭřřḗḗƞŧ ƥȧȧşşẇǿǿřḓ!]",
+    "description": "Error under the current password field when changing or removing the password"
+  },
+  "TSsTbYxGkT": {
+    "source": "Boser rejected the session.",
+    "translation": "[Ɓǿǿşḗḗř řḗḗĵḗḗƈŧḗḗḓ ŧħḗḗ şḗḗşşīǿǿƞ.]",
+    "description": "Error when Boser does not accept the signed-in user's session for an upgrade; Boser is a product name"
+  },
+  "TY9EsA30Fh": {
+    "source": "Failed to save the alarms!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ȧȧŀȧȧřḿş!]",
+    "description": "Error when the device could not store a change to its alarms"
+  },
+  "TfM95g6WPR": {
+    "source": "Must be one of the listed options",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ǿǿƞḗḗ ǿǿƒ ŧħḗḗ ŀīşŧḗḗḓ ǿǿƥŧīǿǿƞş]",
+    "description": "Error under a widget setting with fixed choices"
+  },
+  "TgBpZ+j63K": {
+    "source": "Couldn't connect",
+    "translation": "[Ƈǿǿŭŭŀḓƞ'ŧ ƈǿǿƞƞḗḗƈŧ]",
+    "description": "Device-info Wi-Fi setup, the title of a dialog over the network list after joining a network did not work, when the network's name is not known"
+  },
+  "ThipVUkl7p": {
+    "source": "Boser is unreachable.",
+    "translation": "[Ɓǿǿşḗḗř īş ŭŭƞřḗḗȧȧƈħȧȧƀŀḗḗ.]",
+    "description": "Error when the device cannot connect to Boser for an upgrade; Boser is a product name"
+  },
+  "TrLuG4m0Wz": {
+    "source": "Repeats item {position}!",
+    "translation": "[Řḗḗƥḗḗȧȧŧş īŧḗḗḿ {position}!]",
+    "description": "Error on a widget list row; position is the earlier row's number"
+  },
+  "TsdrcB/ovR": {
+    "source": "Invalid API key!",
+    "translation": "[Īƞṽȧȧŀīḓ ȦƤĪ ķḗḗẏ!]",
+    "description": "Error under an account's token field when Braiins Pool refused the token"
+  },
+  "TsmVEHxWfm": {
+    "source": "{count, plural, one {Must be at least {count} character} other {Must be at least {count} characters}}",
+    "translation": "[{count, plural, one {Ḿŭŭşŧ ƀḗḗ ȧȧŧ ŀḗḗȧȧşŧ {count} ƈħȧȧřȧȧƈŧḗḗř} other {Ḿŭŭşŧ ƀḗḗ ȧȧŧ ŀḗḗȧȧşŧ {count} ƈħȧȧřȧȧƈŧḗḗřş}}]",
+    "description": "Error under a widget text setting; count is the shortest allowed"
+  },
+  "Tz1KEWXgJ3": {
+    "source": "Failed to set the sound volume!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şḗḗŧ ŧħḗḗ şǿǿŭŭƞḓ ṽǿǿŀŭŭḿḗḗ!]",
+    "description": "Error when the device could not apply the sound volume setting"
+  },
+  "UHAY858rQD": {
+    "source": "Failed to save the night mode LED notifications setting!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ƞīɠħŧ ḿǿǿḓḗḗ ĿḖḒ ƞǿǿŧīƒīƈȧȧŧīǿǿƞş şḗḗŧŧīƞɠ!]",
+    "description": "Error when the device could not store whether its LEDs show notifications during night mode"
+  },
+  "UHtDYnhEDI": {
+    "source": "Failed to record the pending widget install!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ řḗḗƈǿǿřḓ ŧħḗḗ ƥḗḗƞḓīƞɠ ẇīḓɠḗḗŧ īƞşŧȧȧŀŀ!]",
+    "description": "Error when the device could not save which widget it is about to install"
+  },
+  "UPbI9LCXjB": {
+    "source": "Could not run the check, so this token is unverified.",
+    "translation": "[Ƈǿǿŭŭŀḓ ƞǿǿŧ řŭŭƞ ŧħḗḗ ƈħḗḗƈķ, şǿǿ ŧħīş ŧǿǿķḗḗƞ īş ŭŭƞṽḗḗřīƒīḗḗḓ.]",
+    "description": "Error under an account's token field when the device could not start the check"
+  },
+  "UfnzFnesQd": {
+    "source": "Must be at most {max} bytes",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ȧȧŧ ḿǿǿşŧ {max} ƀẏŧḗḗş]",
+    "description": "Error under a widget text setting; max is a whole number"
+  },
+  "UkW/zUhInw": {
+    "source": "SETUP",
+    "translation": "[ŞḖŦŬƤ]",
+    "description": "Settings tray, short badge in capitals beside the Wi-Fi setup network's name; five characters or fewer"
+  },
+  "V+CNTuUhBO": {
+    "source": "This position is past the end of the list!",
+    "translation": "[Ŧħīş ƥǿǿşīŧīǿǿƞ īş ƥȧȧşŧ ŧħḗḗ ḗḗƞḓ ǿǿƒ ŧħḗḗ ŀīşŧ!]",
+    "description": "Error when moving a scene to a position its list does not have"
+  },
+  "V+YnZmrE3v": {
+    "source": "Reconfigure Wi-Fi",
+    "translation": "[Řḗḗƈǿǿƞƒīɠŭŭřḗḗ Ẇī-Ƒī]",
+    "description": "Device-info eyebrow above the setup screens while a device redoes its Wi-Fi"
+  },
+  "VH1ha1g3d5": {
+    "source": "This device does not support that transition effect.",
+    "translation": "[Ŧħīş ḓḗḗṽīƈḗḗ ḓǿǿḗḗş ƞǿǿŧ şŭŭƥƥǿǿřŧ ŧħȧȧŧ ŧřȧȧƞşīŧīǿǿƞ ḗḗƒƒḗḗƈŧ.]",
+    "description": "Error when saving widget cycling with a transition this firmware does not know"
+  },
+  "VmKfjKuzX9": {
+    "source": "This operation is managed by Boser on this platform.",
+    "translation": "[Ŧħīş ǿǿƥḗḗřȧȧŧīǿǿƞ īş ḿȧȧƞȧȧɠḗḗḓ ƀẏ Ɓǿǿşḗḗř ǿǿƞ ŧħīş ƥŀȧȧŧƒǿǿřḿ.]",
+    "description": "Error when the device refuses an operation because Boser owns it on this hardware; Boser is a product name"
+  },
+  "VpA1BfAkrG": {
+    "source": "{count, plural, one {Cannot check for upgrade: package source is incomplete; required system package {names} is missing.} other {Cannot check for upgrade: package source is incomplete; required system packages {names} are missing.}}",
+    "translation": "[{count, plural, one {Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ƥȧȧƈķȧȧɠḗḗ şǿǿŭŭřƈḗḗ īş īƞƈǿǿḿƥŀḗḗŧḗḗ; řḗḗɋŭŭīřḗḗḓ şẏşŧḗḗḿ ƥȧȧƈķȧȧɠḗḗ {names} īş ḿīşşīƞɠ.} other {Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ƥȧȧƈķȧȧɠḗḗ şǿǿŭŭřƈḗḗ īş īƞƈǿǿḿƥŀḗḗŧḗḗ; řḗḗɋŭŭīřḗḗḓ şẏşŧḗḗḿ ƥȧȧƈķȧȧɠḗḗş {names} ȧȧřḗḗ ḿīşşīƞɠ.}}]",
+    "description": "Error when checking for an upgrade; count is how many packages are missing; names is a comma-separated list of their quoted names"
+  },
+  "VstI3V3Hsf": {
+    "source": "Wi-Fi SSID",
+    "translation": "[Ẇī-Ƒī ŞŞĪḒ]",
+    "description": "Device-info label above the name of the Wi-Fi network joined or offered"
+  },
+  "WHbVPT51W7": {
+    "source": "Your device is being set up...",
+    "translation": "[Ẏǿǿŭŭř ḓḗḗṽīƈḗḗ īş ƀḗḗīƞɠ şḗḗŧ ŭŭƥ...]",
+    "description": "Device-info title while a miner leaves its setup network for the chosen one"
+  },
+  "WL8AgmmVmt": {
+    "source": "Cannot check for upgrade: the firmware index is unusable for this system version.",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ŧħḗḗ ƒīřḿẇȧȧřḗḗ īƞḓḗḗẋ īş ŭŭƞŭŭşȧȧƀŀḗḗ ƒǿǿř ŧħīş şẏşŧḗḗḿ ṽḗḗřşīǿǿƞ.]",
+    "description": "Error when checking for an upgrade and the downloaded firmware index lists a version twice or offers only a downgrade across a major version"
+  },
+  "WPLNkBNuHa": {
+    "source": "Downloading firmware",
+    "translation": "[Ḓǿǿẇƞŀǿǿȧȧḓīƞɠ ƒīřḿẇȧȧřḗḗ]",
+    "description": "Upgrade overlay title during the firmware download"
+  },
+  "WPebreZslW": {
+    "source": "Invalid alarm ID!",
+    "translation": "[Īƞṽȧȧŀīḓ ȧȧŀȧȧřḿ ĪḒ!]",
+    "description": "Error when a request names an alarm by an identifier that is malformed"
+  },
+  "WQSFI9ny+v": {
+    "source": "Enter the network's name.",
+    "translation": "[Ḗƞŧḗḗř ŧħḗḗ ƞḗḗŧẇǿǿřķ'ş ƞȧȧḿḗḗ.]",
+    "description": "Device-info Wi-Fi setup, the body of the dialog when a network typed in by hand was given no name"
+  },
+  "WavM3uFvMw": {
+    "source": "A full screen widget cannot be removed from its scene.",
+    "translation": "[Ȧ ƒŭŭŀŀ şƈřḗḗḗḗƞ ẇīḓɠḗḗŧ ƈȧȧƞƞǿǿŧ ƀḗḗ řḗḗḿǿǿṽḗḗḓ ƒřǿǿḿ īŧş şƈḗḗƞḗḗ.]",
+    "description": "Error when removing the only widget of a full screen scene"
+  },
+  "WjT+LdMYru": {
+    "source": "Some of the fields are invalid.",
+    "translation": "[Şǿǿḿḗḗ ǿǿƒ ŧħḗḗ ƒīḗḗŀḓş ȧȧřḗḗ īƞṽȧȧŀīḓ.]",
+    "description": "Error above a form the device refused, with the reasons under its fields"
+  },
+  "WwJH+otMvZ": {
+    "source": "Another connection is being set up.{br}Try again in a moment.",
+    "translation": "[Ȧƞǿǿŧħḗḗř ƈǿǿƞƞḗḗƈŧīǿǿƞ īş ƀḗḗīƞɠ şḗḗŧ ŭŭƥ.{br}Ŧřẏ ȧȧɠȧȧīƞ īƞ ȧȧ ḿǿǿḿḗḗƞŧ.]",
+    "description": "Device-info Wi-Fi setup, the body of the dialog when the device refused to join because it was already joining a network or switching to its cable. br breaks the line; place it between the sentences"
+  },
+  "X2GkeraLfg": {
+    "source": "Wi-Fi setup is required on this device.",
+    "translation": "[Ẇī-Ƒī şḗḗŧŭŭƥ īş řḗḗɋŭŭīřḗḗḓ ǿǿƞ ŧħīş ḓḗḗṽīƈḗḗ.]",
+    "description": "Error when skipping the setup's Wi-Fi step on a device that cannot work without Wi-Fi"
+  },
+  "X2OfVrmj9/": {
+    "source": "Looking for networks…",
+    "translation": "[Ŀǿǿǿǿķīƞɠ ƒǿǿř ƞḗḗŧẇǿǿřķş…]",
+    "description": "Device-info Wi-Fi list, shown in place of the networks while a scan has found none; the device keeps looking"
+  },
+  "XAK9Pep0j+": {
+    "source": "Reconfigure Wi-Fi",
+    "translation": "[Řḗḗƈǿǿƞƒīɠŭŭřḗḗ Ẇī-Ƒī]",
+    "description": "Settings tray, label under the Wi-Fi reconfigure button"
+  },
+  "XQCX+MAgzp": {
+    "source": "Line {line}: the \"[\" is never closed.",
+    "translation": "[Ŀīƞḗḗ {line}: ŧħḗḗ \"[\" īş ƞḗḗṽḗḗř ƈŀǿǿşḗḗḓ.]",
+    "description": "Error under an account's allowed hosts list; line is the entry's line number"
+  },
+  "XbKUxAW12P": {
+    "source": "This device does not support that size.",
+    "translation": "[Ŧħīş ḓḗḗṽīƈḗḗ ḓǿǿḗḗş ƞǿǿŧ şŭŭƥƥǿǿřŧ ŧħȧȧŧ şīẑḗḗ.]",
+    "description": "Error on a widget's size when the request names a size this firmware does not know"
+  },
+  "Xj08Iy+sHN": {
+    "source": "Failed to save the boot sound setting!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ƀǿǿǿǿŧ şǿǿŭŭƞḓ şḗḗŧŧīƞɠ!]",
+    "description": "Error when the device could not store whether it plays a sound when it starts"
+  },
+  "XoQtZlfRZz": {
+    "source": "in {minutes, plural, one {{minutes} minute} other {{minutes} minutes}} {seconds, plural, one {{seconds} second} other {{seconds} seconds}}",
+    "translation": "[īƞ {minutes, plural, one {{minutes} ḿīƞŭŭŧḗḗ} other {{minutes} ḿīƞŭŭŧḗḗş}} {seconds, plural, one {{seconds} şḗḗƈǿǿƞḓ} other {{seconds} şḗḗƈǿǿƞḓş}}]",
+    "description": "Relative time label for a moment ahead, minutes and seconds spelled out; both are whole numbers"
+  },
+  "XuvUZVVK7t": {
+    "source": "Setup didn't open on its own?",
+    "translation": "[Şḗḗŧŭŭƥ ḓīḓƞ'ŧ ǿǿƥḗḗƞ ǿǿƞ īŧş ǿǿẇƞ?]",
+    "description": "Device-info Wi-Fi setup, headline beside the QR code once a phone or computer has joined the device's setup network but its browser may not have opened the setup"
+  },
+  "Xxm9GzKKfm": {
+    "source": "This network needs a password.",
+    "translation": "[Ŧħīş ƞḗḗŧẇǿǿřķ ƞḗḗḗḗḓş ȧȧ ƥȧȧşşẇǿǿřḓ.]",
+    "description": "Device-info Wi-Fi setup, the body of the dialog when the network's password was left empty"
+  },
+  "YBaDTp75gI": {
+    "source": "Restart {device_name} to try again",
+    "translation": "[Řḗḗşŧȧȧřŧ {device_name} ŧǿǿ ŧřẏ ȧȧɠȧȧīƞ]",
+    "description": "Device-info setup failure line asking the user to restart; device_name is the product name"
+  },
+  "YCJHkln//6": {
+    "source": "Join this network from your phone to reconfigure Wi-Fi.",
+    "translation": "[Ĵǿǿīƞ ŧħīş ƞḗḗŧẇǿǿřķ ƒřǿǿḿ ẏǿǿŭŭř ƥħǿǿƞḗḗ ŧǿǿ řḗḗƈǿǿƞƒīɠŭŭřḗḗ Ẇī-Ƒī.]",
+    "description": "Settings tray, hint under the setup network's name"
+  },
+  "YJr+4bxqGL": {
+    "source": "Cannot check for upgrade: package index is unusable.",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ƥȧȧƈķȧȧɠḗḗ īƞḓḗḗẋ īş ŭŭƞŭŭşȧȧƀŀḗḗ.]",
+    "description": "Error when checking for an upgrade and the downloaded list of available packages cannot be used"
+  },
+  "YMraklGAiK": {
+    "source": "Too many widgets are running. The limit is {max}.",
+    "translation": "[Ŧǿǿǿǿ ḿȧȧƞẏ ẇīḓɠḗḗŧş ȧȧřḗḗ řŭŭƞƞīƞɠ. Ŧħḗḗ ŀīḿīŧ īş {max}.]",
+    "description": "Error when enabling more widgets than the device runs at once; max is a whole number"
+  },
+  "YhMJTmrA8+": {
+    "source": "Line {line}: brackets can only open an IPv6 literal.",
+    "translation": "[Ŀīƞḗḗ {line}: ƀřȧȧƈķḗḗŧş ƈȧȧƞ ǿǿƞŀẏ ǿǿƥḗḗƞ ȧȧƞ ĪƤṽ6 ŀīŧḗḗřȧȧŀ.]",
+    "description": "Error under an account's allowed hosts list; line is the entry's line number, a literal is an address written out in full"
+  },
+  "YiRzWk65sa": {
+    "source": "Widget not found!",
+    "translation": "[Ẇīḓɠḗḗŧ ƞǿǿŧ ƒǿǿŭŭƞḓ!]",
+    "description": "Error when a widget no longer exists on the device"
+  },
+  "Z+u4emuLEZ": {
+    "source": "This is only available while the device is being set up.",
+    "translation": "[Ŧħīş īş ǿǿƞŀẏ ȧȧṽȧȧīŀȧȧƀŀḗḗ ẇħīŀḗḗ ŧħḗḗ ḓḗḗṽīƈḗḗ īş ƀḗḗīƞɠ şḗḗŧ ŭŭƥ.]",
+    "description": "Error when the setup's language picker is used on a device that has finished its setup"
+  },
+  "Z2SM+pi5sw": {
+    "source": "Security",
+    "translation": "[Şḗḗƈŭŭřīŧẏ]",
+    "description": "Device-info Wi-Fi setup, the title of the screen that picks how the network typed in by hand is secured, such as WPA2; the network's name follows it"
+  },
+  "Z5rrTOUCPg": {
+    "source": "Failed to scan Wi-Fi networks!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şƈȧȧƞ Ẇī-Ƒī ƞḗḗŧẇǿǿřķş!]",
+    "description": "Error when the device could not list the Wi-Fi networks around it"
+  },
+  "ZHOvT3FLqX": {
+    "source": "Network name",
+    "translation": "[Ƞḗḗŧẇǿǿřķ ƞȧȧḿḗḗ]",
+    "description": "Device-info Wi-Fi setup, the label of the form's row for the name of the network typed in by hand"
+  },
+  "ZYsJqySQkU": {
+    "source": "Failed to save the unit system!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ŭŭƞīŧ şẏşŧḗḗḿ!]",
+    "description": "Error when the device could not store whether it uses metric or imperial units"
+  },
+  "ZpCy/HX3vw": {
+    "source": "Set up in a{br}web browser",
+    "translation": "[Şḗḗŧ ŭŭƥ īƞ ȧȧ{br}ẇḗḗƀ ƀřǿǿẇşḗḗř]",
+    "description": "Device-info Wi-Fi setup, a two-line switch segment: join the device's setup network from a phone or computer and finish in its web browser. The other segment reads 'Set up on this device'. br breaks the name onto its second line; place it to split the name into two even lines"
+  },
+  "ZpT42pFYon": {
+    "source": "Applying firmware",
+    "translation": "[Ȧƥƥŀẏīƞɠ ƒīřḿẇȧȧřḗḗ]",
+    "description": "Upgrade overlay title while the firmware is written"
+  },
+  "Zufrn9swhC": {
+    "source": "Choose a snooze limit",
+    "translation": "[Ƈħǿǿǿǿşḗḗ ȧȧ şƞǿǿǿǿẑḗḗ ŀīḿīŧ]",
+    "description": "Error under an alarm's snooze limit field when nothing is chosen"
+  },
+  "ZxWpIsL7nl": {
+    "source": "Starting...",
+    "translation": "[Şŧȧȧřŧīƞɠ...]",
+    "description": "Device-info Wi-Fi setup, shown with the switch segment 'Set up in a web browser' while the device's own setup network is still coming up, so that way cannot be picked yet: under its name, or in its place on a small screen; keep it as short as the English"
+  },
+  "ZytF+u89Vc": {
+    "source": "Keep the device plugged in and online during the update",
+    "translation": "[Ķḗḗḗḗƥ ŧħḗḗ ḓḗḗṽīƈḗḗ ƥŀŭŭɠɠḗḗḓ īƞ ȧȧƞḓ ǿǿƞŀīƞḗḗ ḓŭŭřīƞɠ ŧħḗḗ ŭŭƥḓȧȧŧḗḗ]",
+    "description": "Firmware upgrade overlay, below the title: warning not to unplug or disconnect the device"
+  },
+  "a6Q04bMOSz": {
+    "source": "Open the web browser at",
+    "translation": "[Ǿƥḗḗƞ ŧħḗḗ ẇḗḗƀ ƀřǿǿẇşḗḗř ȧȧŧ]",
+    "description": "Device-info wired setup, title above the setup wizard's address"
+  },
+  "aGOmDrXS9I": {
+    "source": "Widget package rejected: manifest.json declares programs, which an upload cannot ship yet.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ḿȧȧƞīƒḗḗşŧ.ĵşǿǿƞ ḓḗḗƈŀȧȧřḗḗş ƥřǿǿɠřȧȧḿş, ẇħīƈħ ȧȧƞ ŭŭƥŀǿǿȧȧḓ ƈȧȧƞƞǿǿŧ şħīƥ ẏḗḗŧ.]",
+    "description": "Error on an uploaded widget package whose manifest lists extra programs; manifest.json stays as it is"
+  },
+  "aHGy/uJJGR": {
+    "source": "Failed to set the night mode time interval!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şḗḗŧ ŧħḗḗ ƞīɠħŧ ḿǿǿḓḗḗ ŧīḿḗḗ īƞŧḗḗřṽȧȧŀ!]",
+    "description": "Error when the device could not apply the hours night mode runs between"
+  },
+  "aKk9WxdFBy": {
+    "source": "Line {line}: the part after \":\" is not a port number.",
+    "translation": "[Ŀīƞḗḗ {line}: ŧħḗḗ ƥȧȧřŧ ȧȧƒŧḗḗř \":\" īş ƞǿǿŧ ȧȧ ƥǿǿřŧ ƞŭŭḿƀḗḗř.]",
+    "description": "Error under an account's allowed hosts list; line is the entry's line number"
+  },
+  "aPSzirCPP0": {
+    "source": "Invalid sound!",
+    "translation": "[Īƞṽȧȧŀīḓ şǿǿŭŭƞḓ!]",
+    "description": "Error under an alarm's sound field when the device does not have the chosen sound"
+  },
+  "aVVyrmVavM": {
+    "source": "Join",
+    "translation": "[Ĵǿǿīƞ]",
+    "description": "Device-info Wi-Fi setup, the on-screen keyboard's confirm key: join the network with the typed password; the key is narrow on a small screen, so keep it to one very short word"
+  },
+  "awDGbtfzaX": {
+    "source": "Widget install failed. See the device log for details.",
+    "translation": "[Ẇīḓɠḗḗŧ īƞşŧȧȧŀŀ ƒȧȧīŀḗḗḓ. Şḗḗḗḗ ŧħḗḗ ḓḗḗṽīƈḗḗ ŀǿǿɠ ƒǿǿř ḓḗḗŧȧȧīŀş.]",
+    "description": "Error when the device could not install an uploaded widget for a reason of its own"
+  },
+  "awfSZJ0erv": {
+    "source": "Choose a widget size",
+    "translation": "[Ƈħǿǿǿǿşḗḗ ȧȧ ẇīḓɠḗḗŧ şīẑḗḗ]",
+    "description": "Error on a widget's size left unset"
+  },
+  "b19qkhY1lT": {
+    "source": "Cannot check for upgrade: package server configuration is unavailable.",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ƥȧȧƈķȧȧɠḗḗ şḗḗřṽḗḗř ƈǿǿƞƒīɠŭŭřȧȧŧīǿǿƞ īş ŭŭƞȧȧṽȧȧīŀȧȧƀŀḗḗ.]",
+    "description": "Error when checking for an upgrade and the list of package servers cannot be read"
+  },
+  "bFKhQ/MiVz": {
+    "source": "Downloading packages",
+    "translation": "[Ḓǿǿẇƞŀǿǿȧȧḓīƞɠ ƥȧȧƈķȧȧɠḗḗş]",
+    "description": "Upgrade overlay title during the package download"
+  },
+  "bTk5sO65FP": {
+    "source": "Cannot check for upgrade: no firmware is published for this device.",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ƞǿǿ ƒīřḿẇȧȧřḗḗ īş ƥŭŭƀŀīşħḗḗḓ ƒǿǿř ŧħīş ḓḗḗṽīƈḗḗ.]",
+    "description": "Error when checking for an upgrade on hardware no firmware image is published for"
+  },
+  "bZW/Dljxnk": {
+    "source": "This is only available once the device has finished its setup.",
+    "translation": "[Ŧħīş īş ǿǿƞŀẏ ȧȧṽȧȧīŀȧȧƀŀḗḗ ǿǿƞƈḗḗ ŧħḗḗ ḓḗḗṽīƈḗḗ ħȧȧş ƒīƞīşħḗḗḓ īŧş şḗḗŧŭŭƥ.]",
+    "description": "Error when a network setting is used before the device's first-time setup is done"
+  },
+  "bnxAOQxJ+J": {
+    "source": "Volume",
+    "translation": "[Ṽǿǿŀŭŭḿḗḗ]",
+    "description": "Settings tray, label under the volume buttons"
+  },
+  "c/ZzTaPXFD": {
+    "source": "Wi-Fi setup is in progress.",
+    "translation": "[Ẇī-Ƒī şḗḗŧŭŭƥ īş īƞ ƥřǿǿɠřḗḗşş.]",
+    "description": "Error when a setup action is refused because the device is still connecting to Wi-Fi"
+  },
+  "c4PCwy/FL7": {
+    "source": "Keep holding, or release to cancel",
+    "translation": "[Ķḗḗḗḗƥ ħǿǿŀḓīƞɠ, ǿǿř řḗḗŀḗḗȧȧşḗḗ ŧǿǿ ƈȧȧƞƈḗḗŀ]",
+    "description": "Settings tray notice, under the title while a hold-to-confirm button is held"
+  },
+  "cHxkCQOV1W": {
+    "source": "Unknown credential type {type_id}!",
+    "translation": "[Ŭƞķƞǿǿẇƞ ƈřḗḗḓḗḗƞŧīȧȧŀ ŧẏƥḗḗ {type_id}!]",
+    "description": "Error when saving an account of a type the device does not know; type_id is its identifier"
+  },
+  "cNaPNUbUDP": {
+    "source": "Connect",
+    "translation": "[Ƈǿǿƞƞḗḗƈŧ]",
+    "description": "Device-info Wi-Fi setup, the button that joins the network typed into the form; keep it short"
+  },
+  "cO4YOH0q/x": {
+    "source": "Widget package rejected: \"{path}\" is larger than the {limit}-byte limit.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{path}\" īş ŀȧȧřɠḗḗř ŧħȧȧƞ ŧħḗḗ {limit}-ƀẏŧḗḗ ŀīḿīŧ.]",
+    "description": "Error when a file in an uploaded widget package is too big; path is its path in the package; limit is a whole number"
+  },
+  "cPNcF89Mog": {
+    "source": "No IP address assigned",
+    "translation": "[Ƞǿǿ ĪƤ ȧȧḓḓřḗḗşş ȧȧşşīɠƞḗḗḓ]",
+    "description": "Device-info line under the connection-problem title"
+  },
+  "cQU31w4qIV": {
+    "source": "in {days, plural, one {{days} day} other {{days} days}} {hours, plural, one {{hours} hour} other {{hours} hours}}",
+    "translation": "[īƞ {days, plural, one {{days} ḓȧȧẏ} other {{days} ḓȧȧẏş}} {hours, plural, one {{hours} ħǿǿŭŭř} other {{hours} ħǿǿŭŭřş}}]",
+    "description": "Relative time label for a moment ahead, days and hours spelled out; both are whole numbers"
+  },
+  "cUQVT6jxW2": {
+    "source": "Widget package rejected: \"{path}\" is a symlink; the package may not contain symlinks.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{path}\" īş ȧȧ şẏḿŀīƞķ; ŧħḗḗ ƥȧȧƈķȧȧɠḗḗ ḿȧȧẏ ƞǿǿŧ ƈǿǿƞŧȧȧīƞ şẏḿŀīƞķş.]",
+    "description": "Error on an uploaded widget package with a symbolic link in it; path is its path in the package"
+  },
+  "csfAr9c73Q": {
+    "source": "Failed to get IP address!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ɠḗḗŧ ĪƤ ȧȧḓḓřḗḗşş!]",
+    "description": "Error when the device could not read its own IP address"
+  },
+  "d9K8NSW9TS": {
+    "source": "Update Finished",
+    "translation": "[Ŭƥḓȧȧŧḗḗ Ƒīƞīşħḗḗḓ]",
+    "description": "Upgrade overlay title once the upgrade has completed"
+  },
+  "dCeW6nHBL2": {
+    "source": "Choose a number format",
+    "translation": "[Ƈħǿǿǿǿşḗḗ ȧȧ ƞŭŭḿƀḗḗř ƒǿǿřḿȧȧŧ]",
+    "description": "Error under the number format field when nothing is chosen"
+  },
+  "dFlsxt2mAB": {
+    "source": "This device does not support that size.",
+    "translation": "[Ŧħīş ḓḗḗṽīƈḗḗ ḓǿǿḗḗş ƞǿǿŧ şŭŭƥƥǿǿřŧ ŧħȧȧŧ şīẑḗḗ.]",
+    "description": "Error when placing a widget at a size the display has no slot for"
+  },
+  "dcysy6W8xK": {
+    "source": "Restart",
+    "translation": "[Řḗḗşŧȧȧřŧ]",
+    "description": "Settings tray, label under the restart button"
+  },
+  "dfahNQHOhF": {
+    "source": "Switching to the Ethernet cable...",
+    "translation": "[Şẇīŧƈħīƞɠ ŧǿǿ ŧħḗḗ Ḗŧħḗḗřƞḗḗŧ ƈȧȧƀŀḗḗ...]",
+    "description": "Device-info title while a device redoing its Wi-Fi gives up its setup network and continues over its Ethernet cable"
+  },
+  "dnBRMZe2Go": {
+    "source": "hold {seconds, plural, one {{seconds} second} other {{seconds} seconds}}",
+    "translation": "[ħǿǿŀḓ {seconds, plural, one {{seconds} şḗḗƈǿǿƞḓ} other {{seconds} şḗḗƈǿǿƞḓş}}]",
+    "description": "Settings tray, under a hold-to-confirm button: how long to hold it; seconds is a whole number"
+  },
+  "e1A6/LD3Kt": {
+    "source": "Missing value!",
+    "translation": "[Ḿīşşīƞɠ ṽȧȧŀŭŭḗḗ!]",
+    "description": "Error under a required form field left empty"
+  },
+  "eZrOynbkr2": {
+    "source": "None",
+    "translation": "[Ƞǿǿƞḗḗ]",
+    "description": "Device-info Wi-Fi setup, a security type: an open network with no password"
+  },
+  "ebEOGLilLw": {
+    "source": "Widget package rejected: manifest.json icon \"{path}\" must be an svg, png, webp, jpg or jpeg file under assets/.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ḿȧȧƞīƒḗḗşŧ.ĵşǿǿƞ īƈǿǿƞ \"{path}\" ḿŭŭşŧ ƀḗḗ ȧȧƞ şṽɠ, ƥƞɠ, ẇḗḗƀƥ, ĵƥɠ ǿǿř ĵƥḗḗɠ ƒīŀḗḗ ŭŭƞḓḗḗř ȧȧşşḗḗŧş/.]",
+    "description": "Error on an uploaded widget package with an unusable icon; path is the icon's path in the package; manifest.json and assets/ stay as they are"
+  },
+  "ex5zxgZF6U": {
+    "source": "Widget package rejected: \"{path}\" is not part of a WASM widget package.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{path}\" īş ƞǿǿŧ ƥȧȧřŧ ǿǿƒ ȧȧ ẆȦŞḾ ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ.]",
+    "description": "Error on an uploaded widget package with a file that does not belong; path is its path in the package; WASM is a technology name"
+  },
+  "f+3IQb8cxo": {
+    "source": "in {duration}",
+    "translation": "[īƞ {duration}]",
+    "description": "Relative time label for a moment ahead; duration is 7m 30s or 7m"
+  },
+  "faJwJl6HJU": {
+    "source": "Failed to get hostname!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ɠḗḗŧ ħǿǿşŧƞȧȧḿḗḗ!]",
+    "description": "Error when the device could not read its own network name"
+  },
+  "fbamqAX/er": {
+    "source": "This value has no type!",
+    "translation": "[Ŧħīş ṽȧȧŀŭŭḗḗ ħȧȧş ƞǿǿ ŧẏƥḗḗ!]",
+    "description": "Error on a widget setting sent without saying what kind of value it is"
+  },
+  "fzqEOaNvki": {
+    "source": "{count, plural, one {The duration must be at least {count} second.} other {The duration must be at least {count} seconds.}}",
+    "translation": "[{count, plural, one {Ŧħḗḗ ḓŭŭřȧȧŧīǿǿƞ ḿŭŭşŧ ƀḗḗ ȧȧŧ ŀḗḗȧȧşŧ {count} şḗḗƈǿǿƞḓ.} other {Ŧħḗḗ ḓŭŭřȧȧŧīǿǿƞ ḿŭŭşŧ ƀḗḗ ȧȧŧ ŀḗḗȧȧşŧ {count} şḗḗƈǿǿƞḓş.}}]",
+    "description": "Error when setting how long a scene shows; count is the fewest seconds allowed"
+  },
+  "gVSC85AlCJ": {
+    "source": "Could not connect. Please try again.",
+    "translation": "[Ƈǿǿŭŭŀḓ ƞǿǿŧ ƈǿǿƞƞḗḗƈŧ. Ƥŀḗḗȧȧşḗḗ ŧřẏ ȧȧɠȧȧīƞ.]",
+    "description": "Device-info setup title when joining the chosen Wi-Fi failed"
+  },
+  "gYrIsgqAjn": {
+    "source": "Or open directly in browser:",
+    "translation": "[Ǿř ǿǿƥḗḗƞ ḓīřḗḗƈŧŀẏ īƞ ƀřǿǿẇşḗḗř:]",
+    "description": "Device-info QR column, label above the address the code encodes"
+  },
+  "gZIm9qFZM3": {
+    "source": "Unknown setting!",
+    "translation": "[Ŭƞķƞǿǿẇƞ şḗḗŧŧīƞɠ!]",
+    "description": "Error for a widget setting the widget does not have"
+  },
+  "gap8mTi9PY": {
+    "source": "{days, plural, one {{days} day} other {{days} days}} {hours, plural, one {{hours} hour} other {{hours} hours}} ago",
+    "translation": "[{days, plural, one {{days} ḓȧȧẏ} other {{days} ḓȧȧẏş}} {hours, plural, one {{hours} ħǿǿŭŭř} other {{hours} ħǿǿŭŭřş}} ȧȧɠǿǿ]",
+    "description": "Relative time label for a moment behind, days and hours spelled out; both are whole numbers"
+  },
+  "gePB9OS/bX": {
+    "source": "This device does not support Wi-Fi.",
+    "translation": "[Ŧħīş ḓḗḗṽīƈḗḗ ḓǿǿḗḗş ƞǿǿŧ şŭŭƥƥǿǿřŧ Ẇī-Ƒī.]",
+    "description": "Error when a Wi-Fi operation is used on a device with no Wi-Fi hardware"
+  },
+  "gmK4PbF58e": {
+    "source": "Packages cannot be upgraded on this device.",
+    "translation": "[Ƥȧȧƈķȧȧɠḗḗş ƈȧȧƞƞǿǿŧ ƀḗḗ ŭŭƥɠřȧȧḓḗḗḓ ǿǿƞ ŧħīş ḓḗḗṽīƈḗḗ.]",
+    "description": "Error when an upgrade needs software packages and the device cannot change them right now"
+  },
+  "goDNO90+uU": {
+    "source": "{count, plural, one {Must have at least {count} item} other {Must have at least {count} items}}",
+    "translation": "[{count, plural, one {Ḿŭŭşŧ ħȧȧṽḗḗ ȧȧŧ ŀḗḗȧȧşŧ {count} īŧḗḗḿ} other {Ḿŭŭşŧ ħȧȧṽḗḗ ȧȧŧ ŀḗḗȧȧşŧ {count} īŧḗḗḿş}}]",
+    "description": "Error under a widget list setting; count is the fewest rows allowed"
+  },
+  "h1Ush1uqEV": {
+    "source": "Upgrade id is unknown or already consumed.",
+    "translation": "[Ŭƥɠřȧȧḓḗḗ īḓ īş ŭŭƞķƞǿǿẇƞ ǿǿř ȧȧŀřḗḗȧȧḓẏ ƈǿǿƞşŭŭḿḗḗḓ.]",
+    "description": "Error when starting an upgrade offered earlier that is no longer on offer; id is short for identifier"
+  },
+  "h62fKvG87I": {
+    "source": "Account not found!",
+    "translation": "[Ȧƈƈǿǿŭŭƞŧ ƞǿǿŧ ƒǿǿŭŭƞḓ!]",
+    "description": "Error when a request names a credentials account the device does not have"
+  },
+  "hIhRaewzgO": {
+    "source": "Reconfigure Wi-Fi?",
+    "translation": "[Řḗḗƈǿǿƞƒīɠŭŭřḗḗ Ẇī-Ƒī?]",
+    "description": "Settings tray notice title while the Wi-Fi reconfigure button is held"
+  },
+  "hPccsCm8wS": {
+    "source": "Connecting to network...",
+    "translation": "[Ƈǿǿƞƞḗḗƈŧīƞɠ ŧǿǿ ƞḗḗŧẇǿǿřķ...]",
+    "description": "Device-info screen title while the device waits on its Ethernet cable, no Wi-Fi join under way"
+  },
+  "hXwfdCnjxR": {
+    "source": "Must be text",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ŧḗḗẋŧ]",
+    "description": "Error under a text widget setting"
+  },
+  "hYOtrRdLud": {
+    "source": "Failed to reboot device!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ řḗḗƀǿǿǿǿŧ ḓḗḗṽīƈḗḗ!]",
+    "description": "Error when the device could not restart after the user asked it to"
+  },
+  "hYwbh6J3/y": {
+    "source": "Or finish it here",
+    "translation": "[Ǿř ƒīƞīşħ īŧ ħḗḗřḗḗ]",
+    "description": "Device-info setup, the line above the settings step's \"Continue with defaults\" button, offering it as another way to finish the setup than the address and QR code above; it is the setup named in the screen's title, here is the device itself"
+  },
+  "hbnq1MI1KD": {
+    "source": "IP Address",
+    "translation": "[ĪƤ Ȧḓḓřḗḗşş]",
+    "description": "Settings tray, label of the device's IP address"
+  },
+  "i2ZVRjvv6L": {
+    "source": "Failed to show or hide the seconds in the status bar!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şħǿǿẇ ǿǿř ħīḓḗḗ ŧħḗḗ şḗḗƈǿǿƞḓş īƞ ŧħḗḗ şŧȧȧŧŭŭş ƀȧȧř!]",
+    "description": "Error when the device could not store whether its status bar clock shows seconds"
+  },
+  "iFHWZn2mVh": {
+    "source": "Failed to detach the account from its widgets!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ḓḗḗŧȧȧƈħ ŧħḗḗ ȧȧƈƈǿǿŭŭƞŧ ƒřǿǿḿ īŧş ẇīḓɠḗḗŧş!]",
+    "description": "Error when deleting an account and the device could not remove it from the widgets using it"
+  },
+  "iVQG4hBnSZ": {
+    "source": "WPA2 / WPA3",
+    "translation": "[ẆƤȦ2 / ẆƤȦ3]",
+    "description": "Device-info Wi-Fi setup, a security type: WPA2 and WPA3 mixed; both are product names"
+  },
+  "iuzEJ36wJ5": {
+    "source": "Must be a whole number",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ȧȧ ẇħǿǿŀḗḗ ƞŭŭḿƀḗḗř]",
+    "description": "Error under a whole-number widget setting"
+  },
+  "jWfTPPZy4b": {
+    "source": "Failed to save the time format!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ŧīḿḗḗ ƒǿǿřḿȧȧŧ!]",
+    "description": "Error when the device could not store the 12 or 24 hour clock setting"
+  },
+  "jYwhsipkfl": {
+    "source": "The device is already connecting to a Wi-Fi network.",
+    "translation": "[Ŧħḗḗ ḓḗḗṽīƈḗḗ īş ȧȧŀřḗḗȧȧḓẏ ƈǿǿƞƞḗḗƈŧīƞɠ ŧǿǿ ȧȧ Ẇī-Ƒī ƞḗḗŧẇǿǿřķ.]",
+    "description": "Error when connecting to a Wi-Fi network while an earlier attempt has not finished"
+  },
+  "jiYeDmpZ17": {
+    "source": "Failed to download firmware!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ḓǿǿẇƞŀǿǿȧȧḓ ƒīřḿẇȧȧřḗḗ!]",
+    "description": "Error when downloading a firmware image for an upgrade fails"
+  },
+  "jlPEslLWc2": {
+    "source": "Failed to set password!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şḗḗŧ ƥȧȧşşẇǿǿřḓ!]",
+    "description": "Error when the device could not store a new password or remove the current one"
+  },
+  "jvAv2WBCt0": {
+    "source": "{duration} ago",
+    "translation": "[{duration} ȧȧɠǿǿ]",
+    "description": "Relative time label for a moment behind; duration is 7m 30s or 7m"
+  },
+  "jy7RGjwZhS": {
+    "source": "Connection",
+    "translation": "[Ƈǿǿƞƞḗḗƈŧīǿǿƞ]",
+    "description": "Settings tray, label of what the device is online through: a Wi-Fi network or its cable"
+  },
+  "kAWtX4VRJ3": {
+    "source": "Choose a time format",
+    "translation": "[Ƈħǿǿǿǿşḗḗ ȧȧ ŧīḿḗḗ ƒǿǿřḿȧȧŧ]",
+    "description": "Error under the 12 or 24 hour clock field when nothing is chosen"
+  },
+  "kKApfGOChP": {
+    "source": "Choose a date format",
+    "translation": "[Ƈħǿǿǿǿşḗḗ ȧȧ ḓȧȧŧḗḗ ƒǿǿřḿȧȧŧ]",
+    "description": "Error under the date format field when nothing is chosen"
+  },
+  "kNAx4hETiv": {
+    "source": "The device could not check the password.",
+    "translation": "[Ŧħḗḗ ḓḗḗṽīƈḗḗ ƈǿǿŭŭŀḓ ƞǿǿŧ ƈħḗḗƈķ ŧħḗḗ ƥȧȧşşẇǿǿřḓ.]",
+    "description": "Error on the login page when the check itself failed, so the password may well be right"
+  },
+  "kaQBLjcQ8F": {
+    "source": "Failed to save the LED notifications setting!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ĿḖḒ ƞǿǿŧīƒīƈȧȧŧīǿǿƞş şḗḗŧŧīƞɠ!]",
+    "description": "Error when the device could not store whether its LEDs show notifications"
+  },
+  "kjA+R4gGe6": {
+    "source": "Failed to get Wi-Fi status!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ɠḗḗŧ Ẇī-Ƒī şŧȧȧŧŭŭş!]",
+    "description": "Error when the device could not read its Wi-Fi state or its saved Wi-Fi networks"
+  },
+  "kmFsbpoffG": {
+    "source": "Downloading",
+    "translation": "[Ḓǿǿẇƞŀǿǿȧȧḓīƞɠ]",
+    "description": "Upgrade overlay, short title before a percentage on a small display: downloading"
+  },
+  "ku2YHFZK7u": {
+    "source": "Try again",
+    "translation": "[Ŧřẏ ȧȧɠȧȧīƞ]",
+    "description": "Settings tray notice, under a failure title: the button can be held again"
+  },
+  "kvtlLtNGnn": {
+    "source": "Widget package rejected: missing \"{path}\".",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ḿīşşīƞɠ \"{path}\".]",
+    "description": "Error on an uploaded widget package lacking a required file; path is that file's path in the package"
+  },
+  "kxLOgKIH3q": {
+    "source": "Cannot check for upgrade: the firmware index cannot be downloaded.",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ŧħḗḗ ƒīřḿẇȧȧřḗḗ īƞḓḗḗẋ ƈȧȧƞƞǿǿŧ ƀḗḗ ḓǿǿẇƞŀǿǿȧȧḓḗḗḓ.]",
+    "description": "Error when checking for an upgrade and the list of firmware versions cannot be downloaded"
+  },
+  "l2ai8dU0pS": {
+    "source": "Boser failed to handle the upgrade request.",
+    "translation": "[Ɓǿǿşḗḗř ƒȧȧīŀḗḗḓ ŧǿǿ ħȧȧƞḓŀḗḗ ŧħḗḗ ŭŭƥɠřȧȧḓḗḗ řḗḗɋŭŭḗḗşŧ.]",
+    "description": "Error when Boser could not complete an upgrade request; Boser is a product name"
+  },
+  "lRziaOwgRa": {
+    "source": "Networks",
+    "translation": "[Ƞḗḗŧẇǿǿřķş]",
+    "description": "Device-info Wi-Fi setup, the on-screen keyboard's button that closes it without joining and returns to the network list; keep it short"
+  },
+  "lSAYfQugPW": {
+    "source": "Restart failed",
+    "translation": "[Řḗḗşŧȧȧřŧ ƒȧȧīŀḗḗḓ]",
+    "description": "Settings tray notice title when the restart did not happen and no reason came"
+  },
+  "lSYu0ivdS3": {
+    "source": "Done",
+    "translation": "[Ḓǿǿƞḗḗ]",
+    "description": "Device-info Wi-Fi setup, the on-screen keyboard's confirm key: keep what was typed and return to the form of a network typed in by hand; keep it short"
+  },
+  "lZ4x6W8GoK": {
+    "source": "Don't start or end the name with a dot, or put two dots together",
+    "translation": "[Ḓǿǿƞ'ŧ şŧȧȧřŧ ǿǿř ḗḗƞḓ ŧħḗḗ ƞȧȧḿḗḗ ẇīŧħ ȧȧ ḓǿǿŧ, ǿǿř ƥŭŭŧ ŧẇǿǿ ḓǿǿŧş ŧǿǿɠḗḗŧħḗḗř]",
+    "description": "Error under the device's hostname field when a dot leads, ends or doubles in the name"
+  },
+  "lZCBeZ34LK": {
+    "source": "Couldn't connect to {network}",
+    "translation": "[Ƈǿǿŭŭŀḓƞ'ŧ ƈǿǿƞƞḗḗƈŧ ŧǿǿ {network}]",
+    "description": "Device-info Wi-Fi setup, the title of a dialog over the network list after joining a network did not work; network is the network's name"
+  },
+  "llnktRk313": {
+    "source": "Cannot check for upgrade: no enabled package servers are configured.",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ƞǿǿ ḗḗƞȧȧƀŀḗḗḓ ƥȧȧƈķȧȧɠḗḗ şḗḗřṽḗḗřş ȧȧřḗḗ ƈǿǿƞƒīɠŭŭřḗḗḓ.]",
+    "description": "Error when checking for an upgrade and the device has no package server turned on"
+  },
+  "loRuKObX/o": {
+    "source": "Widget package rejected: \"{path}\" is not a directory.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{path}\" īş ƞǿǿŧ ȧȧ ḓīřḗḗƈŧǿǿřẏ.]",
+    "description": "Error on an uploaded widget package; path is a path in the package"
+  },
+  "lpn97WlmC9": {
+    "source": "Failed to set the night mode brightness!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şḗḗŧ ŧħḗḗ ƞīɠħŧ ḿǿǿḓḗḗ ƀřīɠħŧƞḗḗşş!]",
+    "description": "Error when the device could not apply the screen brightness setting for night mode"
+  },
+  "m3MD9fZXiB": {
+    "source": "Invalid firmware image!",
+    "translation": "[Īƞṽȧȧŀīḓ ƒīřḿẇȧȧřḗḗ īḿȧȧɠḗḗ!]",
+    "description": "Error when a firmware image is incompatible with the device or wrongly signed"
+  },
+  "mEUSxt792/": {
+    "source": "Line {line}: an entry cannot be empty.",
+    "translation": "[Ŀīƞḗḗ {line}: ȧȧƞ ḗḗƞŧřẏ ƈȧȧƞƞǿǿŧ ƀḗḗ ḗḗḿƥŧẏ.]",
+    "description": "Error under an account's allowed hosts list; line is the entry's line number"
+  },
+  "mIVLfvxvbp": {
+    "source": "Failed to play the sound!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ƥŀȧȧẏ ŧħḗḗ şǿǿŭŭƞḓ!]",
+    "description": "Error when the device could not play the sound chosen to preview"
+  },
+  "miWTwyBX3v": {
+    "source": "Incorrect username or password!",
+    "translation": "[Īƞƈǿǿřřḗḗƈŧ ŭŭşḗḗřƞȧȧḿḗḗ ǿǿř ƥȧȧşşẇǿǿřḓ!]",
+    "description": "Error on the login page when the password is wrong"
+  },
+  "n+s424PJwT": {
+    "source": "{package_name} {installed} is installed; uploading the older {uploaded} would downgrade it.",
+    "translation": "[{package_name} {installed} īş īƞşŧȧȧŀŀḗḗḓ; ŭŭƥŀǿǿȧȧḓīƞɠ ŧħḗḗ ǿǿŀḓḗḗř {uploaded} ẇǿǿŭŭŀḓ ḓǿǿẇƞɠřȧȧḓḗḗ īŧ.]",
+    "description": "Error when uploading a widget older than the installed one; package_name is its name; installed and uploaded are versions"
+  },
+  "n/w3M2BuWT": {
+    "source": "No Wi-Fi network named {ssid} was found.",
+    "translation": "[Ƞǿǿ Ẇī-Ƒī ƞḗḗŧẇǿǿřķ ƞȧȧḿḗḗḓ {ssid} ẇȧȧş ƒǿǿŭŭƞḓ.]",
+    "description": "Error when connecting to a Wi-Fi network that is not in range; ssid is the network's name"
+  },
+  "n80ajtea7K": {
+    "source": "WEP Shared",
+    "translation": "[ẆḖƤ Şħȧȧřḗḗḓ]",
+    "description": "Device-info Wi-Fi setup, a security type: WEP with shared-key authentication; WEP is a product name"
+  },
+  "n8XlxYQaXU": {
+    "source": "Rebooting",
+    "translation": "[Řḗḗƀǿǿǿǿŧīƞɠ]",
+    "description": "Upgrade overlay title while the device restarts into the upgrade"
+  },
+  "nWIgEogReV": {
+    "source": "Connect the Ethernet cable",
+    "translation": "[Ƈǿǿƞƞḗḗƈŧ ŧħḗḗ Ḗŧħḗḗřƞḗḗŧ ƈȧȧƀŀḗḗ]",
+    "description": "Device-info setup title on a board without Wi-Fi, before its cable is plugged in"
+  },
+  "neI7NPU3MX": {
+    "source": "Set up on this device",
+    "translation": "[Şḗḗŧ ŭŭƥ ǿǿƞ ŧħīş ḓḗḗṽīƈḗḗ]",
+    "description": "Device-info Wi-Fi setup on a small screen, a one-line switch segment: pick the network on the device's own screen. The other segment reads 'Set up in a web browser'. Keep it about as short as the English"
+  },
+  "nsyqqaeX2O": {
+    "source": "Join this Wi-Fi from your{br}phone or computer",
+    "translation": "[Ĵǿǿīƞ ŧħīş Ẇī-Ƒī ƒřǿǿḿ ẏǿǿŭŭř{br}ƥħǿǿƞḗḗ ǿǿř ƈǿǿḿƥŭŭŧḗḗř]",
+    "description": "Device-info Wi-Fi setup, headline beside the QR code that joins another device to this device's setup network; the network's name is shown below it, under a label. br breaks the headline onto a second line; place it to split it into two even lines"
+  },
+  "o1/XD2VQM6": {
+    "source": "Widget package rejected: cannot read \"{path}\".",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ƈȧȧƞƞǿǿŧ řḗḗȧȧḓ \"{path}\".]",
+    "description": "Error when a file in an uploaded widget package cannot be read; path is its path in the package"
+  },
+  "o1Bb3Mh6rm": {
+    "source": "An upgrade is in progress",
+    "translation": "[Ȧƞ ŭŭƥɠřȧȧḓḗḗ īş īƞ ƥřǿǿɠřḗḗşş]",
+    "description": "Settings tray notice, under its title when the restart is declined: an upgrade is running"
+  },
+  "o34DrHPp/w": {
+    "source": "Cannot check for upgrade: the current system version is not recognized.",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ŧħḗḗ ƈŭŭřřḗḗƞŧ şẏşŧḗḗḿ ṽḗḗřşīǿǿƞ īş ƞǿǿŧ řḗḗƈǿǿɠƞīẑḗḗḓ.]",
+    "description": "Error when checking for an upgrade and the device's own firmware version number cannot be read"
+  },
+  "o4DP9BsmkK": {
+    "source": "Security",
+    "translation": "[Şḗḗƈŭŭřīŧẏ]",
+    "description": "Device-info Wi-Fi setup, the label of the form's row for how the network typed in by hand is secured, such as WPA2"
+  },
+  "o54gXE1X9Z": {
+    "source": "{limit, plural, one {Widget package rejected: \"{path}\" holds more than {limit} entry.} other {Widget package rejected: \"{path}\" holds more than {limit} entries.}}",
+    "translation": "[{limit, plural, one {Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{path}\" ħǿǿŀḓş ḿǿǿřḗḗ ŧħȧȧƞ {limit} ḗḗƞŧřẏ.} other {Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{path}\" ħǿǿŀḓş ḿǿǿřḗḗ ŧħȧȧƞ {limit} ḗḗƞŧřīḗḗş.}}]",
+    "description": "Error on an uploaded widget package with too many files in one folder; path is that folder's path in the package; limit is the most entries a folder may hold"
+  },
+  "oSUU8Z+Lff": {
+    "source": "{minutes, plural, one {Upload did not finish within {minutes} minute!} other {Upload did not finish within {minutes} minutes!}}",
+    "translation": "[{minutes, plural, one {Ŭƥŀǿǿȧȧḓ ḓīḓ ƞǿǿŧ ƒīƞīşħ ẇīŧħīƞ {minutes} ḿīƞŭŭŧḗḗ!} other {Ŭƥŀǿǿȧȧḓ ḓīḓ ƞǿǿŧ ƒīƞīşħ ẇīŧħīƞ {minutes} ḿīƞŭŭŧḗḗş!}}]",
+    "description": "Error when a widget package upload took too long; minutes is how many minutes it may take"
+  },
+  "p0jlb76HNw": {
+    "source": "Alarm not found!",
+    "translation": "[Ȧŀȧȧřḿ ƞǿǿŧ ƒǿǿŭŭƞḓ!]",
+    "description": "Error when a request names an alarm the device does not have"
+  },
+  "p1zd18L0pf": {
+    "source": "Not configured",
+    "translation": "[Ƞǿǿŧ ƈǿǿƞƒīɠŭŭřḗḗḓ]",
+    "description": "Settings tray, in place of the network name when no Wi-Fi is configured"
+  },
+  "p4zzj4kSpT": {
+    "source": "{max, plural, one {Use at most {max} character between dots} other {Use at most {max} characters between dots}}",
+    "translation": "[{max, plural, one {Ŭşḗḗ ȧȧŧ ḿǿǿşŧ {max} ƈħȧȧřȧȧƈŧḗḗř ƀḗḗŧẇḗḗḗḗƞ ḓǿǿŧş} other {Ŭşḗḗ ȧȧŧ ḿǿǿşŧ {max} ƈħȧȧřȧȧƈŧḗḗřş ƀḗḗŧẇḗḗḗḗƞ ḓǿǿŧş}}]",
+    "description": "Error under the device's hostname field when a part between dots is too long, max is always 63"
+  },
+  "pNBxerckHU": {
+    "source": "Verifying packages",
+    "translation": "[Ṽḗḗřīƒẏīƞɠ ƥȧȧƈķȧȧɠḗḗş]",
+    "description": "Upgrade overlay title while the downloaded packages are checked"
+  },
+  "pQ5VQ3c/uI": {
+    "source": "Invalid widget ID!",
+    "translation": "[Īƞṽȧȧŀīḓ ẇīḓɠḗḗŧ ĪḒ!]",
+    "description": "Error for a request naming a widget by a malformed ID"
+  },
+  "pQLGOoIQLO": {
+    "source": "The alarm name must be at most {max} bytes long.",
+    "translation": "[Ŧħḗḗ ȧȧŀȧȧřḿ ƞȧȧḿḗḗ ḿŭŭşŧ ƀḗḗ ȧȧŧ ḿǿǿşŧ {max} ƀẏŧḗḗş ŀǿǿƞɠ.]",
+    "description": "Error under an alarm's name field when it is too long; max is a whole number"
+  },
+  "pTWfbjgRRY": {
+    "source": "{max, plural, one {Use at most {max} character} other {Use at most {max} characters}}",
+    "translation": "[{max, plural, one {Ŭşḗḗ ȧȧŧ ḿǿǿşŧ {max} ƈħȧȧřȧȧƈŧḗḗř} other {Ŭşḗḗ ȧȧŧ ḿǿǿşŧ {max} ƈħȧȧřȧȧƈŧḗḗřş}}]",
+    "description": "Error under the device's hostname field when the name is too long, max is always 253"
+  },
+  "pU1cDG8ooQ": {
+    "source": "{limit, plural, one {Widget package rejected: \"{path}\" is nested deeper than {limit} directory.} other {Widget package rejected: \"{path}\" is nested deeper than {limit} directories.}}",
+    "translation": "[{limit, plural, one {Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{path}\" īş ƞḗḗşŧḗḗḓ ḓḗḗḗḗƥḗḗř ŧħȧȧƞ {limit} ḓīřḗḗƈŧǿǿřẏ.} other {Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{path}\" īş ƞḗḗşŧḗḗḓ ḓḗḗḗḗƥḗḗř ŧħȧȧƞ {limit} ḓīřḗḗƈŧǿǿřīḗḗş.}}]",
+    "description": "Error on an uploaded widget package with folders too deep; path is a path in the package; limit is the most levels of folders allowed"
+  },
+  "pV73uM/iLx": {
+    "source": "This scene is being previewed, so it cannot be removed.",
+    "translation": "[Ŧħīş şƈḗḗƞḗḗ īş ƀḗḗīƞɠ ƥřḗḗṽīḗḗẇḗḗḓ, şǿǿ īŧ ƈȧȧƞƞǿǿŧ ƀḗḗ řḗḗḿǿǿṽḗḗḓ.]",
+    "description": "Error when removing a scene whose settings are open somewhere"
+  },
+  "pmgW8kKAju": {
+    "source": "Night Mode: Off",
+    "translation": "[Ƞīɠħŧ Ḿǿǿḓḗḗ: Ǿƒƒ]",
+    "description": "Settings tray, label under the night mode button while inactive"
+  },
+  "q04io6RENt": {
+    "source": "This account is of a different type!",
+    "translation": "[Ŧħīş ȧȧƈƈǿǿŭŭƞŧ īş ǿǿƒ ȧȧ ḓīƒƒḗḗřḗḗƞŧ ŧẏƥḗḗ!]",
+    "description": "Error under a widget's account picker when the account does not fit the widget"
+  },
+  "q3XYt4GmCB": {
+    "source": "Failed to remove the alarm!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ řḗḗḿǿǿṽḗḗ ŧħḗḗ ȧȧŀȧȧřḿ!]",
+    "description": "Error when the device could not delete an alarm"
+  },
+  "qBRFBymcul": {
+    "source": "Ethernet",
+    "translation": "[Ḗŧħḗḗřƞḗḗŧ]",
+    "description": "Settings tray, in place of the network name while the device is online through its cable"
+  },
+  "qOXJdML/a1": {
+    "source": "Network name",
+    "translation": "[Ƞḗḗŧẇǿǿřķ ƞȧȧḿḗḗ]",
+    "description": "Device-info Wi-Fi setup, the title over the on-screen keyboard, and the placeholder in its empty field, for the name of a network typed in by hand"
+  },
+  "qiQbGTKfBS": {
+    "source": "Widget package rejected: \"{name}\" is not a UTF-8 name.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{name}\" īş ƞǿǿŧ ȧȧ ŬŦƑ-8 ƞȧȧḿḗḗ.]",
+    "description": "Error on an uploaded widget package holding a file name in the wrong encoding; name is that name; UTF-8 is an encoding"
+  },
+  "qt7OXcCyGh": {
+    "source": "or connect the Ethernet cable",
+    "translation": "[ǿǿř ƈǿǿƞƞḗḗƈŧ ŧħḗḗ Ḗŧħḗḗřƞḗḗŧ ƈȧȧƀŀḗḗ]",
+    "description": "Device-info Wi-Fi setup, a quiet line under the switch between setting up on the device and in a web browser, or on a small screen at the foot of the network list or under the words beside the QR code: the wired alternative on a board with an Ethernet port"
+  },
+  "quORW6clAG": {
+    "source": "{uploaded} cannot be installed next to the installed widget {name}: only one of them would show.",
+    "translation": "[{uploaded} ƈȧȧƞƞǿǿŧ ƀḗḗ īƞşŧȧȧŀŀḗḗḓ ƞḗḗẋŧ ŧǿǿ ŧħḗḗ īƞşŧȧȧŀŀḗḗḓ ẇīḓɠḗḗŧ {name}: ǿǿƞŀẏ ǿǿƞḗḗ ǿǿƒ ŧħḗḗḿ ẇǿǿŭŭŀḓ şħǿǿẇ.]",
+    "description": "Error when an uploaded widget's folder clashes with an installed widget; uploaded and name are folder names"
+  },
+  "qxKbfbDTfM": {
+    "source": "Set up in a web browser",
+    "translation": "[Şḗḗŧ ŭŭƥ īƞ ȧȧ ẇḗḗƀ ƀřǿǿẇşḗḗř]",
+    "description": "Device-info Wi-Fi setup on a small screen, a one-line switch segment: join the device's setup network from a phone or computer and finish in its web browser. The other segment reads 'Set up on this device'. Keep it about as short as the English"
+  },
+  "r3hpBf61VY": {
+    "source": "Line {line}: \"*\" is only valid as a leading \"*.\" label.",
+    "translation": "[Ŀīƞḗḗ {line}: \"*\" īş ǿǿƞŀẏ ṽȧȧŀīḓ ȧȧş ȧȧ ŀḗḗȧȧḓīƞɠ \"*.\" ŀȧȧƀḗḗŀ.]",
+    "description": "Error under an account's allowed hosts list; line is the entry's line number, a label is one dot-separated part of a host name"
+  },
+  "r3jw8uUjHW": {
+    "source": "Couldn't start Wi-Fi setup",
+    "translation": "[Ƈǿǿŭŭŀḓƞ'ŧ şŧȧȧřŧ Ẇī-Ƒī şḗḗŧŭŭƥ]",
+    "description": "Settings tray notice title when Wi-Fi setup did not start in time"
+  },
+  "r9X0YJycgU": {
+    "source": "Widget package rejected: \"{path}\" is a native widget binary; only WASM widgets can be installed.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{path}\" īş ȧȧ ƞȧȧŧīṽḗḗ ẇīḓɠḗḗŧ ƀīƞȧȧřẏ; ǿǿƞŀẏ ẆȦŞḾ ẇīḓɠḗḗŧş ƈȧȧƞ ƀḗḗ īƞşŧȧȧŀŀḗḗḓ.]",
+    "description": "Error on an uploaded widget package with a program built for the device; path is its path in the package; WASM is a technology name"
+  },
+  "rFhSMy8WRC": {
+    "source": "The widgets are being set up. Try again in a moment.",
+    "translation": "[Ŧħḗḗ ẇīḓɠḗḗŧş ȧȧřḗḗ ƀḗḗīƞɠ şḗḗŧ ŭŭƥ. Ŧřẏ ȧȧɠȧȧīƞ īƞ ȧȧ ḿǿǿḿḗḗƞŧ.]",
+    "description": "Error when changing widgets or scenes while widget packages reload"
+  },
+  "rHLTOTnSlM": {
+    "source": "Failed to save the first day of the week!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ƒīřşŧ ḓȧȧẏ ǿǿƒ ŧħḗḗ ẇḗḗḗḗķ!]",
+    "description": "Error when the device could not store which day its weeks start on"
+  },
+  "rHvyAPFO0c": {
+    "source": "Must be a list",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ȧȧ ŀīşŧ]",
+    "description": "Error under a widget list setting"
+  },
+  "rYe1Be9pBK": {
+    "source": "Failed to save the accounts!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şȧȧṽḗḗ ŧħḗḗ ȧȧƈƈǿǿŭŭƞŧş!]",
+    "description": "Error when the device could not store a change to its credentials accounts"
+  },
+  "rYySZOj2aj": {
+    "source": "Failed to switch night mode!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şẇīŧƈħ ƞīɠħŧ ḿǿǿḓḗḗ!]",
+    "description": "Error when the device could not apply the night mode switch"
+  },
+  "sE15x+Fe2Q": {
+    "source": "Unknown field!",
+    "translation": "[Ŭƞķƞǿǿẇƞ ƒīḗḗŀḓ!]",
+    "description": "Error on a field a widget list row does not have"
+  },
+  "sOq1xNYBhl": {
+    "source": "Account not found!",
+    "translation": "[Ȧƈƈǿǿŭŭƞŧ ƞǿǿŧ ƒǿǿŭŭƞḓ!]",
+    "description": "Error under a widget's account picker when the chosen account is gone"
+  },
+  "sSuatcA6dm": {
+    "source": "Pick the security your router uses. Most use WPA2.",
+    "translation": "[Ƥīƈķ ŧħḗḗ şḗḗƈŭŭřīŧẏ ẏǿǿŭŭř řǿǿŭŭŧḗḗř ŭŭşḗḗş. Ḿǿǿşŧ ŭŭşḗḗ ẆƤȦ2.]",
+    "description": "Device-info Wi-Fi setup, a quiet line under the security types to pick from; WPA2 is a product name"
+  },
+  "sXHuW30/mg": {
+    "source": "Failed to check whether a password is set!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ ƈħḗḗƈķ ẇħḗḗŧħḗḗř ȧȧ ƥȧȧşşẇǿǿřḓ īş şḗḗŧ!]",
+    "description": "Error when the device could not tell whether a password is set"
+  },
+  "sazFkjtDnX": {
+    "source": "Networks",
+    "translation": "[Ƞḗḗŧẇǿǿřķş]",
+    "description": "Device-info Wi-Fi setup, a button that leaves a screen for the list of networks; keep it short"
+  },
+  "scfJRAEtKn": {
+    "source": "Waiting for IP address",
+    "translation": "[Ẇȧȧīŧīƞɠ ƒǿǿř ĪƤ ȧȧḓḓřḗḗşş]",
+    "description": "Device-info connect progress line while DHCP has not assigned an address yet"
+  },
+  "srDcEm/YhQ": {
+    "source": "Not set",
+    "translation": "[Ƞǿǿŧ şḗḗŧ]",
+    "description": "Device-info Wi-Fi setup, in place of a value the form has not been given yet, such as the network's name"
+  },
+  "t7xuQK4wPs": {
+    "source": "Night Mode: On",
+    "translation": "[Ƞīɠħŧ Ḿǿǿḓḗḗ: Ǿƞ]",
+    "description": "Settings tray, label under the night mode button while active"
+  },
+  "tEq+0NJm1u": {
+    "source": "Boser refused the upgrade request as invalid.",
+    "translation": "[Ɓǿǿşḗḗř řḗḗƒŭŭşḗḗḓ ŧħḗḗ ŭŭƥɠřȧȧḓḗḗ řḗḗɋŭŭḗḗşŧ ȧȧş īƞṽȧȧŀīḓ.]",
+    "description": "Error when Boser does not accept what the device asked of it for an upgrade; Boser is a product name"
+  },
+  "tI8BQyJHkD": {
+    "source": "Boser manages upgrades on this platform and its address is not configured.",
+    "translation": "[Ɓǿǿşḗḗř ḿȧȧƞȧȧɠḗḗş ŭŭƥɠřȧȧḓḗḗş ǿǿƞ ŧħīş ƥŀȧȧŧƒǿǿřḿ ȧȧƞḓ īŧş ȧȧḓḓřḗḗşş īş ƞǿǿŧ ƈǿǿƞƒīɠŭŭřḗḗḓ.]",
+    "description": "Error when the device cannot reach Boser for an upgrade because it was never told where Boser is; Boser is a product name"
+  },
+  "tSzc5liuPz": {
+    "source": "Back",
+    "translation": "[Ɓȧȧƈķ]",
+    "description": "Device-info setup, the dialog's button that closes it and stays on the settings step's address and QR code"
+  },
+  "tZJ06aiY9s": {
+    "source": "Boser did not answer.",
+    "translation": "[Ɓǿǿşḗḗř ḓīḓ ƞǿǿŧ ȧȧƞşẇḗḗř.]",
+    "description": "Error when Boser stayed silent on an upgrade request; Boser is a product name"
+  },
+  "tpw4MjU4Gk": {
+    "source": "{limit, plural, one {Widget package rejected: directory name \"{name}\" must be at most {limit} lowercase letter, digit or dash, not starting with a dash.} other {Widget package rejected: directory name \"{name}\" must be at most {limit} lowercase letters, digits and dashes, not starting with a dash.}}",
+    "translation": "[{limit, plural, one {Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ḓīřḗḗƈŧǿǿřẏ ƞȧȧḿḗḗ \"{name}\" ḿŭŭşŧ ƀḗḗ ȧȧŧ ḿǿǿşŧ {limit} ŀǿǿẇḗḗřƈȧȧşḗḗ ŀḗḗŧŧḗḗř, ḓīɠīŧ ǿǿř ḓȧȧşħ, ƞǿǿŧ şŧȧȧřŧīƞɠ ẇīŧħ ȧȧ ḓȧȧşħ.} other {Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ḓīřḗḗƈŧǿǿřẏ ƞȧȧḿḗḗ \"{name}\" ḿŭŭşŧ ƀḗḗ ȧȧŧ ḿǿǿşŧ {limit} ŀǿǿẇḗḗřƈȧȧşḗḗ ŀḗḗŧŧḗḗřş, ḓīɠīŧş ȧȧƞḓ ḓȧȧşħḗḗş, ƞǿǿŧ şŧȧȧřŧīƞɠ ẇīŧħ ȧȧ ḓȧȧşħ.}}]",
+    "description": "Error on an uploaded widget package whose folder name is not allowed; name is that name; limit is the most characters it may have"
+  },
+  "ttfOc+D6AY": {
+    "source": "WPA2",
+    "translation": "[ẆƤȦ2]",
+    "description": "Device-info Wi-Fi setup, a security type; WPA2 is a product name"
+  },
+  "uDS7/RsopS": {
+    "source": "Preparing update",
+    "translation": "[Ƥřḗḗƥȧȧřīƞɠ ŭŭƥḓȧȧŧḗḗ]",
+    "description": "Upgrade overlay title before the upgrade reports its first phase"
+  },
+  "uXhdMHmowN": {
+    "source": "Protocol must be specified.",
+    "translation": "[Ƥřǿǿŧǿǿƈǿǿŀ ḿŭŭşŧ ƀḗḗ şƥḗḗƈīƒīḗḗḓ.]",
+    "description": "Error when neither automatic (DHCP) nor manual network settings are chosen"
+  },
+  "uhLla2EJqD": {
+    "source": "Invalid network name!",
+    "translation": "[Īƞṽȧȧŀīḓ ƞḗḗŧẇǿǿřķ ƞȧȧḿḗḗ!]",
+    "description": "Error under the Wi-Fi network name field when the name holds a character no network name can"
+  },
+  "usdZzpBanc": {
+    "source": "Widget package rejected: \"{path}\" is not the launcher wrapper the widget SDK generates.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: \"{path}\" īş ƞǿǿŧ ŧħḗḗ ŀȧȧŭŭƞƈħḗḗř ẇřȧȧƥƥḗḗř ŧħḗḗ ẇīḓɠḗḗŧ ŞḒĶ ɠḗḗƞḗḗřȧȧŧḗḗş.]",
+    "description": "Error on an uploaded widget package with a launcher someone changed; path is its path in the package; SDK is a technology name"
+  },
+  "v8yqe1Qm2t": {
+    "source": "Stop Alarm",
+    "translation": "[Şŧǿǿƥ Ȧŀȧȧřḿ]",
+    "description": "Ringing alarm screen, button that dismisses the alarm"
+  },
+  "vPR+ubYHrq": {
+    "source": "Widget package rejected: archive is larger than the {limit} MiB limit.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ȧȧřƈħīṽḗḗ īş ŀȧȧřɠḗḗř ŧħȧȧƞ ŧħḗḗ {limit} ḾīƁ ŀīḿīŧ.]",
+    "description": "Error when an uploaded widget package is too big; limit is a whole number"
+  },
+  "vRbCrkZYmj": {
+    "source": "Failed to set the night mode sound volume!",
+    "translation": "[Ƒȧȧīŀḗḗḓ ŧǿǿ şḗḗŧ ŧħḗḗ ƞīɠħŧ ḿǿǿḓḗḗ şǿǿŭŭƞḓ ṽǿǿŀŭŭḿḗḗ!]",
+    "description": "Error when the device could not apply the sound volume setting for night mode"
+  },
+  "vZ+Z0Il3rV": {
+    "source": "Applying",
+    "translation": "[Ȧƥƥŀẏīƞɠ]",
+    "description": "Upgrade overlay, short title before a percentage on a small display: applying firmware"
+  },
+  "vvZ41n1Csg": {
+    "source": "Choose a timezone",
+    "translation": "[Ƈħǿǿǿǿşḗḗ ȧȧ ŧīḿḗḗẑǿǿƞḗḗ]",
+    "description": "Error under the timezone field when nothing valid is chosen"
+  },
+  "wYMNAQyCIN": {
+    "source": "{minutes, plural, one {{minutes} minute} other {{minutes} minutes}} {seconds, plural, one {{seconds} second} other {{seconds} seconds}} ago",
+    "translation": "[{minutes, plural, one {{minutes} ḿīƞŭŭŧḗḗ} other {{minutes} ḿīƞŭŭŧḗḗş}} {seconds, plural, one {{seconds} şḗḗƈǿǿƞḓ} other {{seconds} şḗḗƈǿǿƞḓş}} ȧȧɠǿǿ]",
+    "description": "Relative time label for a moment behind, minutes and seconds spelled out; both are whole numbers"
+  },
+  "wiewXWnv3+": {
+    "source": "Scan the code or open this address",
+    "translation": "[Şƈȧȧƞ ŧħḗḗ ƈǿǿḓḗḗ ǿǿř ǿǿƥḗḗƞ ŧħīş ȧȧḓḓřḗḗşş]",
+    "description": "Device-info Wi-Fi setup, a label above the setup page's address, which is printed under it beside the QR code that also opens the page; a complete phrase on its own"
+  },
+  "wjtacvnjY8": {
+    "source": "The device is no longer setting up its Wi-Fi.",
+    "translation": "[Ŧħḗḗ ḓḗḗṽīƈḗḗ īş ƞǿǿ ŀǿǿƞɠḗḗř şḗḗŧŧīƞɠ ŭŭƥ īŧş Ẇī-Ƒī.]",
+    "description": "Device-info Wi-Fi setup, the body of the dialog when the device refused to join because its Wi-Fi setup had ended meanwhile"
+  },
+  "x0c2/RHkVI": {
+    "source": "Cannot check for upgrade: package manifest could not be read.",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ƥȧȧƈķȧȧɠḗḗ ḿȧȧƞīƒḗḗşŧ ƈǿǿŭŭŀḓ ƞǿǿŧ ƀḗḗ řḗḗȧȧḓ.]",
+    "description": "Error when checking for an upgrade and the description of a package cannot be read"
+  },
+  "x4mevTHQAW": {
+    "source": "Invalid scene ID!",
+    "translation": "[Īƞṽȧȧŀīḓ şƈḗḗƞḗḗ ĪḒ!]",
+    "description": "Error for a request naming a scene by a malformed ID"
+  },
+  "xCLk12kuRj": {
+    "source": "Problem Occurred",
+    "translation": "[Ƥřǿǿƀŀḗḗḿ Ǿƈƈŭŭřřḗḗḓ]",
+    "description": "Device-info screen title when setup failed and the device must restart"
+  },
+  "xHiHFfHwhH": {
+    "source": "Brightness",
+    "translation": "[Ɓřīɠħŧƞḗḗşş]",
+    "description": "Settings tray, label under the brightness buttons"
+  },
+  "xLzURb5gae": {
+    "source": "Could not verify the credential.",
+    "translation": "[Ƈǿǿŭŭŀḓ ƞǿǿŧ ṽḗḗřīƒẏ ŧħḗḗ ƈřḗḗḓḗḗƞŧīȧȧŀ.]",
+    "description": "Error above the account form when the device could not check the token with its service, which may well be fine"
+  },
+  "xNe7wQhyYg": {
+    "source": "A full screen widget cannot be moved.",
+    "translation": "[Ȧ ƒŭŭŀŀ şƈřḗḗḗḗƞ ẇīḓɠḗḗŧ ƈȧȧƞƞǿǿŧ ƀḗḗ ḿǿǿṽḗḗḓ.]",
+    "description": "Error when changing the position of a full screen scene's widget"
+  },
+  "xYNABT+9uf": {
+    "source": "Cannot check for upgrade: package upgrade cannot be realized.",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ƥȧȧƈķȧȧɠḗḗ ŭŭƥɠřȧȧḓḗḗ ƈȧȧƞƞǿǿŧ ƀḗḗ řḗḗȧȧŀīẑḗḗḓ.]",
+    "description": "Error when checking for an upgrade and no package server offers some of the packages it needs"
+  },
+  "xuufSH6v9I": {
+    "source": "The setup then opens in its web browser",
+    "translation": "[Ŧħḗḗ şḗḗŧŭŭƥ ŧħḗḗƞ ǿǿƥḗḗƞş īƞ īŧş ẇḗḗƀ ƀřǿǿẇşḗḗř]",
+    "description": "Device-info Wi-Fi setup, line under the headline: once the phone or computer joins the setup network, the setup opens in that phone's or computer's web browser"
+  },
+  "xyfII58PwR": {
+    "source": "Login to continue",
+    "translation": "[Ŀǿǿɠīƞ ŧǿǿ ƈǿǿƞŧīƞŭŭḗḗ]",
+    "description": "Device-info line under the ready title, pointing at the web UI login"
+  },
+  "y/q25hJxZZ": {
+    "source": "Must be true or false",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ŧřŭŭḗḗ ǿǿř ƒȧȧŀşḗḗ]",
+    "description": "Error under an on or off widget setting"
+  },
+  "yBXCaNi47m": {
+    "source": "The restart command failed",
+    "translation": "[Ŧħḗḗ řḗḗşŧȧȧřŧ ƈǿǿḿḿȧȧƞḓ ƒȧȧīŀḗḗḓ]",
+    "description": "Settings tray notice, under its title when the restart is declined: the device's reboot call failed"
+  },
+  "yFW+ftEArY": {
+    "source": "The widget cycling settings are missing!",
+    "translation": "[Ŧħḗḗ ẇīḓɠḗḗŧ ƈẏƈŀīƞɠ şḗḗŧŧīƞɠş ȧȧřḗḗ ḿīşşīƞɠ!]",
+    "description": "Error when saving widget cycling with no settings in the request"
+  },
+  "yGWLOBVkoP": {
+    "source": "Widget package rejected: archive must contain exactly one widget folder (holding manifest.json) under lib/bmc-widgets/, found: {found}.",
+    "translation": "[Ẇīḓɠḗḗŧ ƥȧȧƈķȧȧɠḗḗ řḗḗĵḗḗƈŧḗḗḓ: ȧȧřƈħīṽḗḗ ḿŭŭşŧ ƈǿǿƞŧȧȧīƞ ḗḗẋȧȧƈŧŀẏ ǿǿƞḗḗ ẇīḓɠḗḗŧ ƒǿǿŀḓḗḗř (ħǿǿŀḓīƞɠ ḿȧȧƞīƒḗḗşŧ.ĵşǿǿƞ) ŭŭƞḓḗḗř ŀīƀ/ƀḿƈ-ẇīḓɠḗḗŧş/, ƒǿǿŭŭƞḓ: {found}.]",
+    "description": "Error on an uploaded widget package without one widget in it; found lists the folders it does have; manifest.json and lib/bmc-widgets/ stay as they are"
+  },
+  "yRA94B7J/1": {
+    "source": "Must be at most {max}",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ȧȧŧ ḿǿǿşŧ {max}]",
+    "description": "Error under a numeric widget setting; max is a number"
+  },
+  "ygnB6mZJZV": {
+    "source": "Must be an uploaded file",
+    "translation": "[Ḿŭŭşŧ ƀḗḗ ȧȧƞ ŭŭƥŀǿǿȧȧḓḗḗḓ ƒīŀḗḗ]",
+    "description": "Error under a picture widget setting that holds no upload"
+  },
+  "yxOMHDEIqG": {
+    "source": "WPA / WPA2",
+    "translation": "[ẆƤȦ / ẆƤȦ2]",
+    "description": "Device-info Wi-Fi setup, a security type: WPA and WPA2 mixed; both are product names"
+  },
+  "zB4os7bt7q": {
+    "source": "Initial Setup",
+    "translation": "[Īƞīŧīȧȧŀ Şḗḗŧŭŭƥ]",
+    "description": "Device-info Wi-Fi setup, the screen's one-line heading during the first-boot setup; keep it about as short as the English"
+  },
+  "zF8tS/n8Wb": {
+    "source": "This widget does not use this account!",
+    "translation": "[Ŧħīş ẇīḓɠḗḗŧ ḓǿǿḗḗş ƞǿǿŧ ŭŭşḗḗ ŧħīş ȧȧƈƈǿǿŭŭƞŧ!]",
+    "description": "Error for an account given to a widget that has no use for it"
+  },
+  "zIhiicJZST": {
+    "source": "Cannot check for upgrade: package servers with the same priority offer different builds of \"{package}\". Check the package server configuration.",
+    "translation": "[Ƈȧȧƞƞǿǿŧ ƈħḗḗƈķ ƒǿǿř ŭŭƥɠřȧȧḓḗḗ: ƥȧȧƈķȧȧɠḗḗ şḗḗřṽḗḗřş ẇīŧħ ŧħḗḗ şȧȧḿḗḗ ƥřīǿǿřīŧẏ ǿǿƒƒḗḗř ḓīƒƒḗḗřḗḗƞŧ ƀŭŭīŀḓş ǿǿƒ \"{package}\". Ƈħḗḗƈķ ŧħḗḗ ƥȧȧƈķȧȧɠḗḗ şḗḗřṽḗḗř ƈǿǿƞƒīɠŭŭřȧȧŧīǿǿƞ.]",
+    "description": "Error when checking for an upgrade that was to install a package which several package servers of the same priority offer in different builds of the same version; package is its name"
+  },
+  "zKG/OxShA+": {
+    "source": "This device already has a password. Change it instead of creating a new one.",
+    "translation": "[Ŧħīş ḓḗḗṽīƈḗḗ ȧȧŀřḗḗȧȧḓẏ ħȧȧş ȧȧ ƥȧȧşşẇǿǿřḓ. Ƈħȧȧƞɠḗḗ īŧ īƞşŧḗḗȧȧḓ ǿǿƒ ƈřḗḗȧȧŧīƞɠ ȧȧ ƞḗḗẇ ǿǿƞḗḗ.]",
+    "description": "Error when creating a password on a device that already has one"
+  },
+  "zanL+Zjh0V": {
+    "source": "WEP",
+    "translation": "[ẆḖƤ]",
+    "description": "Device-info Wi-Fi setup, a security type; WEP is a product name"
+  },
+  "zkpt6TRplE": {
+    "source": "Firmware image checksum mismatch!",
+    "translation": "[Ƒīřḿẇȧȧřḗḗ īḿȧȧɠḗḗ ƈħḗḗƈķşŭŭḿ ḿīşḿȧȧŧƈħ!]",
+    "description": "Error when a downloaded firmware image is not the one the upgrade offered"
+  },
+  "zs6oB/UJvn": {
+    "source": "Line {line}: there is no host before the \":\".",
+    "translation": "[Ŀīƞḗḗ {line}: ŧħḗḗřḗḗ īş ƞǿǿ ħǿǿşŧ ƀḗḗƒǿǿřḗḗ ŧħḗḗ \":\".]",
+    "description": "Error under an account's allowed hosts list; line is the entry's line number"
+  }
+}

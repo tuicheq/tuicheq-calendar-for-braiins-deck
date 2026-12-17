@@ -1,0 +1,541 @@
+[workspace]
+resolver = "3"
+exclude = [
+    # The gallery pins its own framework and lockfile so its egui
+    # version stays clear of ours.
+    "bmc-gallery",
+    # A Python package beside the `bmc-intl/*` crates.
+    "bmc-intl/sweep",
+    "tooling",
+    "widgets-wasm-examples",
+]
+members = [
+    "bmc",
+    "bmc-audio",
+    "bmc-button",
+    "bmc-field-schema",
+    "bmc-gpio",
+    "bmc-gpu-render-lock",
+    "bmc-grpc",
+    "bmc-intl/*",
+    "bmc-ipc",
+    "bmc-kobject",
+    "bmc-led",
+    "bmc-log",
+    "bmc-mock",
+    "bmc-net/*",
+    "bmc-netsim",
+    "bmc-nix",
+    "bmc-openwrt",
+    "bmc-platform",
+    "bmc-render",
+    "bmc-render/forge-ui",
+    "bmc-render/keyboard",
+    "bmc-render/macros",
+    "bmc-render/ui",
+    "bmc-scheduler",
+    "bmc-shared/*",
+    "bmc-support",
+    "bmc-support-openwrt",
+    "bmc-upgrade",
+    "bmc-upgrade/types",
+    "bmc-virt/console",
+    "bmc-virt/ipc",
+    "bmc-virt/leds",
+    "bmc-virt/relay",
+    "bmc-wasm-assets",
+    "bmc-wasm-assets/tests/fixtures/asset-dep",
+    "bmc-wasm-assets/tests/fixtures/linker-widget",
+    "bmc-wasm-assets/tests/fixtures/macro-widget",
+    "bmc-wasm-assets/tests/fixtures/unused-dep",
+    "bmc-wasm-host",
+    "bmc-wasm-runtime",
+    "bmc-wasm-runtime/protocol",
+    "bmc-wasm-runtime/sdk",
+    "bmc-wasm-runtime/sdk-macros",
+    "bmc-wasm-runtime/svg-compiler",
+    "bmc-wasm-test-runner",
+    "bmc-wasm-test-runner/abi",
+    "bmc-wasm-thin",
+    "bmc-wasm-thin-protocol",
+    "bmc-widget",
+    "bmc-widget-codegen",
+    "bmc-widget-manifest",
+    "bmc-widget-manifest-tests",
+    "bmc-widget-protocol",
+    "deck-alarm-v1",
+    "deck-device-info-v1",
+    "deck-localization-v1",
+    "deck-platform-v1",
+    "deck-screen-edge-v1",
+    "deck-settings-v1",
+    "deck-upgrade-v1",
+    "deck-wifi-setup-v1",
+    "migrators/*",
+    "system-overlays/bmc-overlay-alarm",
+    "system-overlays/bmc-overlay-device-info",
+    "system-overlays/bmc-overlay-offline",
+    "system-overlays/bmc-overlay-settings-tray",
+    "system-overlays/bmc-overlay-upgrade",
+    "system-overlays/bmc-system-overlay",
+    "system-overlays/layer-shell-test-client",
+    "widgets/*",
+]
+
+[workspace.metadata.nix]
+# `clippy.toml` configures `disallowed_methods`; without it in the sandbox
+# the lint has nothing to forbid
+# and the CI gate passes on code the local one rejects.
+include = [
+    "clippy.toml",
+    "tooling/**",
+    # `bmc-netsim` serves this artwork and pins the list against what is on disk,
+    # so the files are an input to this workspace's tests even though the crate
+    # that ships them lives in another.
+    "widgets-wasm/formula-1/gallery/artwork/**",
+    # `bmc`'s `spa_route_roots_match_the_frontend` pins its SPA route list
+    # against the frontend's route table, which is not a crate.
+    "frontend/src/constants.tsx",
+    # Same reasoning for the widgets' simulator blueprints: `bmc-netsim`
+    # parses every one of them, and a mistyped param key otherwise sits
+    # undetected until it wastes a recording session.
+    "widgets-wasm/*/sim-blueprint.json5",
+]
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "s"
+
+[profile.dev]
+opt-level = 3
+strip = true
+
+# A proc macro builds at opt-level 0 whatever the profile's own `opt-level`,
+# and `include_mesh!` encodes ETC1 as it expands — see `widgets-wasm-examples/Cargo.toml`.
+[profile.dev.package.bmc-render-macros]
+opt-level = 3
+
+# wasmi 2.0 dispatches operators through tail calls, which LLVM lowers
+# as sibling calls only without `debug-assertions`. With them on,
+# each executed operator keeps a native frame, so a 10k-iteration loop
+# overflows a 2 MiB thread stack. Upstream guards the tail-call path
+# only under `--release` (wasmi-labs/wasmi#1942).
+[profile.dev.package.wasmi]
+debug-assertions = false
+
+[profile.release.package.bmc-render-macros]
+opt-level = 3
+
+[profile.profiling]
+inherits = "release"
+debug = true
+strip = false
+
+# Full debug info for time-travel debugging with rr.
+# Build: cargo build --profile rr
+# Or via nix: BMC_PROFILE=x86_64-rr make -C bmc-virt run
+[profile.rr]
+inherits = "dev"
+debug = true
+strip = false
+
+# special profile used in CI, optimized for fast compilation and efficient caching
+[profile.fast]
+inherits = "dev"
+opt-level = 0
+debug = false
+strip = true
+incremental = false
+codegen-units = 512
+
+# Spelled out, though the sub-tables below would imply it: `check-workspace-lints`
+# looks the table up by that exact path and cannot see one that only exists implicitly.
+[workspace.lints]
+
+[workspace.lints.rust]
+# deny
+unused_must_use = "deny"
+# warn
+explicit_outlives_requirements = "warn"
+future_incompatible = { level = "warn", priority = -1 }
+macro_use_extern_crate = "warn"
+missing_debug_implementations = "warn"
+nonstandard_style = { level = "warn", priority = -1 }
+rust_2018_idioms = { level = "warn", priority = -1 }
+trivial_numeric_casts = "warn"
+# allow
+deprecated = "allow"
+# connectrpc's generated service traits return `impl Encodable<T>`;
+# a handler returning the concrete `T` refines that, which is the intended way to implement them.
+refining_impl_trait = { level = "allow", priority = -1 }
+unused_crate_dependencies = "allow"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# lints from the clippy::pedantic group that are explicitly allowed
+doc_markdown = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+needless_continue = "allow"
+new_without_default = "allow"
+similar_names = "allow"
+unreadable_literal = "allow"
+# Its `assert_eq!(x, [])` rewrite cannot infer the element type for most of
+# our collections, so it is not a drop-in improvement.
+assert_is_empty = "allow"
+# An `async fn` in a trait impl has the shape the trait gives it.
+unused_async_trait_impl = "allow"
+# additional useful lints not coveded by clippy::pedantic
+allow_attributes = "warn"
+# Configured in the repo-root `clippy.toml`; allow-by-default without this.
+disallowed_methods = "warn"
+get_unwrap = "warn"
+implicit_clone = "warn"
+integer_division = "warn"
+lossy_float_literal = "warn"
+modulo_arithmetic = "warn"
+rc_buffer = "warn"
+rc_mutex = "warn"
+string_add = "warn"
+string_slice = "warn"
+unneeded_field_pattern = "warn"
+unseparated_literal_suffix = "warn"
+unwrap_used = "warn"
+wildcard_enum_match_arm = "warn"
+
+[workspace.dependencies]
+ab_glyph = "0.2"
+anstyle-parse = "1.0.0"
+anyhow = "1.0.98"
+apa102-spi = "0.5.1"
+askama = "0.14"
+assert_matches = "1.5.0"
+async-once-cell = "0.5.4"
+async-stream = "0.3.6"
+async-trait = "0.1.88"
+# http2: cleartext h2c for native gRPC clients (grpcurl, the bmc-mock tests).
+axum = { version = "0.8.4", features = ["http2"] }
+axum-extra = "0.10.1"
+backon = { version = "1.5.2", default-features = false, features = ["std"] }
+base64 = "0.22.1"
+bincode = "2.0.0" # NOTE: check https://docs.rs/bincode/latest/bincode/serde/index.html#known-issues before enabling `serde` feature
+binpack2d = "1"
+bitflags = "2.11.0"
+bmc = { path = "bmc" }
+bmc-audio = { path = "bmc-audio" }
+bmc-button = { path = "bmc-button" }
+bmc-field-schema = { path = "bmc-field-schema" }
+bmc-forge-ui = { path = "bmc-render/forge-ui" }
+bmc-gpio = { path = "bmc-gpio" }
+bmc-gpu-render-lock = { path = "bmc-gpu-render-lock" }
+bmc-grpc = { path = "bmc-grpc", default-features = false }
+bmc-intl = { path = "bmc-intl/core" }
+bmc-intl-console = { path = "bmc-intl/console" }
+bmc-intl-message = { path = "bmc-intl/message" }
+bmc-intl-pseudo = { path = "bmc-intl/pseudo" }
+bmc-intl-units = { path = "bmc-intl/units" }
+bmc-ipc = { path = "bmc-ipc" }
+bmc-kobject = { path = "bmc-kobject" }
+bmc-led = { path = "bmc-led", default-features = false }
+bmc-log = { path = "bmc-log" }
+bmc-net = { path = "bmc-net/bmc-net" }
+bmc-net-diag = { path = "bmc-net/bmc-net-diag" }
+bmc-net-dns = { path = "bmc-net/bmc-net-dns" }
+bmc-net-drv = { path = "bmc-net/bmc-net-drv" }
+bmc-net-mdns = { path = "bmc-net/bmc-net-mdns" }
+bmc-net-observe = { path = "bmc-net/bmc-net-observe" }
+bmc-net-tcp = { path = "bmc-net/bmc-net-tcp" }
+bmc-net-types = { path = "bmc-net/bmc-net-types" }
+bmc-nix = { path = "bmc-nix" }
+bmc-overlay-alarm = { path = "system-overlays/bmc-overlay-alarm" }
+bmc-overlay-device-info = { path = "system-overlays/bmc-overlay-device-info" }
+bmc-overlay-offline = { path = "system-overlays/bmc-overlay-offline" }
+bmc-overlay-settings-tray = { path = "system-overlays/bmc-overlay-settings-tray" }
+bmc-overlay-upgrade = { path = "system-overlays/bmc-overlay-upgrade" }
+bmc-platform = { path = "bmc-platform" }
+bmc-render = { path = "bmc-render" }
+bmc-scheduler = { path = "bmc-scheduler" }
+bmc-shared-time = { path = "bmc-shared/time" }
+bmc-shared-utils = { path = "bmc-shared/utils" }
+bmc-support = { path = "bmc-support" }
+bmc-support-openwrt = { path = "bmc-support-openwrt" }
+bmc-svg-compiler = { path = "bmc-wasm-runtime/svg-compiler" }
+bmc-system-overlay = { path = "system-overlays/bmc-system-overlay" }
+bmc-ui = { path = "bmc-render/ui" }
+bmc-upgrade = { path = "bmc-upgrade" }
+bmc-upgrade-types = { path = "bmc-upgrade/types" }
+bmc-virt-ipc = { path = "bmc-virt/ipc" }
+bmc-virt-leds = { path = "bmc-virt/leds" }
+bmc-wasm-assets = { path = "bmc-wasm-assets" }
+bmc-wasm-protocol = { path = "bmc-wasm-runtime/protocol" }
+bmc-wasm-runtime = { path = "bmc-wasm-runtime" }
+bmc-widget = { path = "bmc-widget" }
+bmc-widget-manifest = { path = "bmc-widget-manifest" }
+bmc-widget-protocol = { path = "bmc-widget-protocol" }
+bstr = "1.11.3"
+buffa = "0.9.2"
+buffa-types = "0.9.2"
+bytemuck = { version = "1.14", features = ["derive"] }
+bytes = { version = "1.6.0", default-features = false }
+bytesize = { version = "2.0.1", features = ["serde"] }
+calloop = { version = "0.14.2", features = ["executor"] }
+calloop-wayland-source = "0.3"
+chrono = { version = "0.4.40", features = ["serde"] }
+chrono-tz = { version = "0.10.3", default-features = false }
+clap = { version = "4.5.37", features = ["derive", "std"] }
+clap-cargo = "0.19.0"
+codespan-reporting = "0.13.1"
+cognos = "1.0.1"
+connectrpc = { version = "0.9.1", default-features = false }
+console = { version = "0.15.11", default-features = false, features = ["ansi-parsing"] }
+cosmic-text = { version = "0.18", default-features = false, features = ["std", "swash"] }
+croner = "3.0.0"
+data-encoding = "2.6.0"
+deck-alarm-v1 = { path = "deck-alarm-v1" }
+deck-device-info-v1 = { path = "deck-device-info-v1" }
+deck-localization-v1 = { path = "deck-localization-v1" }
+deck-platform-v1 = { path = "deck-platform-v1" }
+deck-screen-edge-v1 = { path = "deck-screen-edge-v1" }
+deck-settings-v1 = { path = "deck-settings-v1" }
+deck-upgrade-v1 = { path = "deck-upgrade-v1" }
+deck-wifi-setup-v1 = { path = "deck-wifi-setup-v1" }
+dialoguer = "0.11.0"
+dirs = "6.0.0"
+drm = "0.14.1"
+drm-fourcc = "2.2.0"
+eframe = { version = "0.34", default-features = false, features = ["default_fonts", "glow", "persistence", "wayland", "x11"] }
+egui = "0.34"
+egui-notify = "0.22"
+egui_autocomplete = { version = "13.0.0", features = ["serde"] }
+egui_glow = { version = "0.34", features = ["clipboard", "wayland", "winit", "x11"] }
+egui_sgr = "0.3"
+egui_virtual_list = "0.10"
+embedded-hal = { version = "1.0.0" }
+embedded-hal-async = { version = "1.0.0" }
+enum-assoc = "1.2.4"
+etagere = "0.3"
+evdev = "0.13.1"
+eventsource-stream = "0.2.3"
+fake = "4"
+fdlimit = "0.3.0"
+strsim = "0.11.1"
+# femtovg 0.20.4 passes GL_R8 as the Gray8 sub-upload format
+# on GLES3 and desktop GL; the gallery's desktop context needs GL_RED instead.
+# Pinned to the fork revision carrying that one-token fix. 0.27.0 has the fix
+# but zero-fills every texture it creates, which costs the Deck about 17 ms
+# each time a widget wakes (BDK-1011), so the fork stays until femtovg goes.
+femtovg = { git = "https://github.com/BraiinsForge/femtovg.git", rev = "45047b19d18b0b444aca195a3fd13b2fb83bc525" }
+file-rotate = "0.7.6"
+fixed_decimal = { version = "0.7.3", default-features = false }
+flate2 = { version = "1.0.30", default-features = false }
+flume = { version = "0.12.0", default-features = false }
+foldhash = { version = "0.2", default-features = false }
+form_urlencoded = { version = "1.2", default-features = false, features = ["alloc"] }
+formatjs_icu_messageformat = { version = "=0.3.1", default-features = false }
+formatjs_icu_messageformat_parser = { version = "=1.1.1", default-features = false }
+formatjs_intl = { version = "=2.2.1", default-features = false }
+formatjs_intl_macros = "=1.1.1"
+formato = "0.3.0"
+fs-err = { version = "3.1.0", features = ["tokio"] }
+futures = "0.3.31"
+futures-util = "0.3.31"
+gbm = { version = "0.18.0", default-features = false, features = ["drm-support"] }
+get_if_addrs = "0.5.3"
+glam = { version = "0.32", default-features = false, features = ["libm"] }
+glob = "0.3.2"
+glow = "0.16.0"
+gltf = "1"
+glutin = "0.32"
+glutin-winit = "0.5"
+# `wat` parses WebAssembly Text format into binary at runtime; used by
+# `bmc-wasm-runtime/tests/lifecycle.rs` to declare hand-rolled lifecycle
+# probe widgets inline rather than rely on a cross-target build of an example crate.
+governor = "0.8.1"
+gpiod = "0.2.3"
+hashbrown = "0.17"
+headers = "0.4.2"
+heck = "0.5"
+hex = "0.4.3"
+hickory-resolver = "0.26.3"
+http = "1.3.1"
+humantime-serde = "1.1.1"
+hyper = "1.6.0"
+hyper-util = { version = "0.1", features = ["tokio"] }
+iana-time-zone = "0.1.63"
+icu_decimal = { version = "~2.4.0", default-features = false, features = ["serde"] }
+# The release built against ICU4X 2.4: the two minors move together.
+icu_experimental = { version = "~0.7.0", default-features = false, features = ["serde"] }
+icu_locale = { version = "~2.4.0", default-features = false, features = ["serde"] }
+icu_locale_core = { version = "~2.4.0", default-features = false, features = ["alloc"] }
+icu_plurals = { version = "~2.4.0", default-features = false, features = ["serde"] }
+icu_provider = { version = "~2.4.0", default-features = false, features = ["sync"] }
+icu_provider_adapters = { version = "~2.4.0", default-features = false, features = ["serde"] }
+icu_provider_blob = { version = "~2.4.0", default-features = false, features = ["alloc"] }
+ii-stopwatch = { path = "bmc-shared/stopwatch" }
+# `default-formats` minus
+#  - avif (pulls the heavy ravif/rav1e stack)
+#  - exr (large, and re-enables rayon through its `exr?/rayon`)
+#  - tga (no leading magic bytes, so `guess_format` can never select it)
+#  - dds (a DirectX texture container no URL serves; decode-only in `image`,
+#    so the round-trip test could never cover it)
+#  - ico (a Windows icon container rather than an image format,
+#    same call as dds; `image` also decodes it only from an RGBA PNG payload)
+image = { version = "0.25.10", default-features = false, features = [
+    "bmp",
+    "ff",
+    "gif",
+    "hdr",
+    "jpeg",
+    "png",
+    "pnm",
+    "qoi",
+    "tiff",
+    "webp",
+] }
+imgref = "1.12.0"
+index-bmc = { path = "tooling/index-bmc" }
+index-common = { path = "tooling/index-common" }
+indexmap = { version = "2.10.0", default-features = false, features = ["serde", "std"] }
+indoc = "2"
+infer = "0.19.0"
+input = "0.10.0"
+inventory = "0.3"
+ipnet = "2.11"
+itertools = "0.14.0"
+jpeg-decoder = { version = "0.3.2", default-features = false }
+json5 = "0.4.1"
+jsonschema = { version = "0.46.4", default-features = false }
+keyframe = { version = "1.1", default-features = false }
+khronos-egl = { version = "6", features = ["dynamic"] }
+libc = "0.2"
+libloading = "0.8"
+libm = "0.2"
+libtest-mimic = "0.8.1"
+log = "0.4.27"
+lyon = "1.0"
+markdown = "1.0.0-alpha.23"
+maud = "0.27.0"
+mdns-sd = "0.21.0"
+memmap2 = "0.9.4"
+merge-streams = "0.1.2"
+mime = "0.3.17"
+mime_guess = "2.0.5"
+minifb = "0.28.0"
+netlink-sys = "0.8.5"
+nix = { version = "0.30.1", default-features = false, features = ["socket", "uio"] }
+nix-archive = { version = "0.6.0", default-features = false }
+nonzero_ext = "0.3.0"
+notify = "8"
+owo-colors = "4.3.0"
+packed_struct = "0.10.1"
+palette = { version = "0.7.6", default-features = false, features = ["libm"] }
+parking_lot = "0.12.3"
+percent-encoding = { version = "2.3", default-features = false }
+pin-project = "1.1.10"
+ping = "0.4.0"
+pnet = "0.35.0"
+postcard = { version = "1.1.3", default-features = false, features = ["alloc"] }
+prettyplease = "0.2"
+proc-macro2 = "1.0.94"
+proptest = "1.9.0"
+pw_hash = "0.1.1"
+qrcode-generator = { version = "5.0.0", default-features = false }
+qrcodegen = "1.8.0"
+quote = "1.0.39"
+rand = "0.9.1"
+raw-window-handle = "0.6"
+rayon = "1"
+regex = "1.11.1"
+reqwest = { version = "0.12", default-features = false, features = ["http2"] }
+resvg = "0.47"
+rgb = "0.8"
+ring = { version = "0.17.8", default-features = false }
+rodio = { version = "0.20", default-features = false }
+roxmltree = "0.20.0"
+rqrr = "0.10.1"
+rrule = "0.14.0"
+rustix = { version = "0.38", default-features = false, features = ["fs", "std"] }
+rustls = { version = "0.23.37", default-features = false, features = ["logging", "ring", "std", "tls12"] }
+schemars = "1.2.1"
+semver = { version = "1.0.26", features = ["serde"] }
+serde = { version = "1.0.218", features = ["derive", "rc"] }
+serde_json = "1.0.149"
+# Boser's rand_distr 0.5.1 requires serde_with <=3.11.
+serde_with = { version = "3.11.0", default-features = false, features = ["macros"] }
+serial_test = "3.2.0"
+sevenz-rust2 = { version = "0.20", features = ["compress", "util"] }
+sha2 = "0.10.9"
+signal-hook = { version = "0.3", default-features = false, features = ["iterator"] }
+similar-asserts = "1.7"
+smart-leds-trait = { version = "0.3.1" }
+smithay = { git = "https://github.com/Smithay/smithay.git", rev = "c114b88eb54c6ecc1be16997ca39628363600101", default-features = false, features = [
+    "backend_drm",
+    "backend_gbm",
+    "backend_libinput",
+    "backend_udev",
+    "renderer_glow",
+    "use_system_lib",
+    "wayland_frontend",
+] }
+spidev = { version = "0.7.0" }
+strum = { version = "0.27", default-features = false }
+strum_macros = "0.27"
+sublime_fuzzy = "0.7"
+svg = "0.18.0"
+syn = { version = "2.0.99", features = ["extra-traits", "full"] }
+sync_wrapper = "1.0.2"
+sysfs_gpio = "0.6.1"
+sysinfo = "0.35.0"
+tabled = { version = "0.22.0", features = ["ansi"] }
+taffy = "0.9"
+tap = "1.0.1"
+tempfile = "3.21.0"
+thiserror = "1.0.69"
+ticker-list-migrate-params = { path = "migrators/ticker-list" }
+time = { version = "0.3.41", default-features = false }
+tokio = { version = "1.47.0", features = ["full"] }
+tokio-cron-scheduler = { git = "https://github.com/BraiinsForge/tokio-cron-scheduler.git", rev = "ff74921fc53f7374782b4333b7e5724a88c82213" }
+tokio-retry = "0.3.0"
+tokio-stream = { version = "0.1.17", default-features = false }
+tokio-test = "0.4.2"
+tokio-tungstenite = "0.24.0"
+tokio-util = "0.7"
+toml = "1"
+toml_edit = "0.25"
+tower = { version = "0.5.2", default-features = false }
+tower-cookies = "0.11.0"
+tower-http = "0.6.2"
+tracing = { version = "0.1.41", default-features = false }
+tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }
+tungstenite = "0.24.0"
+udev = "0.9"
+ufmt = { version = "0.2", features = ["std"] }
+unicode-script = "0.5.8"
+unicode-segmentation = "1.13"
+unit-prefix = { version = "0.5.2", default-features = false }
+ureq = "3.4"
+url = { version = "2.5.4", features = ["serde"] }
+usvg = "0.45"
+utoipa = { version = "5.3.1", features = ["uuid"] }
+uuid = { version = "1.15.1", features = ["serde", "v4"] }
+ux = { version = "0.1.6" }
+walkdir = "2.5.0"
+wasm-encoder = { version = "0.228", default-features = false, features = ["std", "wasmparser"] }
+wasmi = { version = "2.0", default-features = false, features = ["auto-dispatch", "memory64", "stable", "std", "validate"] }
+wasmparser = { version = "0.228", default-features = false, features = ["simd", "std"] }
+wat = "1"
+wayland-backend = { version = "0.3", features = ["client_system"] }
+wayland-client = "0.31.14"
+wayland-protocols = { version = "0.32", features = ["client", "server", "staging"] }
+wayland-protocols-wlr = { version = "0.3.12", default-features = false }
+wayland-scanner = "0.31.10"
+wayland-server = "0.31"
+webpki-roots = "1.0.6"
+winit = "0.30"
+wl-nl80211 = "0.3.2"
+yoke = { version = "0.8.4", features = ["derive"] }
+zerovec = { version = "0.11.9", features = ["alloc", "derive", "serde", "yoke"] }
+zip = { version = "9.1.0", default-features = false }

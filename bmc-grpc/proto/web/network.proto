@@ -1,0 +1,109 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+syntax = "proto3";
+
+package braiins.bmc.web;
+
+import "google/protobuf/empty.proto";
+
+message NetworkInfoResponse {
+  string mac_address = 1;
+  string ip_address = 2;
+  string hostname = 3;
+}
+
+message NetworkConfig {
+  oneof protocol {
+    google.protobuf.Empty dhcp = 1;
+    NetworkConfigStatic static = 2;
+  }
+}
+
+message NetworkConfigStatic {
+  string address = 1;
+  string netmask = 2;
+  string gateway = 3;
+  repeated string dns_servers = 4;
+}
+
+message WifiConfig {
+  string ssid = 1;
+}
+
+message SetWifiRequest {
+  string ssid = 1;
+  optional string password = 2;
+  EncryptionType encryption_type = 3;
+}
+
+enum EncryptionType {
+  ENCRYPTION_TYPE_UNSPECIFIED = 0;
+  ENCRYPTION_TYPE_NONE = 1;
+  ENCRYPTION_TYPE_WEP = 2;
+  ENCRYPTION_TYPE_WEP_SHARED = 3;
+  ENCRYPTION_TYPE_WPA = 4;
+  ENCRYPTION_TYPE_WPA1_2 = 5;
+  ENCRYPTION_TYPE_WPA2 = 6;
+  ENCRYPTION_TYPE_WPA2_3 = 7;
+  ENCRYPTION_TYPE_WPA3 = 8;
+}
+
+message ScanWifiResponse {
+  repeated WifiNetwork networks = 1;
+}
+
+enum SignalStrength {
+  SIGNAL_STRENGTH_UNSPECIFIED = 0;
+  SIGNAL_STRENGTH_WEAK = 1;
+  SIGNAL_STRENGTH_MODERATE = 2;
+  SIGNAL_STRENGTH_STRONG = 3;
+}
+
+message WifiNetwork {
+  string ssid = 1;
+  EncryptionType encryption_type = 2;
+  SignalStrength signal_strength = 3;
+}
+
+message WifiStatus {
+  bool enabled = 1;
+  WifiNetwork network = 2;
+}
+
+message WifiStatusResponse {
+  WifiStatus status = 1;
+}
+
+message WifiSavedNetworksResponse {
+  repeated WifiStatus status = 1;
+}
+
+service NetworkService {
+  rpc GetNetworkInfo(google.protobuf.Empty) returns (NetworkInfoResponse);
+  rpc GetNetworkConfig(google.protobuf.Empty) returns (NetworkConfig);
+  // Returns UNIMPLEMENTED on boser_managed platforms.
+  rpc SetNetworkConfig(NetworkConfig) returns (google.protobuf.Empty);
+  rpc GetWifiStatus(google.protobuf.Empty) returns (WifiStatusResponse);
+  rpc GetWifiSavedNetworks(google.protobuf.Empty) returns (WifiSavedNetworksResponse);
+  // Returns UNIMPLEMENTED on boser_managed platforms.
+  rpc SetWifi(SetWifiRequest) returns (google.protobuf.Empty);
+  rpc ScanWifi(google.protobuf.Empty) returns (ScanWifiResponse);
+}

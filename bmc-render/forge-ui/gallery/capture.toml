@@ -1,0 +1,206 @@
+# Forge UI's review shots: each component with all its states, at the Deck's size.
+# `just gallery::capture "$PWD/bmc-render/forge-ui/gallery/capture.toml" forge-ui`
+size = "1280x480"
+sheet = "sheet.png"
+report = "capture.json"
+settle = true
+
+[[shot]]
+name = "theme"
+scene = "bmc_gallery::theme::Theme"
+frames = 4
+
+[shot.knobs]
+Accent = "delicate-white"
+
+[[shot]]
+name = "switch"
+scene = "bmc_gallery::switch::Switch"
+frames = 4
+
+[[shot]]
+name = "icon-button"
+scene = "bmc_gallery::icon_button::Icon Button"
+frames = 4
+
+[shot.knobs]
+"Pressed for (ms)" = 300
+
+[[shot]]
+name = "pill-button"
+scene = "bmc_gallery::pill_button::Pill Button"
+frames = 4
+
+[shot.knobs]
+"Pressed for (ms)" = 300
+
+[[shot]]
+name = "toggle-tile"
+scene = "bmc_gallery::toggle_tile::Toggle Tile"
+frames = 4
+
+[shot.knobs]
+"Pressed for (ms)" = 300
+"Shaken for (ms)" = 60
+"Held for (ms)" = 1000
+
+[[shot]]
+name = "toggle-tile-on"
+scene = "bmc_gallery::toggle_tile::Toggle Tile On"
+frames = 4
+
+[shot.knobs]
+"Pressed for (ms)" = 300
+"Shaken for (ms)" = 60
+"Held for (ms)" = 1000
+
+[[shot]]
+name = "slider"
+scene = "bmc_gallery::slider::Slider"
+frames = 4
+
+[shot.knobs]
+Value = 0.4
+
+[[shot]]
+name = "list"
+scene = "bmc_gallery::list::List"
+frames = 4
+
+[shot.knobs]
+"Pressed for (ms)" = 300
+
+[[shot]]
+name = "nav-tile"
+scene = "bmc_gallery::nav_tile::Nav Tile"
+frames = 4
+
+[shot.knobs]
+"Pressed for (ms)" = 300
+
+[[shot]]
+name = "category-item"
+scene = "bmc_gallery::category_item::Category Item"
+frames = 4
+
+[shot.knobs]
+"Pressed for (ms)" = 300
+
+[[shot]]
+name = "header-bar"
+scene = "bmc_gallery::header_bar::Header Bar"
+frames = 4
+
+[[shot]]
+name = "pager"
+scene = "bmc_gallery::pager::Pager"
+frames = 4
+
+[[shot]]
+name = "qr-card"
+scene = "bmc_gallery::qr_card::QR Card"
+frames = 4
+
+[[shot]]
+name = "tile-body-off"
+scene = "bmc_gallery::tile_body::Tile Body"
+frames = 4
+
+[shot.knobs]
+On = false
+"Pressed for (ms)" = 300
+"Ring progress" = 0.6
+
+[[shot]]
+name = "tile-body-on"
+scene = "bmc_gallery::tile_body::Tile Body"
+frames = 4
+
+[shot.knobs]
+On = true
+"Pressed for (ms)" = 300
+"Ring progress" = 0.6
+
+[[shot]]
+name = "dialog-large-and-round"
+scene = "bmc_gallery::dialog::Dialog"
+frames = 4
+
+[shot.knobs]
+Layout = "large-and-round"
+
+[[shot]]
+name = "dialog-medium-and-small"
+scene = "bmc_gallery::dialog::Dialog"
+frames = 4
+
+[shot.knobs]
+Layout = "medium-and-small"
+
+[[shot]]
+name = "dialog-form-save-disabled"
+scene = "bmc_gallery::dialog::Dialog"
+frames = 4
+
+[shot.knobs]
+Layout = "form"
+Save = "disabled"
+
+[[shot]]
+name = "dialog-form"
+scene = "bmc_gallery::dialog::Dialog"
+frames = 4
+
+[shot.knobs]
+Layout = "form"
+
+[[shot]]
+name = "time-wheel-24h"
+scene = "bmc_gallery::time_wheel::Time Wheel"
+frames = 4
+
+[[shot]]
+name = "time-wheel-12h-rolling"
+scene = "bmc_gallery::time_wheel::Time Wheel"
+frames = 4
+
+[shot.knobs]
+Clock = "12 h"
+Hour = 0
+"Rolled up (px)" = 30
+
+[[shot]]
+name = "time-wheel-12h-across-noon"
+scene = "bmc_gallery::time_wheel::Time Wheel"
+frames = 4
+
+[shot.knobs]
+Clock = "12 h"
+Hour = 11
+Rolled = "hour"
+"Rolled up (px)" = 50
+
+[[shot]]
+name = "time-wheel-pressed"
+scene = "bmc_gallery::time_wheel::Time Wheel"
+frames = 4
+
+[shot.knobs]
+Pressed = "minute up"
+
+[[shot]]
+name = "day-chips"
+scene = "bmc_gallery::day_chips::Day Chips"
+frames = 4
+
+[shot.knobs]
+"Pressed for (ms)" = 300
+
+[[shot]]
+name = "list-skeleton"
+scene = "bmc_gallery::list::List"
+frames = 4
+
+[shot.knobs]
+Alarms = "skeleton"
+"Pressed for (ms)" = 0

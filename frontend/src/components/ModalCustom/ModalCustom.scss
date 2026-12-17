@@ -1,0 +1,103 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+
+.hideModalCloseButton {
+    :global(.cds--modal-close) {
+        display: none;
+    }
+}
+
+.inlineModal {
+    position: relative !important;
+    inset: unset !important;
+    inline-size: auto !important;
+    block-size: auto !important;
+    padding: mini-units(2) !important;
+
+    :global(.cds--modal-container) {
+        position: relative !important;
+        transform: none !important;
+        max-height: none !important;
+        inline-size: auto !important;
+        block-size: auto !important;
+    }
+}
+
+.body {
+    padding: 1rem;
+
+    // Carbon highlights the focused body, but we don't want that here.
+    outline: none !important;
+
+    &.cancelBodyOverflowShadow {
+        // Carbon now adds some kind of overflow-shadow mask
+        // to the modal mody, but we don't want that here.
+        mask-image: none !important;
+        outline: none !important;
+    }
+}
+
+$btn-height: 4rem;
+
+.footer {
+    composes: horizontal endJustified from 'styles/layout.scss';
+
+    // They are setting this fixed, but that fucks us over
+    // with regard to bigger custom footers (eg.: toolbox pools modal).
+    //
+    // Moving it to min-size helps preserving the intention
+    // as much as possible and unlocking us too.
+    block-size: unset !important;
+    min-block-size: 4rem;
+
+    :global(.cds--btn) {
+        box-shadow: none !important;
+        padding-inline: mini-units(2) !important;
+        padding-block: mini-units(3) !important;
+
+        height: $btn-height !important;
+        align-items: center !important;
+    }
+    :global(.cds--btn--icon-only) {
+        flex-shrink: 0;
+        width: $btn-height;
+    }
+
+    // Patch for the modal footer buttons.
+    // The goal is to make them darker in dark theme for the text to be more readable.
+    button[disabled] {
+        border-color: $layer-accent-01 !important;
+        background: $layer-accent-01 !important;
+        color: $text-secondary !important;
+
+        // Patch for the "InlineLoading" component in the footer button.
+        // The goal is to remove the background circle & to force color inheritance on the description text.
+        :global(.cds--loading__background) {
+            fill: none !important;
+            stroke: none !important;
+        }
+
+        :global(.cds--inline-loading__text) {
+            color: inherit !important;
+        }
+    }
+}

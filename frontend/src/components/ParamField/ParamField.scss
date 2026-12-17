@@ -1,0 +1,191 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+// Copyright (C) 2026  Braiins Forge s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+@use 'picture' as *;
+
+// The param form is one full-width column, and Carbon pins the single-date
+// input to a fixed width, so stretch the whole picker chain — locally, since
+// other DatePicker placements have no business being full-width.
+.datePicker {
+    :global(.cds--date-picker),
+    :global(.cds--date-picker-container),
+    // flatpickr's bare wrapper span shrinks to content,
+    // and the input's 100% resolves against it.
+    :global(.cds--date-picker-input__wrapper) > span,
+    // Nested like Carbon's own pin, plus this class: one specificity point above it.
+    :global(.cds--date-picker--single) :global(.cds--date-picker__input.cds--date-picker__input) {
+        width: 100%;
+        min-width: 100%;
+        inline-size: 100%;
+    }
+}
+
+.comboBox {
+    input {
+        // With the clear button and the error icon hidden below,
+        // only the chevron is left: Carbon's own inset for a chevron alone.
+        padding-inline-end: mini-units(6) !important;
+    }
+
+    [class*='invalid-icon'] {
+        display: none;
+    }
+
+    button[class*='selection'] {
+        display: none;
+    }
+}
+
+$row-height: mini-units(5);
+$row-gap: mini-units(1);
+$drag-handle-size: mini-units(4);
+$remove-button-size: mini-units(5);
+
+.list {
+    composes: selfStretch from 'styles/layout.scss';
+}
+
+.row {
+    composes: horizontal start from 'styles/layout.scss';
+    gap: $row-gap;
+}
+
+.list > .row + .row {
+    border-block-start: 1px solid $border-subtle;
+    padding-block-start: mini-units(0.5);
+}
+
+.header {
+    composes: row;
+    composes: selfStretch from 'styles/layout.scss';
+}
+
+.handleSpacer {
+    flex-shrink: 0;
+    inline-size: $drag-handle-size;
+}
+
+.actionSpacer {
+    flex-shrink: 0;
+    inline-size: $remove-button-size;
+}
+
+.headerFields {
+    composes: flex horizontal start from 'styles/layout.scss';
+    gap: $row-gap;
+    min-inline-size: 0;
+}
+
+.objectFields {
+    composes: horizontal start selfStretch from 'styles/layout.scss';
+    gap: $row-gap;
+}
+
+.objectField {
+    composes: flex from 'styles/layout.scss';
+    min-inline-size: 0;
+}
+
+// A picture keeps its own width and leaves the rest of the row to the inputs.
+.objectField.pictureField {
+    flex: none;
+    inline-size: $row-picture-size;
+}
+
+// A marked field's message is visually hidden; the row
+// shows it once, so the field's error line takes no room.
+.markedField :global(.cds--form-requirement),
+.markedField .toggleError {
+    margin: 0;
+}
+
+// A row's other fields are inputs of `$row-height`; a toggle centred in that much lines up with them.
+.toggleBox {
+    composes: horizontal center from 'styles/layout.scss';
+    min-block-size: $row-height;
+}
+
+// Carbon's toggle has no invalid state, so its error
+// is a line under it, as the other fields show theirs.
+.toggleError {
+    composes: helper-text-01 from 'styles/carbon/typography.scss';
+    margin-block-start: mini-units(0.5);
+    color: $text-error;
+}
+
+.toggleHelper {
+    composes: helper-text-01 from 'styles/carbon/typography.scss';
+    margin-block-start: mini-units(0.5);
+    color: $text-helper;
+}
+
+.columnLabel {
+    composes: helper-text-01 from 'styles/carbon/typography.scss';
+    composes: inline center from 'styles/layout.scss';
+    gap: mini-units(0.5);
+    margin-block-end: mini-units(1);
+    color: $text-helper;
+}
+
+.dragHandle {
+    composes: horizontal centerCenter from 'styles/layout.scss';
+    flex-shrink: 0;
+    inline-size: $drag-handle-size;
+    block-size: $row-height;
+    cursor: grab;
+}
+
+.rowField {
+    composes: flex vertical centerJustified from 'styles/layout.scss';
+    min-inline-size: 0;
+    min-block-size: $row-height;
+}
+
+.rowAction {
+    composes: horizontal center from 'styles/layout.scss';
+    flex-shrink: 0;
+    inline-size: $remove-button-size;
+    block-size: $row-height;
+}
+
+.listHelper {
+    composes: helper-text-01 from 'styles/carbon/typography.scss';
+    margin-block-end: mini-units(2);
+    color: $text-helper;
+}
+
+.listError {
+    composes: listHelper;
+    color: $text-error;
+}
+
+.footer {
+    composes: horizontal selfStretch from 'styles/layout.scss';
+    margin-block-start: $row-gap;
+    padding-inline-start: $drag-handle-size + $row-gap;
+}
+
+.pictureHeader {
+    composes: vertical selfStretch from 'styles/layout.scss';
+    gap: $row-gap;
+    margin-block-end: $row-gap;
+}

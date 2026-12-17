@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="deck_alarm_v1">
+  <copyright>
+    Copyright (C) 2026  Braiins Forge s.r.o.
+    SPDX-License-Identifier: MIT
+
+    New protocol for BDK-452; the alarm overlay's ring event and its dismiss/snooze return path
+  </copyright>
+
+  <interface name="deck_alarm_v1" version="1">
+    <description summary="Deck alarm control interface">
+      Lightweight compositor-relayed IPC for the alarm overlay to show firing
+      alarm and allow to dismiss or snooze it.
+    </description>
+
+    <request name="snooze_alarm">
+      <description summary="snooze the alarm">
+        Request the compositor to snooze the alarm.
+      </description>
+    </request>
+
+    <request name="dismiss_alarm">
+      <description summary="dismiss the alarm">
+        Request the compositor to dismiss the alarm.
+      </description>
+    </request>
+
+    <request name="destroy" type="destructor">
+      <description summary="destroy the alarm interface"/>
+    </request>
+
+    <enum name="snooze">
+      <description summary="whether a firing alarm may be snoozed"/>
+      <entry name="not_allowed" value="0" summary="the alarm may not be snoozed"/>
+      <entry name="allowed" value="1" summary="the alarm may be snoozed"/>
+    </enum>
+
+    <event name="alarm_ringing">
+      <description summary="the alarm started ringing">
+        Sent when an alarm fires. Carries what the overlay renders: the alarm's
+        scheduled time, its label, and whether snoozing is allowed. The overlay
+        maps its full-screen surface on this event and unmaps after the user
+        dismisses or snoozes.
+      </description>
+      <arg name="time" type="string" summary="scheduled alarm time in the user's time system, e.g. 07:30"/>
+      <arg name="period" type="string" summary="AM/PM marker for 12-hour time, empty in 24-hour mode"/>
+      <arg name="label" type="string" summary="alarm label, empty if unset"/>
+      <arg name="snooze_allowed" type="uint" enum="snooze" summary="whether the alarm may be snoozed"/>
+    </event>
+
+    <event name="alarm_stopped">
+      <description summary="the alarm stopped ringing">
+        Sent when the alarm is no longer ringing for a reason this overlay did
+        not initiate (timeout, dismissal from another surface, or bmc fallback).
+        The overlay unmaps its surface.
+      </description>
+    </event>
+
+  </interface>
+</protocol>

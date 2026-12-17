@@ -1,0 +1,56 @@
+[package]
+name = "bmc-overlay-device-info"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+authors = ["Braiins Systems s.r.o."]
+description = "Device-info overlay: first-boot setup, WiFi reconfiguration, and boot connect info"
+
+# Icon SVGs are compiled in via include_svg!; the nix source filter keeps
+# only rust/toml/lock otherwise.
+[package.metadata.nix]
+include = [
+    "assets/*",
+    "../../assets/icons/add.svg",
+    "../../assets/icons/chevron-left.svg",
+    "../../assets/icons/chevron-right.svg",
+    "../../assets/icons/close.svg",
+    "../../assets/icons/ethernet.svg",
+    "../../assets/icons/globe.svg",
+    "../../assets/icons/lock-closed.svg",
+    "../../assets/icons/lock-open.svg",
+    "../../assets/icons/refresh.svg",
+    "../../assets/icons/touch.svg",
+    "../../assets/icons/wifi.svg",
+    "../../assets/icons/wifi/**",
+]
+
+[features]
+# The fixtures the gallery stages the screens with.
+scene = ["bmc-system-overlay/scene"]
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "bmc-overlay-device-info"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+bmc-forge-ui.workspace = true
+bmc-intl.workspace = true
+bmc-net-types.workspace = true
+bmc-render.workspace = true
+bmc-render-keyboard = { path = "../../bmc-render/keyboard" }
+bmc-system-overlay.workspace = true
+tracing.workspace = true
+unicode-script.workspace = true
+
+[dev-dependencies]
+bmc-render = { workspace = true, features = ["test-support"] }
+bmc-system-overlay = { workspace = true, features = ["test-support"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

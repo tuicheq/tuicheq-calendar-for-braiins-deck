@@ -1,0 +1,23 @@
+[package]
+name = "bmc-virt-relay"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lints]
+workspace = true
+
+[dependencies]
+# Messages only, no connectrpc service traits — keeps the relay binary small
+bmc-grpc.workspace = true
+bmc-platform = { workspace = true, features = ["linux-input"] }
+bmc-virt-ipc.workspace = true
+bmc-virt-leds.workspace = true
+buffa.workspace = true
+libc.workspace = true
+ureq.workspace = true
+wayland-client.workspace = true
+wayland-protocols.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

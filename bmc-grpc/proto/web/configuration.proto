@@ -1,0 +1,149 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+// Copyright (C) 2026  Braiins Forge s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+syntax = "proto3";
+
+package braiins.bmc.web;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/wrappers.proto";
+import "web/shared.proto";
+
+message BrightnessInfo {
+  uint32 value = 1;
+  uint32 min = 2;
+  uint32 max = 3;
+  uint32 step = 4;
+}
+
+message DisplaySettingsResponse {
+  BrightnessInfo brightness = 1;
+  BrightnessInfo brightness_nightmode = 2;
+  bool nightmode_enabled = 3;
+  TimeInterval nightmode_interval = 4;
+  google.protobuf.UInt32Value nightmode_screen_off_timeout_secs = 5;
+}
+
+message TimeInterval {
+  string from = 1; // Expected format: HH:MM, Range 00:00 - 23:59
+  string to = 2; // Expected format: HH:MM, Range 00:00 - 23:59
+}
+
+message SoundVolume {
+  uint32 value = 1;
+  uint32 min = 2;
+  uint32 max = 3;
+  uint32 step = 4;
+}
+
+message SoundVolumeSettingsResponse {
+  SoundVolume volume = 1;
+  SoundVolume volume_nightmode = 2;
+}
+
+message ListSoundsResponse {
+  repeated braiins.bmc.web.SoundInfo sounds = 1;
+}
+
+message PlaySoundRequest {
+  string sound_id = 1;
+}
+
+message GeneralSettingsDataResponse {
+  braiins.bmc.web.TimeFormat time_format = 1;
+  braiins.bmc.web.DateFormat date_format = 2;
+  braiins.bmc.web.NumberFormat number_format = 3;
+  google.protobuf.BoolValue data_collection = 4;
+  google.protobuf.BoolValue show_seconds_status_bar = 5;
+  braiins.bmc.web.Weekday first_day_of_week = 6;
+  braiins.bmc.web.TemperatureUnit temperature_unit = 7;
+  braiins.bmc.web.UnitSystem unit_system = 8;
+  // BCP-47, one of the tags `LanguageService.ListLanguages` lists;
+  // absent when the device offers no languages, or no longer offers the one it was set to.
+  optional string language = 9;
+}
+
+message SetLanguageRequest {
+  // One of the tags `LanguageService.ListLanguages` lists, exactly as it lists it.
+  string language = 1;
+}
+
+message SetTimeFormatRequest {
+  braiins.bmc.web.TimeFormat time_format = 1;
+}
+
+message SetDateFormatRequest {
+  braiins.bmc.web.DateFormat date_format = 1;
+}
+
+message SetNumberFormatRequest {
+  braiins.bmc.web.NumberFormat number_format = 1;
+}
+
+message SetTemperatureUnitRequest {
+  braiins.bmc.web.TemperatureUnit temperature_unit = 1;
+}
+
+message SetFirstDayOfWeekRequest {
+  braiins.bmc.web.Weekday first_day_of_week = 1;
+}
+
+message SetUnitSystemRequest {
+  braiins.bmc.web.UnitSystem unit_system = 1;
+}
+
+message LedSettingsResponse {
+  bool led_enabled = 1;
+  bool led_enabled_nightmode = 2;
+}
+
+message BootSoundSettingsResponse {
+  bool boot_sound_enabled = 1;
+}
+
+service ConfigurationService {
+  rpc SetBrightness(google.protobuf.UInt32Value) returns (google.protobuf.Empty);
+  rpc GetDisplaySettings(google.protobuf.Empty) returns (DisplaySettingsResponse);
+  rpc SetBrightnessNightmode(google.protobuf.UInt32Value) returns (google.protobuf.Empty);
+  rpc SetNightmodeEnabled(google.protobuf.BoolValue) returns (google.protobuf.Empty);
+  rpc SetNightmodeInterval(TimeInterval) returns (google.protobuf.Empty);
+  rpc GetSoundVolumeSettings(google.protobuf.Empty) returns (SoundVolumeSettingsResponse);
+  rpc SetSoundVolume(google.protobuf.UInt32Value) returns (google.protobuf.Empty);
+  rpc SetSoundVolumeNightmode(google.protobuf.UInt32Value) returns (google.protobuf.Empty);
+  rpc ListSounds(google.protobuf.Empty) returns (ListSoundsResponse);
+  rpc PlaySound(PlaySoundRequest) returns (google.protobuf.Empty);
+  rpc GetGeneralSettingsData(google.protobuf.Empty) returns (GeneralSettingsDataResponse);
+  rpc SetTimeFormat(SetTimeFormatRequest) returns (google.protobuf.Empty);
+  rpc SetDateFormat(SetDateFormatRequest) returns (google.protobuf.Empty);
+  rpc SetNumberFormat(SetNumberFormatRequest) returns (google.protobuf.Empty);
+  rpc SetDataCollection(google.protobuf.BoolValue) returns (google.protobuf.Empty);
+  rpc ShowSecondsInStatusBar(google.protobuf.BoolValue) returns (google.protobuf.Empty);
+  rpc SetFirstDayOfWeek(SetFirstDayOfWeekRequest) returns (google.protobuf.Empty);
+  rpc SetTemperatureUnit(SetTemperatureUnitRequest) returns (google.protobuf.Empty);
+  rpc SetUnitSystem(SetUnitSystemRequest) returns (google.protobuf.Empty);
+  rpc GetLedSettings(google.protobuf.Empty) returns (LedSettingsResponse);
+  rpc SetLedEnabled(google.protobuf.BoolValue) returns (google.protobuf.Empty);
+  rpc SetLedEnabledNightmode(google.protobuf.BoolValue) returns (google.protobuf.Empty);
+  rpc GetBootSoundSettings(google.protobuf.Empty) returns (BootSoundSettingsResponse);
+  rpc SetBootSoundEnabled(google.protobuf.BoolValue) returns (google.protobuf.Empty);
+  rpc SetNightmodeScreenOffTimeout(google.protobuf.UInt32Value) returns (google.protobuf.Empty);
+  rpc SetLanguage(SetLanguageRequest) returns (google.protobuf.Empty);
+}

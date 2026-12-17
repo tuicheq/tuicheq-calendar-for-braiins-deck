@@ -1,0 +1,99 @@
+[package]
+name = "bmc-wasm-widgets"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+
+[lints]
+workspace = true
+
+[workspace]
+resolver = "3"
+members = [
+    "bitcoin-mining-data",
+    "blockheight",
+    "braiins-pool",
+    "clock",
+    "date",
+    "fleet-management",
+    "formula-1",
+    "halving-countdown",
+    "home-assistant-tile",
+    "image",
+    "iss-position",
+    "lib/home-assistant",
+    "lib/miner-info",
+    "lib/mining",
+    "lib/prices",
+    "lib/remote-image",
+    "lib/units",
+    "miner-info-geek",
+    "miner-info-mining",
+    "miner-info-overload",
+    "mining-clock",
+    "nameday",
+    "photo-frame",
+    "picture-of-the-day",
+    "random-facts",
+    "spacex-launch",
+    "ticker-list",
+    "ticker-single",
+    "weather",
+]
+
+# Shared lints for all production widget crates
+[workspace.lints.rust]
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+# Its `assert_eq!(x, [])` rewrite cannot infer the element type for most of
+# our collections, so it is not a drop-in improvement.
+assert_is_empty = "allow"
+doc_markdown = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+wildcard_imports = "allow" # Widgets import the SDK whole by design
+
+[workspace.dependencies]
+# Serde-free: bincode 2's native `Encode`/`Decode` derive keeps `serde` out of the wasm graph
+bincode = { version = "2.0.0", default-features = false, features = ["alloc", "derive"] }
+form_urlencoded = { version = "1.2", default-features = false, features = ["alloc"] }
+sgp4 = { version = "2.4", default-features = false, features = ["std"] }
+
+# Shared profiles — all widgets are tiny WASM binaries optimized for size
+[profile.dev]
+opt-level = "z"
+lto = true
+panic = "abort"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "z"
+panic = "abort"
+strip = true
+
+# A proc macro builds at opt-level 0 whatever the profile's own `opt-level`,
+# and `include_mesh!` encodes ETC1 as it expands — see `widgets-wasm-examples/Cargo.toml`.
+[profile.dev.package.bmc-render-macros]
+opt-level = 3
+
+[profile.release.package.bmc-render-macros]
+opt-level = 3
+
+# Release optimization but keeps the wasm `name` section for profiling tools.
+[profile.profiling]
+inherits = "release"
+strip = false
+
+# Lint only, for a tree of its own: `clippy-driver` leaves one `wasm::dev`
+# then fails to link out of. No `lto`, since a lint never links the wasm.
+[profile.fast]
+inherits = "dev"
+lto = false

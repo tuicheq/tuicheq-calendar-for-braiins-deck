@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="deck_platform_v1">
+  <copyright>
+    Copyright (C) 2026  Braiins Forge s.r.o.
+    SPDX-License-Identifier: MIT
+
+    A protocol exposing the hardware platform's capability set
+    and display geometry to overlay clients
+  </copyright>
+
+  <interface name="deck_platform_v1" version="4">
+    <description summary="Deck platform capability feed">
+      Tells a client what the hardware it runs on can do,
+      so an overlay can decide which of its functions to run
+      without reading the product name itself,
+      and what the product is called, so a screen can address the user
+      with the name on the box,
+      and what the display looks like, so a full-screen surface can lay out
+      for a round panel.
+      All are fixed for the compositor's lifetime: they are derived from
+      the hardware profile the compositor was started with,
+      the same source bmc reports over gRPC.
+
+      The interface is event-only. Capabilities, the product name
+      and the display describe the board, not anything a client could change,
+      so there is no request beyond the destructor.
+    </description>
+
+    <request name="destroy" type="destructor">
+      <description summary="destroy the platform interface"/>
+    </request>
+
+    <enum name="capability" bitfield="true">
+      <description summary="what the hardware platform supports">
+        One bit per fact about the board,
+        set when the board does what its entry says.
+      </description>
+      <entry name="wifi" value="1" summary="a WiFi station interface"/>
+      <entry name="ethernet" value="2" summary="a wired Ethernet interface"/>
+      <entry name="mining" value="4" summary="the board mines; a BOS API answers on the local host"/>
+      <entry name="boser_managed" value="8" summary="boser owns the device configuration"/>
+      <entry name="cable_parks_setup_ap" value="16" since="4"
+             summary="a plugged-in cable takes the setup access point down"/>
+    </enum>
+
+    <event name="capabilities">
+      <description summary="the platform capability set">
+        Emitted exactly once per resource, as the first event on bind,
+        and static for the compositor's lifetime.
+      </description>
+      <arg name="capabilities" type="uint" enum="capability" summary="bitfield of capability"/>
+    </event>
+
+    <event name="product_name" since="2">
+      <description summary="the product's display name">
+        The marketing name of the product the board ships as
+        ("Braiins Deck", "Braiins Mini Miner"), for copy that addresses
+        the user by it. It is a label, not an identifier: a client gates
+        behaviour on the capabilities event, never on this string.
+        Emitted exactly once per resource, right after capabilities,
+        and static for the compositor's lifetime.
+      </description>
+      <arg name="name" type="string" summary="product display name"/>
+    </event>
+
+    <enum name="display_shape" since="3">
+      <description summary="visible display shape">
+        Shape of the visible display area.
+        The coordinate space stays rectangular regardless of shape:
+        on a round panel the corners of a full-screen surface are not seen.
+      </description>
+      <entry name="rectangular" value="0"/>
+      <entry name="round" value="1"/>
+    </enum>
+
+    <event name="display_info" since="3">
+      <description summary="the display's logical size and shape">
+        The logical pixel size and the shape of the panel.
+        A surface that covers the whole display is seen in that shape;
+        a smaller one sits inside it and stays rectangular.
+        Emitted exactly once per resource, right after product_name,
+        and static for the compositor's lifetime.
+      </description>
+      <arg name="width" type="uint" summary="logical display width in pixels"/>
+      <arg name="height" type="uint" summary="logical display height in pixels"/>
+      <arg name="shape" type="uint" enum="display_shape"/>
+    </event>
+  </interface>
+</protocol>

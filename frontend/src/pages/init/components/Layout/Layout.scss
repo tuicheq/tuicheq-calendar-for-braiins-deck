@@ -1,0 +1,94 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+
+.root {
+    composes: vertical from 'styles/layout.scss';
+    position: relative;
+
+    inline-size: to-rem(512px);
+    max-inline-size: 100%;
+    max-block-size: 100%;
+
+    background-color: $layer-01;
+}
+
+// The header and what the language switch reports stay in view while a long form scrolls.
+.top {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+
+    flex-shrink: 0;
+}
+
+.header {
+    composes: horizontal center from 'styles/layout.scss';
+    block-size: to-rem(58px);
+
+    background-color: $layer-01;
+    border-bottom: 2px solid $border-subtle;
+    padding-inline: mini-units(2);
+}
+
+.language {
+    margin-inline-start: auto;
+}
+
+.main {
+    composes: vertical flex from 'styles/layout.scss';
+    padding: mini-units(2) mini-units(2) mini-units(5);
+
+    // No z-index: it would put the whole form on one side of the sticky footer,
+    // with either the rows painted over Save or Save cutting off open menus.
+    position: relative;
+}
+
+.footer {
+    composes: horizontal endJustified from 'styles/layout.scss';
+    width: 100%;
+    flex-shrink: 0;
+
+    position: sticky;
+    bottom: 0;
+
+    background-color: $layer-01;
+
+    > * {
+        min-inline-size: 50%;
+        max-inline-size: 50%;
+
+        block-size: to-rem(64px);
+        min-block-size: unset;
+        max-block-size: unset;
+
+        padding-block: mini-units(2) mini-units(4) !important;
+    }
+}
+
+@media (width <= 800px) or (height <= 800px) {
+    .root {
+        block-size: 100% !important;
+    }
+    .main {
+        block-size: 100% !important;
+    }
+}

@@ -1,0 +1,40 @@
+[package]
+name = "bmc-net-drv"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+bmc-net-observe.workspace = true
+bmc-net-types.workspace = true
+bstr.workspace = true
+futures.workspace = true
+get_if_addrs.workspace = true
+log.workspace = true
+pnet.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+strum = { workspace = true, features = ["derive"] }
+tokio = { workspace = true, features = ["fs", "net", "process", "rt", "sync", "time"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+wl-nl80211.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[[example]]
+name = "get_mac_address"
+path = "examples/get_mac_address.rs"
+
+[[example]]
+name = "get_ipv4_address"
+path = "examples/get_ipv4_address.rs"
+
+[package.metadata.cargo-machete]
+ignored = ["strum"]

@@ -1,0 +1,95 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+
+.root {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-flow: row nowrap;
+}
+
+//
+// Left
+//
+
+.containerForm {
+    composes: flex vertical centerCenter from 'styles/layout.scss';
+    padding: mini-units(2);
+    background: $braiins-gray-100;
+}
+
+.form {
+    composes: vertical from 'styles/layout.scss';
+    gap: mini-units(2);
+
+    inline-size: 100%;
+    max-inline-size: to-rem(540px);
+
+    .logo {
+        width: auto;
+        place-self: start;
+        margin-block-end: mini-units(2);
+    }
+
+    .submit {
+        min-width: 100%;
+    }
+}
+
+//
+// Right
+//
+
+.containerImage {
+    flex: 1;
+
+    background-color: #0b0b10;
+    background-image: url('../images/auth-image-1x.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+
+    @media (resolution >= 2dppx) {
+        background-image: url('../images/auth-image-2x.png');
+    }
+}
+
+//
+// Mobile
+//
+
+@media (width <= 800px) {
+    .root {
+        flex-flow: column-reverse nowrap;
+    }
+
+    .containerForm {
+        flex: 2;
+        place-content: start;
+        padding-block-start: mini-units(8);
+    }
+
+    .containerImage {
+        flex: 1;
+    }
+}

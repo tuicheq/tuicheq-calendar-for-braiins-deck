@@ -1,0 +1,73 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+
+.root {
+    max-width: to-rem(1280px);
+}
+
+//
+// Header
+//
+
+.header {
+    composes: horizontal justified from 'styles/layout.scss';
+    margin-block-end: mini-units(2);
+
+    container-type: inline-size;
+    width: 100%;
+}
+
+.headerLeft {
+    composes: horizontal center from 'styles/layout.scss';
+    gap: mini-units(2);
+}
+.title {
+    composes: heading-06 from 'styles/carbon/typography.scss';
+}
+.capacity {
+    composes: label-01 from 'styles/carbon/typography.scss';
+    color: $text-secondary;
+}
+
+.capacityWarning {
+    margin-block-end: mini-units(3);
+}
+
+//
+// Main
+//
+
+.explainer {
+    composes: body-long-01 from 'styles/carbon/typography.scss';
+    margin-block-end: mini-units(3);
+    max-inline-size: to-rem(778px);
+    text-wrap: pretty;
+    color: $text-secondary;
+}
+
+.main {
+    position: relative;
+}
+.footer {
+    position: relative;
+    margin-block-start: mini-units(3);
+}

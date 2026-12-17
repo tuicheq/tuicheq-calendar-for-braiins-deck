@@ -1,0 +1,1521 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifest",
+  "description": "The parsed and validated form of a widget's `manifest.json`.\nThe canonical loader is [`Manifest::from_str`] (and [`Manifest::from_reader`]);\nThey enforce both the JSON Schema-expressible constraints (via the underlying `RawManifest` deserialize)\nand the cross-field invariants the schema cannot describe.",
+  "type": "object",
+  "properties": {
+    "author": {
+      "description": "Optional author block.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Author"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "binary": {
+      "description": "Path to the widget binary, relative to the widget's directory.",
+      "type": "string"
+    },
+    "category": {
+      "description": "Catalog grouping for the Add-widget picker. Defaults to [`WidgetCategory::Misc`].",
+      "$ref": "#/$defs/WidgetCategory",
+      "default": "misc"
+    },
+    "config_help": {
+      "description": "Optional Markdown shown in the operator's widget-config window: a\npreface above the parameter fields, and the sole content when the\nwidget declares no parameters. Capped at 2000 characters.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    },
+    "credentials": {
+      "description": "Credential slots the operator binds a saved account to, keyed by [`CredentialKey`].\nIteration order matches manifest order.",
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_\\-]*$": {
+          "$ref": "#/$defs/CredentialSlot"
+        }
+      }
+    },
+    "description": {
+      "description": "One-line widget description, shown in the operator UI.\nCapped at 200 characters.",
+      "type": "string",
+      "maxLength": 200
+    },
+    "icon": {
+      "description": "Optional icon path, relative to the widget dir or absolute. Served by BMC.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "Human-readable widget name, shown in the operator UI.\nCapped at 50 characters.",
+      "type": "string",
+      "maxLength": 50
+    },
+    "params": {
+      "description": "Per-instance parameter declarations, keyed by [`ParamKey`].\nIteration order matches manifest order.",
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_\\-]*$": {
+          "$ref": "#/$defs/ParamDefinition"
+        }
+      }
+    },
+    "programs": {
+      "description": "Helper programs the package ships.",
+      "$ref": "#/$defs/Programs"
+    },
+    "settings": {
+      "description": "System-provided settings the widget wants injected (locale, timezone, night mode, etc.).\nOrder is preserved.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SettingKey"
+      }
+    },
+    "subname": {
+      "description": "Optional short secondary label, shown grayed beside `name`.\nCapped at 30 characters.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 30
+    },
+    "supported_viewports": {
+      "description": "Viewport families this widget supports. Must be non-empty.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/WidgetViewportConstraint"
+      },
+      "minItems": 1
+    },
+    "uid": {
+      "description": "Stable unique identifier — must be UUID version 4. Used to distinguish widgets at runtime;\nnever reused once a widget is published.",
+      "type": "string"
+    },
+    "version": {
+      "description": "Widget version, in semver.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "uid",
+    "version",
+    "name",
+    "description",
+    "binary",
+    "supported_viewports"
+  ],
+  "$defs": {
+    "Author": {
+      "description": "Optional author block on a manifest, surfaced in the operator UI.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Author name, as shown in the operator UI.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Optional link to a project page or organisation site.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "CredentialSlot": {
+      "description": "One credential slot a widget declares: which kind of account it accepts, and how the operator\nsees it in the picker.",
+      "type": "object",
+      "properties": {
+        "description": {
+          "description": "Help text shown under the picker, for a slot whose label leaves something unsaid.\nOptional on purpose: requiring it only buys descriptions that restate the label.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "label": {
+          "description": "Operator-facing slot label, shown beside the account picker.\nMust not be blank, and is capped like the widget's own name\n— it reaches the editor's picker unabridged.",
+          "type": "string",
+          "maxLength": 40
+        },
+        "required": {
+          "description": "Whether the widget cannot work without this slot bound.\n\nDefaults to true: an omitted key means the author did not consider it,\nand the cautious reading warns an operator about an unbound slot\nrather than staying silent.",
+          "type": "boolean",
+          "default": true
+        },
+        "type": {
+          "description": "Id of the credential type this slot accepts,\nfrom the firmware catalog ([`credential::builtins`]).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "label"
+      ]
+    },
+    "DoubleOption": {
+      "description": "A single entry in a `ParamKind::Double` `enum_values` list.\nThe `value` is the f64 selected; `label` is the operator-facing string.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "description": "Human-readable label shown in the operator UI.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Wire value stored for this option.\nMust be finite and unique within the surrounding `enum_values` array after canonicalising\n`+0.0` and `-0.0` to the same bit pattern.",
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ]
+    },
+    "EnumControl": {
+      "description": "How the operator UI presents a field's `enum_values`.",
+      "oneOf": [
+        {
+          "description": "A dropdown, which suits any number of options.",
+          "type": "string",
+          "const": "dropdown"
+        },
+        {
+          "description": "Every option on show as a radio group, which suits a few short ones.",
+          "type": "string",
+          "const": "radio"
+        }
+      ]
+    },
+    "FileFormat": {
+      "description": "What a file param accepts.",
+      "oneOf": [
+        {
+          "description": "A picture.",
+          "type": "string",
+          "const": "image"
+        }
+      ]
+    },
+    "IntegerOption": {
+      "description": "A single entry in a `ParamKind::Integer` `enum_values` list.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "description": "Human-readable label shown in the operator UI.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Wire value stored for this option.\nMust be unique within the surrounding `enum_values` array.",
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ]
+    },
+    "ItemKind": {
+      "description": "The kind of an [`ArrayParam`]'s items, tagged like [`ParamKind`].",
+      "oneOf": [
+        {
+          "description": "A UTF-8 string.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting value, as the param, list item or object field holding these options defines it.\nCapped at [`MAX_PARAM_STRING_LENGTH`] bytes.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 1024
+            },
+            "enum_control": {
+              "description": "How the UI presents `enum_values`; needs them to be set.",
+              "$ref": "#/$defs/EnumControl"
+            },
+            "enum_values": {
+              "description": "Optional closed set of allowed values.\nWhen non-empty, the `default_value` must be one of these.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/StringOption"
+              }
+            },
+            "format": {
+              "description": "Optional structural hint to the operator UI.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StringFormat"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "max_length": {
+              "description": "Most characters (Unicode code points) a value may hold, up to [`MAX_PARAM_STRING_LENGTH`].",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "maximum": 1024,
+              "minimum": 1
+            },
+            "min_length": {
+              "description": "Fewest characters (Unicode code points) a value may hold.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "maximum": 1024,
+              "minimum": 0
+            },
+            "placeholder": {
+              "description": "Example text shown in the empty input, such as \"e.g. BTC or AAPL\"; never a value.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "string"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "A finite f64.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting value, as the param, list item or object field holding these options defines it.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "enum_control": {
+              "description": "How the UI presents `enum_values`; needs them to be set.",
+              "$ref": "#/$defs/EnumControl"
+            },
+            "enum_values": {
+              "description": "Optional closed set of allowed values.\nWhen non-empty, the `default_value` must be one of these.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DoubleOption"
+              }
+            },
+            "max": {
+              "description": "Inclusive upper bound.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "min": {
+              "description": "Inclusive lower bound.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "placeholder": {
+              "description": "Example text shown in the empty input, such as \"e.g. 0.5\"; never a value.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "step": {
+              "description": "UI step granularity. Strictly positive.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double",
+              "exclusiveMinimum": 0.0
+            },
+            "type": {
+              "type": "string",
+              "const": "double"
+            },
+            "unit": {
+              "description": "What the number counts, such as \"s\" or \"%\"; the operator UI shows it with the field's name.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "A 32-bit signed integer.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting value, as the param, list item or object field holding these options defines it.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "enum_control": {
+              "description": "How the UI presents `enum_values`; needs them to be set.",
+              "$ref": "#/$defs/EnumControl"
+            },
+            "enum_values": {
+              "description": "Optional closed set of allowed values.\nWhen non-empty, the `default_value` must be one of these.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/IntegerOption"
+              }
+            },
+            "max": {
+              "description": "Inclusive upper bound.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "min": {
+              "description": "Inclusive lower bound.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "placeholder": {
+              "description": "Example text shown in the empty input, such as \"e.g. 42\"; never a value.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "step": {
+              "description": "UI step granularity. Strictly positive.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32",
+              "exclusiveMinimum": 0
+            },
+            "type": {
+              "type": "string",
+              "const": "integer"
+            },
+            "unit": {
+              "description": "What the number counts, such as \"s\" or \"%\"; the operator UI shows it with the field's name.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "A boolean.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting value, as the param, list item or object field holding these options defines it.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "boolean"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "An IANA timezone identifier.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting zone, as the param, list item or object field holding these options defines it.\nCapped at [`MAX_PARAM_STRING_LENGTH`] bytes.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 1024
+            },
+            "placeholder": {
+              "description": "Example text shown in the empty input, such as \"e.g. Europe/Prague\"; never a value.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "timezone"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "A file the operator uploads.",
+          "type": "object",
+          "properties": {
+            "format": {
+              "description": "What the upload must be.",
+              "$ref": "#/$defs/FileFormat"
+            },
+            "type": {
+              "type": "string",
+              "const": "file"
+            }
+          },
+          "required": [
+            "type",
+            "format"
+          ]
+        },
+        {
+          "description": "A row of named scalar fields.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "object"
+            }
+          },
+          "$ref": "#/$defs/ObjectParam",
+          "required": [
+            "type"
+          ]
+        }
+      ]
+    },
+    "ObjectParam": {
+      "description": "The fields of an object list item, in display order.",
+      "type": "object",
+      "properties": {
+        "fields": {
+          "description": "The row's fields, keyed like params.",
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_\\-]*$": {
+              "$ref": "#/$defs/ScalarField"
+            }
+          }
+        }
+      },
+      "required": [
+        "fields"
+      ]
+    },
+    "ParamDefinition": {
+      "description": "Per-field declaration inside a schema's field map.\nThe `kind` field carries the value-type-specific options (`enum_values`, `min`, `max`, etc.)\nvia a serde-flattened tagged enum.",
+      "type": "object",
+      "properties": {
+        "description": {
+          "description": "Optional one-line field description, shown in the operator UI as help text.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Human-readable field name, shown in the operator UI.",
+          "type": "string"
+        },
+        "optional": {
+          "description": "Whether the operator can leave this field unset.\nA required field must declare a `default_value`, except an `array`, whose omitted default is the empty list.\nThe `default_value` is seeded at widget creation, and an unset optional field is delivered as `Null`.",
+          "type": "boolean"
+        }
+      },
+      "oneOf": [
+        {
+          "description": "A UTF-8 string.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting value, as the param, list item or object field holding these options defines it.\nCapped at [`MAX_PARAM_STRING_LENGTH`] bytes.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 1024
+            },
+            "enum_control": {
+              "description": "How the UI presents `enum_values`; needs them to be set.",
+              "$ref": "#/$defs/EnumControl"
+            },
+            "enum_values": {
+              "description": "Optional closed set of allowed values.\nWhen non-empty, the `default_value` must be one of these.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/StringOption"
+              }
+            },
+            "format": {
+              "description": "Optional structural hint to the operator UI.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StringFormat"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "max_length": {
+              "description": "Most characters (Unicode code points) a value may hold, up to [`MAX_PARAM_STRING_LENGTH`].",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "maximum": 1024,
+              "minimum": 1
+            },
+            "min_length": {
+              "description": "Fewest characters (Unicode code points) a value may hold.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "maximum": 1024,
+              "minimum": 0
+            },
+            "placeholder": {
+              "description": "Example text shown in the empty input, such as \"e.g. BTC or AAPL\"; never a value.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "string"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "A finite f64 — JSON Schema \"number\".",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting value, as the param, list item or object field holding these options defines it.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "enum_control": {
+              "description": "How the UI presents `enum_values`; needs them to be set.",
+              "$ref": "#/$defs/EnumControl"
+            },
+            "enum_values": {
+              "description": "Optional closed set of allowed values.\nWhen non-empty, the `default_value` must be one of these.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DoubleOption"
+              }
+            },
+            "max": {
+              "description": "Inclusive upper bound.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "min": {
+              "description": "Inclusive lower bound.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "placeholder": {
+              "description": "Example text shown in the empty input, such as \"e.g. 0.5\"; never a value.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "step": {
+              "description": "UI step granularity. Strictly positive.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double",
+              "exclusiveMinimum": 0.0
+            },
+            "type": {
+              "type": "string",
+              "const": "double"
+            },
+            "unit": {
+              "description": "What the number counts, such as \"s\" or \"%\"; the operator UI shows it with the field's name.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "A 32-bit signed integer — JSON Schema \"integer\" with i32 range.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting value, as the param, list item or object field holding these options defines it.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "enum_control": {
+              "description": "How the UI presents `enum_values`; needs them to be set.",
+              "$ref": "#/$defs/EnumControl"
+            },
+            "enum_values": {
+              "description": "Optional closed set of allowed values.\nWhen non-empty, the `default_value` must be one of these.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/IntegerOption"
+              }
+            },
+            "max": {
+              "description": "Inclusive upper bound.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "min": {
+              "description": "Inclusive lower bound.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "placeholder": {
+              "description": "Example text shown in the empty input, such as \"e.g. 42\"; never a value.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "step": {
+              "description": "UI step granularity. Strictly positive.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32",
+              "exclusiveMinimum": 0
+            },
+            "type": {
+              "type": "string",
+              "const": "integer"
+            },
+            "unit": {
+              "description": "What the number counts, such as \"s\" or \"%\"; the operator UI shows it with the field's name.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "A boolean.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting value, as the param, list item or object field holding these options defines it.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "boolean"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "An IANA timezone identifier. Wire form is a string;\nthe dedicated variant lets the operator UI render a zone picker instead of a free-form text input.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting zone, as the param, list item or object field holding these options defines it.\nCapped at [`MAX_PARAM_STRING_LENGTH`] bytes.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 1024
+            },
+            "placeholder": {
+              "description": "Example text shown in the empty input, such as \"e.g. Europe/Prague\"; never a value.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "timezone"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "A file the operator uploads; its value is the upload's [`FileHash`].",
+          "type": "object",
+          "properties": {
+            "format": {
+              "description": "What the upload must be.",
+              "$ref": "#/$defs/FileFormat"
+            },
+            "type": {
+              "type": "string",
+              "const": "file"
+            }
+          },
+          "required": [
+            "type",
+            "format"
+          ]
+        },
+        {
+          "description": "An ordered list the operator can add to, remove from and reorder.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "Items seeded at widget creation; must fit `min_items..=max_items`.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ParamValue"
+              }
+            },
+            "items": {
+              "description": "What every item is. A newly added item starts at the item's `default_value`,\nor an object item at each field's; neither is required.",
+              "$ref": "#/$defs/ItemKind"
+            },
+            "max_items": {
+              "description": "Most items the list may hold, capped at [`MAX_ARRAY_ITEMS`].",
+              "type": "integer",
+              "format": "uint",
+              "maximum": 1000,
+              "minimum": 1
+            },
+            "min_items": {
+              "description": "Fewest items the list may hold.",
+              "type": "integer",
+              "format": "uint",
+              "maximum": 1000,
+              "minimum": 0
+            },
+            "type": {
+              "type": "string",
+              "const": "array"
+            },
+            "unique_items": {
+              "description": "Refuse repeated items: `true` compares whole items,\na list of field keys compares object rows on those fields only.",
+              "$ref": "#/$defs/UniqueItems"
+            }
+          },
+          "required": [
+            "type",
+            "items",
+            "max_items"
+          ]
+        }
+      ],
+      "required": [
+        "name"
+      ]
+    },
+    "ParamKey": {
+      "description": "A field key inside a schema's field map (a manifest's `params`, a credential type's `fields`).\nIdentifier-shaped `^[A-Za-z][A-Za-z0-9_-]*$`, capped at [`MAX_PARAM_KEY_LENGTH`] bytes, so it is\nsafe to reuse as a generated Rust field name.",
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z][A-Za-z0-9_\\-]*$"
+    },
+    "ParamValue": {
+      "description": "Typed value for a stored field: null, bool, i32, finite f64, string, and lists and objects of those.\nBoth the compositor's in-memory form and the wire shape sent to widgets.\nWhich shapes a field accepts is its [`ParamKind`]'s call, enforced by [`validate_values`].",
+      "anyOf": [
+        {
+          "description": "Absence of a value. Sent for optional params the operator cleared.",
+          "type": "null"
+        },
+        {
+          "description": "A boolean.",
+          "type": "boolean"
+        },
+        {
+          "description": "An i32 — the integer width the manifest declares.",
+          "type": "integer",
+          "format": "int32"
+        },
+        {
+          "description": "A finite f64. NaN / ±infinity are rejected at parse time.",
+          "type": "number",
+          "format": "double"
+        },
+        {
+          "description": "A UTF-8 string.",
+          "type": "string"
+        },
+        {
+          "description": "An ordered list of values.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParamValue"
+          }
+        },
+        {
+          "description": "Values keyed by field name.",
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_\\-]*$": {
+              "$ref": "#/$defs/ParamValue"
+            }
+          }
+        }
+      ]
+    },
+    "ProgramEntry": {
+      "description": "One helper program: where it is and which protocol it speaks.",
+      "type": "object",
+      "properties": {
+        "path": {
+          "description": "Program path, relative to the widget directory; no absolute paths or `..`.",
+          "type": "string"
+        },
+        "protocol": {
+          "description": "Protocol version of the program's stdin/stdout contract.\nA version the BMC application does not implement is skipped with a warning.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "Programs": {
+      "description": "Helper programs a package ships beside its binary, run by the BMC application rather than the compositor.",
+      "type": "object",
+      "properties": {
+        "params_migrator": {
+          "description": "Rewrites a widget instance's stored params when their stamp predates this package version.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProgramEntry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ScalarField": {
+      "description": "A named field that is always a scalar: a field of an object item, or of a credential type.\nBeing scalar is what keeps objects from nesting and credentials to one piece of text each.",
+      "type": "object",
+      "properties": {
+        "description": {
+          "description": "Optional one-line field description, shown in the operator UI as help text.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Human-readable field name, shown in the operator UI.",
+          "type": "string"
+        },
+        "optional": {
+          "description": "Whether the operator can leave this field unset, which holds it as `Null`.",
+          "type": "boolean"
+        }
+      },
+      "oneOf": [
+        {
+          "description": "A UTF-8 string.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting value, as the param, list item or object field holding these options defines it.\nCapped at [`MAX_PARAM_STRING_LENGTH`] bytes.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 1024
+            },
+            "enum_control": {
+              "description": "How the UI presents `enum_values`; needs them to be set.",
+              "$ref": "#/$defs/EnumControl"
+            },
+            "enum_values": {
+              "description": "Optional closed set of allowed values.\nWhen non-empty, the `default_value` must be one of these.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/StringOption"
+              }
+            },
+            "format": {
+              "description": "Optional structural hint to the operator UI.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StringFormat"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "max_length": {
+              "description": "Most characters (Unicode code points) a value may hold, up to [`MAX_PARAM_STRING_LENGTH`].",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "maximum": 1024,
+              "minimum": 1
+            },
+            "min_length": {
+              "description": "Fewest characters (Unicode code points) a value may hold.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "maximum": 1024,
+              "minimum": 0
+            },
+            "placeholder": {
+              "description": "Example text shown in the empty input, such as \"e.g. BTC or AAPL\"; never a value.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "string"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "A finite f64.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting value, as the param, list item or object field holding these options defines it.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "enum_control": {
+              "description": "How the UI presents `enum_values`; needs them to be set.",
+              "$ref": "#/$defs/EnumControl"
+            },
+            "enum_values": {
+              "description": "Optional closed set of allowed values.\nWhen non-empty, the `default_value` must be one of these.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DoubleOption"
+              }
+            },
+            "max": {
+              "description": "Inclusive upper bound.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "min": {
+              "description": "Inclusive lower bound.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "placeholder": {
+              "description": "Example text shown in the empty input, such as \"e.g. 0.5\"; never a value.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "step": {
+              "description": "UI step granularity. Strictly positive.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double",
+              "exclusiveMinimum": 0.0
+            },
+            "type": {
+              "type": "string",
+              "const": "double"
+            },
+            "unit": {
+              "description": "What the number counts, such as \"s\" or \"%\"; the operator UI shows it with the field's name.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "A 32-bit signed integer.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting value, as the param, list item or object field holding these options defines it.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "enum_control": {
+              "description": "How the UI presents `enum_values`; needs them to be set.",
+              "$ref": "#/$defs/EnumControl"
+            },
+            "enum_values": {
+              "description": "Optional closed set of allowed values.\nWhen non-empty, the `default_value` must be one of these.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/IntegerOption"
+              }
+            },
+            "max": {
+              "description": "Inclusive upper bound.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "min": {
+              "description": "Inclusive lower bound.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "placeholder": {
+              "description": "Example text shown in the empty input, such as \"e.g. 42\"; never a value.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "step": {
+              "description": "UI step granularity. Strictly positive.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32",
+              "exclusiveMinimum": 0
+            },
+            "type": {
+              "type": "string",
+              "const": "integer"
+            },
+            "unit": {
+              "description": "What the number counts, such as \"s\" or \"%\"; the operator UI shows it with the field's name.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "A boolean.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting value, as the param, list item or object field holding these options defines it.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "boolean"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "An IANA timezone identifier.",
+          "type": "object",
+          "properties": {
+            "default_value": {
+              "description": "The starting zone, as the param, list item or object field holding these options defines it.\nCapped at [`MAX_PARAM_STRING_LENGTH`] bytes.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 1024
+            },
+            "placeholder": {
+              "description": "Example text shown in the empty input, such as \"e.g. Europe/Prague\"; never a value.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "timezone"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "A file the operator uploads.",
+          "type": "object",
+          "properties": {
+            "format": {
+              "description": "What the upload must be.",
+              "$ref": "#/$defs/FileFormat"
+            },
+            "type": {
+              "type": "string",
+              "const": "file"
+            }
+          },
+          "required": [
+            "type",
+            "format"
+          ]
+        }
+      ],
+      "required": [
+        "name"
+      ]
+    },
+    "SettingKey": {
+      "description": "System-provided settings a widget can request, listed in the manifest's `settings` array.\nEach variant names a category the host injects automatically — the widget does not declare these as params.",
+      "oneOf": [
+        {
+          "description": "Locale and language settings — the widget receives the configured locale on start.",
+          "type": "string",
+          "const": "localization"
+        },
+        {
+          "description": "Time zone settings — the widget receives the configured zone on start and on change.",
+          "type": "string",
+          "const": "timezone"
+        },
+        {
+          "description": "Night-mode dimming preference.",
+          "type": "string",
+          "const": "nightMode"
+        }
+      ]
+    },
+    "StringFormat": {
+      "description": "Optional structural hint on a `ParamKind::String`, instructing\nthe operator UI to render a specialised input (date picker, URI validator, etc.) instead of a free-form text field.",
+      "oneOf": [
+        {
+          "description": "ISO 8601 date (no time component).",
+          "type": "string",
+          "const": "date"
+        },
+        {
+          "description": "ISO 8601 time of day.",
+          "type": "string",
+          "const": "time"
+        },
+        {
+          "description": "RFC 5322 email address.",
+          "type": "string",
+          "const": "email"
+        },
+        {
+          "description": "RFC 3986 URI.",
+          "type": "string",
+          "const": "uri"
+        },
+        {
+          "description": "Sensitive value the UI must mask (render a password input, never echo the value back).",
+          "type": "string",
+          "const": "password"
+        }
+      ]
+    },
+    "StringOption": {
+      "description": "A single entry in a `ParamKind::String` `enum_values` list.\nThe `value` is what the host stores and the widget receives;\nthe `label` is the operator-facing string shown in the config UI.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "description": "Human-readable label shown in the operator UI.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Wire value stored for this option.\nMust be unique within the surrounding `enum_values` array and non-empty after trim.\nCapped at [`MAX_PARAM_STRING_LENGTH`] bytes.",
+          "type": "string",
+          "maxLength": 1024
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ]
+    },
+    "UniqueItems": {
+      "description": "Whether a list refuses repeated items,\nand which fields of an object row make one.",
+      "anyOf": [
+        {
+          "description": "`true` compares whole items;\n`false` allows repeats.",
+          "type": "boolean"
+        },
+        {
+          "description": "The fields an object row is compared on.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParamKey"
+          }
+        }
+      ]
+    },
+    "ViewportShape": {
+      "description": "Visible viewport shape a widget viewport constraint targets.",
+      "oneOf": [
+        {
+          "description": "Rectangular viewport.",
+          "type": "string",
+          "const": "rectangular"
+        },
+        {
+          "description": "Round viewport.",
+          "type": "string",
+          "const": "round"
+        }
+      ]
+    },
+    "WidgetCategory": {
+      "description": "Catalog grouping a widget belongs to, used by the Add-widget picker to\nsection the list. A widget declares exactly one; the field defaults to\n[`WidgetCategory::Misc`] when absent.",
+      "oneOf": [
+        {
+          "description": "Miner, fleet, and pool / network mining stats.",
+          "type": "string",
+          "const": "mining"
+        },
+        {
+          "description": "Time and date.",
+          "type": "string",
+          "const": "clock"
+        },
+        {
+          "description": "Weather and forecast.",
+          "type": "string",
+          "const": "weather"
+        },
+        {
+          "description": "Calendar and dated events.",
+          "type": "string",
+          "const": "calendar"
+        },
+        {
+          "description": "Space and astronomy.",
+          "type": "string",
+          "const": "space"
+        },
+        {
+          "description": "Facts & trivia.",
+          "type": "string",
+          "const": "knowledge"
+        },
+        {
+          "description": "Sports results, standings, and live timing.",
+          "type": "string",
+          "const": "sports"
+        },
+        {
+          "description": "Diagnostic, demo, and system tools.",
+          "type": "string",
+          "const": "utility"
+        },
+        {
+          "description": "Audio, video, and image media.",
+          "type": "string",
+          "const": "media"
+        },
+        {
+          "description": "Stock, currency, and crypto prices.",
+          "type": "string",
+          "const": "finance"
+        },
+        {
+          "description": "Uncategorized — the default fallback.",
+          "type": "string",
+          "const": "misc"
+        }
+      ]
+    },
+    "WidgetViewportConstraint": {
+      "description": "A viewport family a widget author declares support for. Ranges are\ninclusive on both ends; `None` means unbounded in that direction, while\n`min_* == max_*` pins one exact value.",
+      "type": "object",
+      "properties": {
+        "max_dpi": {
+          "description": "Inclusive maximum dpi, or unbounded.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "max_height": {
+          "description": "Inclusive maximum height in pixels, or unbounded.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "max_width": {
+          "description": "Inclusive maximum width in pixels, or unbounded.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "min_dpi": {
+          "description": "Inclusive minimum dpi, or unbounded.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "min_height": {
+          "description": "Inclusive minimum height in pixels, or unbounded.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "min_width": {
+          "description": "Inclusive minimum width in pixels, or unbounded.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "type": {
+          "description": "Viewport shape this constraint targets.",
+          "$ref": "#/$defs/ViewportShape"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    }
+  }
+}
