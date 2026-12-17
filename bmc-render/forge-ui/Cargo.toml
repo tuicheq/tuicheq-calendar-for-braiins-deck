@@ -1,0 +1,26 @@
+[package]
+name = "bmc-forge-ui"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Forge Material: the Forge design language's components, drawn from bmc-ui primitives."
+
+# The icons are compiled in by `include_svg!`;
+# the nix source filter keeps only rust/toml/lock otherwise.
+[package.metadata.nix]
+include = ["assets/**"]
+
+[dependencies]
+bmc-render-macros = { path = "../macros" }
+bmc-ui.workspace = true
+palette.workspace = true
+# The encoder the host's own QR draws with, so the card encodes the same code.
+qrcodegen.workspace = true
+
+[dev-dependencies]
+# A QR decoder from outside qrcodegen: the tests scan the drawn card like a phone would,
+# so a bug in the encoder can't vouch for itself.
+rqrr.workspace = true
+
+[lints]
+workspace = true

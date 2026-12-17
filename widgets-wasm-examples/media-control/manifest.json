@@ -1,0 +1,26 @@
+{
+  "$schema": "../../bmc-widget-manifest/manifest.schema.json",
+  "uid": "550e8400-e29b-41d4-a716-446655440205",
+  "version": "0.1.0",
+  "name": "Media Control",
+  "subname": "Remote",
+  "description": "UPnP/DLNA/Cast/Kodi media playback remote",
+  "author": {
+    "name": "Braiins Forge",
+    "url": "https://braiinsforge.com"
+  },
+  "binary": "bin/media-control",
+  "icon": "assets/icon.svg",
+  "category": "media",
+  "settings": [],
+  "supported_viewports": [
+    {
+      "type": "rectangular",
+      "min_width": 317,
+      "max_width": 1280,
+      "min_height": 238,
+      "max_height": 480
+    }
+  ],
+  "params": {}
+}

@@ -1,0 +1,53 @@
+[package]
+name = "bmc-system-overlay"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+authors = ["Braiins Systems s.r.o."]
+description = "Framework for privileged wlr-layer-shell system overlays"
+
+[dependencies]
+anyhow.workspace = true
+bmc-gpu-render-lock.workspace = true
+bmc-intl.workspace = true
+bmc-net-observe.workspace = true
+bmc-platform.workspace = true
+bmc-render.workspace = true
+bmc-shared-utils = { workspace = true, features = ["language"] }
+bmc-widget = { workspace = true, features = ["gpu"] }
+deck-alarm-v1 = { workspace = true }
+deck-device-info-v1 = { workspace = true }
+deck-localization-v1 = { workspace = true }
+deck-platform-v1 = { workspace = true }
+deck-screen-edge-v1 = { workspace = true }
+deck-settings-v1 = { workspace = true }
+deck-upgrade-v1 = { workspace = true }
+deck-wifi-setup-v1 = { workspace = true }
+glow.workspace = true
+ii-stopwatch.workspace = true
+libc.workspace = true
+serde_json.workspace = true
+taffy.workspace = true
+tracing.workspace = true
+wayland-backend.workspace = true
+wayland-client.workspace = true
+wayland-protocols.workspace = true
+wayland-protocols-wlr = { workspace = true, features = ["client"] }
+
+[features]
+# Exposes test-only `TreeUi` introspection and the recorder and real-GL layer checks
+# to downstream crates' tests.
+test-support = ["bmc-render/gl-harness", "bmc-render/test-support"]
+# Exposes what the gallery's scenes read off a drawn tree.
+scene = []
+# Times each touch to the commit that answers it,
+# for a profiling host to report.
+touch-latency = []
+# Forwards `bmc-render/frame-timings`, so a tree frame's profile carries what keying its static half cost.
+frame-timings = ["bmc-render/frame-timings"]
+
+[dev-dependencies]
+bmc-render = { workspace = true, features = ["gl-harness", "test-support"] }
+
+[lints]
+workspace = true

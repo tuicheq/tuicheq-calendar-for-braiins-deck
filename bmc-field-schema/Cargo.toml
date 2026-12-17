@@ -1,0 +1,30 @@
+[package]
+name = "bmc-field-schema"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+authors = ["Braiins Forge s.r.o."]
+description = "Schema-driven form field vocabulary (param/field definitions, kinds, values)"
+
+# The built-in credential-type artwork, read by `include_str!`;
+# the nix source filter keeps only rust/toml/lock otherwise.
+[package.metadata.nix]
+include = ["assets/*.svg"]
+
+[dependencies]
+base64.workspace = true
+bmc-shared-time.workspace = true
+indexmap.workspace = true
+ipnet.workspace = true
+schemars = { workspace = true, features = ["indexmap2"] }
+serde.workspace = true
+serde_json.workspace = true
+strum = { workspace = true, optional = true, features = ["derive"] }
+thiserror.workspace = true
+url.workspace = true
+
+[features]
+test-support = ["dep:strum"]
+
+[lints]
+workspace = true

@@ -1,0 +1,62 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use '@/styles/carbon' as *;
+
+.item {
+    composes: elevation-6dp from 'styles/shadows.scss';
+    composes: body-short-01 from 'styles/carbon/typography.scss';
+
+    :global {
+        .cds--toast-notification {
+            margin: 0 !important;
+
+            min-height: to-rem(68px);
+            width: 100%;
+            max-width: unset;
+
+            .cds--toast-notification__details {
+                white-space: pre-line;
+
+                &:not(:has(.cds--toast-notification__title)) {
+                    padding-top: mini-units(2);
+                }
+            }
+        }
+
+        .cds--toast-notification__details {
+            flex: 1;
+        }
+
+        // We're removing the title & subtitle requirement,
+        // so it needs to be hidden when it's empty
+        .cds--toast-notification__title:empty,
+        .cds--toast-notification__subtitle:empty {
+            display: none !important;
+        }
+
+        // The empty subtitle is used as spacer by default
+        // so we'll space-out the caption by it's margin
+        .cds--toast-notification__caption {
+            margin-top: to-rem(12px) !important;
+            padding-top: 0 !important;
+        }
+    }
+}

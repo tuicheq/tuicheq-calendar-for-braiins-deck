@@ -1,0 +1,171 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+// Copyright (C) 2026  Braiins Forge s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+syntax = "proto3";
+
+package braiins.bmc.web;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "web/scene_management.proto";
+
+message ReleaseInfo {
+  string version = 1;
+  string description = 2;
+}
+
+message FirmwareUpgrade {
+  string hash = 1;
+  string version = 2;
+  google.protobuf.Timestamp release_date = 3;
+  string description = 4;
+  uint64 file_size_bytes = 5;
+  repeated ReleaseInfo previous_releases = 6;
+}
+
+message PackageChange {
+  string name = 1;
+  optional string version_from = 2;
+  optional string version_to = 3;
+  optional string category = 4;
+  optional string changelog = 5;
+}
+
+message PackageUpgradePlan {
+  repeated PackageChange changes = 1;
+  optional uint64 download_size_bytes = 2;
+  optional string bmc_version = 3;
+  optional string bmc_changelog = 4;
+}
+
+enum UpgradeDisruption {
+  UPGRADE_DISRUPTION_UNSPECIFIED = 0;
+  UPGRADE_DISRUPTION_APP_RESTART = 1;
+  UPGRADE_DISRUPTION_REBOOT = 2;
+}
+
+message CheckForUpgradeResponse {
+  // Stable while repeated checks prepare the same upgrade, so clients
+  // that checked it share one id. A start consumes it. A check that
+  // prepares a different upgrade or finds nothing to do replaces it,
+  // and so does an automatic upgrade. A failed check leaves it alone.
+  // Absent when there is nothing to upgrade.
+  optional string upgrade_id = 1;
+  optional FirmwareUpgrade firmware = 2;
+  optional PackageUpgradePlan packages = 3;
+  UpgradeDisruption disruption = 4;
+}
+
+message CheckForUpgradeRequest {
+  repeated string install_packages = 1;
+}
+
+message InstallablePreview {
+  string image = 1;
+  // Scene size the preview depicts (e.g. "full", "medium", "small_left").
+  // Free-form so future sizes this build does not know still round-trip.
+  string size = 2;
+}
+
+message InstallableWidget {
+  string package_name = 1;
+  string uid = 2;
+  string version = 3;
+  string display_name = 4;
+  optional string subname = 5;
+  // Unknown/unrecognized index categories arrive as WIDGET_CATEGORY_UNSPECIFIED.
+  WidgetCategory category = 6;
+  optional string description = 7;
+  optional string icon = 8;
+  repeated InstallablePreview previews = 9;
+  repeated WidgetSize supported_sizes = 10;
+}
+
+message GetInstallableWidgetsResponse {
+  repeated InstallableWidget widgets = 1;
+}
+
+message StartUpgradeRequest {
+  string upgrade_id = 1;
+}
+
+message UpgradeDownloadProgress {
+  uint64 downloaded_bytes = 1;
+  optional uint64 total_bytes = 2;
+}
+
+enum PackageUpgradePhase {
+  PACKAGE_UPGRADE_PHASE_UNSPECIFIED = 0;
+  // Realizing is where the packages are downloaded (substituted from the servers).
+  PACKAGE_UPGRADE_PHASE_REALIZING = 1;
+  PACKAGE_UPGRADE_PHASE_VERIFYING = 2;
+  PACKAGE_UPGRADE_PHASE_BUILDING = 3;
+  PACKAGE_UPGRADE_PHASE_ACTIVATING = 4;
+}
+
+enum FirmwareUpgradePhase {
+  FIRMWARE_UPGRADE_PHASE_UNSPECIFIED = 0;
+  FIRMWARE_UPGRADE_PHASE_DOWNLOADING = 1;
+  FIRMWARE_UPGRADE_PHASE_VERIFYING = 2;
+  FIRMWARE_UPGRADE_PHASE_APPLYING = 3;
+}
+
+message UpgradeProgress {
+  oneof event {
+    UpgradeDownloadProgress download = 1;
+    PackageUpgradePhase package_phase = 2;
+    FirmwareUpgradePhase firmware_phase = 3;
+    // Only package upgrades emit `finished`. A firmware upgrade ends the stream
+    // with a clean terminating status right after FIRMWARE_UPGRADE_PHASE_APPLYING
+    // and no `finished`; the device then reboots. If the connection is lost
+    // after APPLYING without that clean close, treat it as success too — the
+    // reboot can sever the stream first.
+    google.protobuf.Empty finished = 4;
+  }
+}
+
+message SetAutoUpgradeRequest {
+  bool enabled = 1;
+}
+
+message GetAutoUpgradeResponse {
+  bool enabled = 1;
+}
+
+service UpgradeService {
+  // On boser_managed platforms translated to Boser's REST API under the caller's
+  // session; UNAVAILABLE when Boser cannot be reached.
+  rpc CheckForUpgrade(CheckForUpgradeRequest) returns (CheckForUpgradeResponse);
+  // Translated to Boser's REST API on boser_managed platforms, like CheckForUpgrade.
+  rpc GetInstallableWidgets(google.protobuf.Empty) returns (GetInstallableWidgetsResponse);
+  // A failure to start is the stream's only item.
+  // A package run that replaces the BMC application restarts it, which may break
+  // the stream before `finished`: the client then has to reconcile by
+  // MetadataService.GetServerInstance, as it does after a firmware reboot.
+  // On boser_managed platforms the start is translated to Boser's REST API,
+  // and the stream also ends with UNAVAILABLE once the run can no longer be followed;
+  // the upgrade itself may still be running.
+  rpc StartUpgrade(StartUpgradeRequest) returns (stream UpgradeProgress);
+  // Enables or disables automatic upgrades. Returns UNIMPLEMENTED on boser_managed platforms.
+  rpc SetAutoUpgrade(SetAutoUpgradeRequest) returns (google.protobuf.Empty);
+  // Returns the persisted automatic-upgrade preference. Returns UNIMPLEMENTED on boser_managed platforms.
+  rpc GetAutoUpgrade(google.protobuf.Empty) returns (GetAutoUpgradeResponse);
+}

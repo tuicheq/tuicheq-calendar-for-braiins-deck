@@ -1,0 +1,27 @@
+{
+  "$schema": "../../bmc-widget-manifest/manifest.schema.json",
+  "uid": "d10f14bc-4f39-415c-831d-bea567ff05e6",
+  "version": "0.1.0",
+  "name": "Tuicheq calendar for Braiins Deck",
+  "description": "Today's month and day, filling the widget face.",
+  "author": {
+    "name": "Tuicheq",
+    "url": "https://github.com/tuicheq"
+  },
+  "binary": "bin/date",
+  "icon": "assets/icon.svg",
+  "category": "calendar",
+  "settings": [
+    "timezone"
+  ],
+  "supported_viewports": [
+    {
+      "type": "rectangular",
+      "min_width": 317,
+      "max_width": 1280,
+      "min_height": 238,
+      "max_height": 480
+    }
+  ],
+  "params": {}
+}

@@ -1,0 +1,79 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+
+.layout {
+    composes: flex selfCenter vertical centerCenter from 'styles/layout.scss';
+    width: to-rem(440px);
+    max-width: 100%;
+    padding-left: mini-units(2);
+    padding-right: mini-units(2);
+}
+
+.animation {
+    position: relative;
+    width: to-rem(600px);
+    height: to-rem(600px);
+
+    top: 0;
+    margin-top: to-rem(-200px);
+    margin-bottom: to-rem(-150px);
+
+    :global(.fill) {
+        fill: $text-primary;
+    }
+}
+
+.h1 {
+    composes: heading-05 from 'styles/carbon/typography.scss';
+    position: relative;
+    width: 100%;
+    z-index: 1;
+
+    text-align: center;
+    white-space: pre-line;
+}
+.h2 {
+    composes: h1;
+    position: relative;
+    z-index: 1;
+
+    text-align: center;
+    white-space: pre-line;
+    font-size: to-rem(48px);
+    line-height: to-rem(62px);
+    text-transform: uppercase;
+
+    margin-top: mini-units(5);
+}
+
+.button {
+    margin: mini-units(3) auto !important;
+}
+
+@media (height <= calc(to-rem(600px))) {
+    .animation {
+        margin-top: to-rem(-200px);
+    }
+    .button {
+        margin-bottom: mini-units(2) !important;
+    }
+}

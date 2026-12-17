@@ -1,0 +1,88 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+@use 'styles/var/transition';
+
+.root {
+    composes: horizontal center justified from 'styles/layout.scss';
+
+    height: to-rem(40px);
+    padding-inline: mini-units(2);
+
+    color: var(--color);
+    background-color: var(--background-color);
+    border-bottom: 1px solid $border-strong;
+    user-select: none;
+    cursor: pointer;
+
+    transition: background 150ms transition.$ease-in-out;
+
+    &.interactive {
+        &:hover,
+        &:focus {
+            color: var(--color-hover);
+            background-color: var(--background-color-hover);
+        }
+    }
+}
+
+.variant-inline {
+    --background-color: #{$field-01};
+    --background-color-hover: #{$field-hover};
+    --color: #{$text-primary};
+    --color-hover: #{$text-primary};
+}
+.variant-dropdown {
+    --background-color: #{$layer-01};
+    --background-color-hover: #{$layer-hover};
+    --color: #{$text-primary};
+    --color-hover: #{$text-primary};
+}
+
+.ssid {
+    font-size: to-rem(14px);
+    font-weight: 400;
+    line-height: 1.28;
+}
+
+.icons {
+    composes: horizontal center from 'styles/layout.scss';
+    gap: mini-units(1);
+    margin-inline-start: mini-units(2);
+}
+
+.skeleton {
+    position: relative;
+    width: 100%;
+    height: to-rem(40px);
+
+    .ssid {
+        width: 31%;
+        height: 16px;
+    }
+
+    .root {
+        position: absolute;
+        z-index: 10;
+        inset: 0;
+        cursor: default;
+    }
+}

@@ -1,0 +1,21 @@
+[package]
+name = "bmc-net-mdns"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lints]
+workspace = true
+
+[dependencies]
+bmc-net.workspace = true
+bmc-net-types.workspace = true
+log.workspace = true
+mdns-sd.workspace = true
+rand.workspace = true
+tokio = { workspace = true, features = ["macros", "sync", "time"] }
+tokio-util.workspace = true
+
+[dev-dependencies]
+bmc-log.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

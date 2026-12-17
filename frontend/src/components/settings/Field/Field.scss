@@ -1,0 +1,145 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+// Copyright (C) 2026  Braiins Forge s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+@use 'styles/var/shadows';
+
+$left-size: to-rem(558px);
+$left-size-min: to-rem(280px);
+
+.root {
+    container-type: inline-size;
+
+    display: grid;
+    grid-template-areas:
+        'title       widget'
+        'description widget';
+
+    // Justify the rows up
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax($left-size-min, 1fr) 1fr;
+    align-items: start;
+
+    background-color: var(--field-bg-color);
+    padding: mini-units(2);
+    gap: mini-units(0.5) mini-units(7);
+
+    &.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    // When the description is empty, we want to stretch the title to center it vertically.
+    // This requires:
+    //  - description be present even when empty
+    //  - separate "grid-template-areas" because spaning is ignored with named areas
+    &:has(.description:empty) {
+        grid-template-areas: 'title widget';
+        grid-template-rows: 1fr;
+    }
+
+    &:has(> .notice) {
+        grid-template-areas:
+            'title       widget'
+            'description widget'
+            'notice      widget';
+        grid-template-rows: auto auto 1fr;
+    }
+
+    &.variant-dark {
+        --field-bg-color: #{$layer-01};
+    }
+    &.variant-light {
+        --field-bg-color: #{$layer-02};
+    }
+
+    @container (width <= 600px) {
+        display: flex;
+        flex-direction: column;
+        gap: mini-units(0.5);
+
+        .widget {
+            inline-size: 100%;
+            margin-block-start: mini-units(2);
+        }
+    }
+}
+
+.title {
+    composes: selfStretch horizontal center from 'styles/layout.scss';
+
+    grid-area: title;
+    position: relative;
+    max-inline-size: $left-size;
+
+    color: $text-primary;
+    font-size: to-rem(14px);
+    font-weight: 600;
+    line-height: 1.28;
+}
+
+.description {
+    grid-area: description;
+    position: relative;
+    max-inline-size: $left-size;
+
+    color: $text-secondary;
+    font-size: to-rem(14px);
+    font-weight: 400;
+    line-height: 1.28;
+    text-wrap: balance;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.notice {
+    grid-area: notice;
+    max-inline-size: $left-size;
+    margin-block-start: mini-units(1);
+}
+
+.widget {
+    position: relative;
+    grid-area: widget;
+
+    > * {
+        max-inline-size: to-rem(400px);
+        [role='listbox'] {
+            box-shadow: shadows.$elevation-8dp;
+        }
+
+        :global {
+            // Stretch the slider container
+            // This was needed after allowing the slider to go narrower.
+            .cds--slider-container {
+                width: 100%;
+            }
+
+            // Allow the slider to go narrower not to stretch our widget area.
+            // In combination with stretch of the container, this will still let the slider to go as wide as possible.
+            .cds--slider {
+                min-inline-size: mini-units(10);
+            }
+        }
+    }
+}

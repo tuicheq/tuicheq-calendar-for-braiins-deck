@@ -1,0 +1,177 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+@use 'styles/var/shadows';
+
+.root {
+    max-width: to-rem(1280px);
+}
+
+.header {
+    composes: horizontal justified from 'styles/layout.scss';
+    margin-block-end: mini-units(3);
+    gap: mini-units(4);
+    // The controls drop under the title when both do not fit, however long their labels run.
+    flex-wrap: wrap;
+
+    container-type: inline-size;
+    width: 100%;
+
+    @media (width <= 800px) {
+        flex-flow: column nowrap;
+        justify-content: start;
+        align-items: start;
+        row-gap: mini-units(2);
+
+        // In a column the title's basis would be its height.
+        .headerLeft {
+            flex: none;
+        }
+
+        .headerControls {
+            margin-inline-start: 0;
+            margin-inline-end: auto;
+            justify-content: start;
+            flex-flow: row wrap;
+        }
+    }
+}
+
+.capacityWarning {
+    margin-block-end: mini-units(3);
+}
+
+.headerLeft {
+    position: relative;
+    flex: 1 1 to-rem(320px);
+}
+.title {
+    composes: heading-06 from 'styles/carbon/typography.scss';
+}
+.subtitle {
+    composes: body-short-01 from 'styles/carbon/typography.scss';
+    margin-top: mini-units(2);
+    color: $text-secondary;
+    text-wrap: pretty;
+}
+
+.capacity {
+    composes: label-01 from 'styles/carbon/typography.scss';
+    margin-top: mini-units(1);
+    color: $text-secondary;
+}
+
+.headerControls {
+    composes: flex horizontal center endJustified selfEnd from 'styles/layout.scss';
+    position: relative;
+    gap: mini-units(2);
+    margin-inline-start: auto;
+}
+
+//
+// Screen cycling is a fuckload of weird hacks
+// to make it render as a pseudo dropdown menu
+//
+
+.screenCycleButtonWrapper {
+    position: relative;
+
+    button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: start;
+        flex-shrink: 0;
+
+        block-size: to-rem(48px);
+        inline-size: unset;
+        padding-inline: mini-units(2);
+
+        background: $button-secondary !important;
+        color: $text-primary !important;
+
+        &:focus,
+        &:hover {
+            background: $button-secondary-hover !important;
+        }
+        &:active {
+            background: $button-secondary-active !important;
+        }
+    }
+}
+
+.screenCycleButtonContent {
+    composes: inline flex horizontal center from 'styles/layout.scss';
+    gap: mini-units(1);
+
+    white-space: nowrap;
+    font-size: var(--cds-body-compact-01-font-size, 0.875rem);
+
+    // Without disabled pointer events the button
+    // in which this is rendered does not work reliably
+    pointer-events: none;
+
+    .chevron {
+        margin-inline-start: auto;
+    }
+}
+
+.screenCycleMenu {
+    // CDS defaults to a fixed-width overflow menu,
+    // but wee to let it stretch by it's content
+    inline-size: unset;
+
+    // CDS includes some kind of a little box in `::after`
+    // (probably to cover some border or whatever),
+    // but it is just a disctraction for us here.
+    &::after {
+        display: none;
+    }
+}
+
+.screenCycleForm {
+    composes: vertical from 'styles/layout.scss';
+    min-inline-size: to-rem(300px);
+    box-shadow: shadows.$elevation-8dp;
+
+    gap: mini-units(2);
+    padding: mini-units(2);
+
+    background-color: $layer-01;
+    color: $text-primary;
+}
+
+//
+// Add scene menu is just a MenuButton component,
+// but the design does not match implementation either
+// and we have to force visuals on the menu items.
+//
+
+.addMenuButton {
+    background-color: $button-secondary;
+    color: $text-primary;
+
+    &:hover {
+        background-color: $button-secondary-hover;
+    }
+    &:active {
+        background-color: $button-secondary-active;
+    }
+}

@@ -1,0 +1,183 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+
+// Carbon's expanded SideNav width; the header and content align to it.
+$sidenav-width: mini-units(32);
+$header-height: mini-units(6);
+// boser's links bar height, so the two UIs line up across the top tabs.
+$links-bar-height: to-rem(36px);
+
+//
+// Header
+//
+
+.headerName {
+    composes: horizontal from 'styles/layout.scss';
+    gap: mini-units(3);
+    min-width: $sidenav-width;
+
+    @include breakpoint-down(lg) {
+        min-width: unset;
+    }
+
+    > * {
+        color: $text-primary;
+        fill: $text-primary;
+        font-weight: normal;
+        cursor: pointer;
+    }
+}
+
+.headerNameBoser {
+    display: block;
+    box-sizing: border-box;
+    height: $header-height;
+    min-width: $sidenav-width;
+    margin-inline-end: mini-units(2);
+    line-height: 0;
+    cursor: pointer;
+
+    // Like boser, the image spans the bar height and the brand file supplies its padding.
+    .brandLogo {
+        display: inline-block;
+        box-sizing: border-box;
+        height: $header-height;
+        white-space: pre;
+    }
+
+    @include breakpoint-down(lg) {
+        min-width: unset;
+    }
+
+    @media (width <= 400px) {
+        display: none;
+    }
+}
+
+// Like boser, the links bar leaves the header in compact mode.
+.withLinksBar {
+    @include breakpoint-up(lg) {
+        :global(.cds--header) {
+            inset-block-start: $links-bar-height;
+        }
+
+        :global(.cds--side-nav) {
+            inset-block-start: calc(#{$header-height} + #{$links-bar-height});
+        }
+
+        .main {
+            margin-block-start: calc(#{$header-height} + #{$links-bar-height}) !important;
+        }
+    }
+
+    @include breakpoint-down(lg) {
+        .linksBar {
+            display: none;
+        }
+    }
+}
+
+// Boser's side navigation links are 40px tall; match them beside its tabs.
+.boserLayout .sidenav a:global(.cds--side-nav__link) {
+    height: mini-units(5) !important;
+}
+
+.headerAction {
+    composes: horizontal center from 'styles/layout.scss';
+    gap: 0.75em;
+
+    > * {
+        color: $text-secondary;
+    }
+}
+
+//
+// Sidenav
+//
+
+.sidenav {
+    background-color: $layer-01 !important;
+    border-inline-end: 1px solid $shell-border-color !important;
+}
+
+.boserSections {
+    @include breakpoint-up(lg) {
+        display: none;
+    }
+}
+
+// boser's drawer section title.
+.sideSection {
+    padding: mini-units(4) mini-units(2) mini-units(2);
+    font-weight: 600;
+    font-size: to-rem(11px);
+    line-height: to-rem(14px);
+    text-transform: uppercase;
+    color: $text-secondary;
+
+    &:first-child {
+        padding-top: mini-units(1);
+    }
+}
+
+.sideLink {
+    composes: heading-01 from 'styles/carbon/typography.scss';
+    color: $text-primary;
+    cursor: pointer;
+    user-select: none;
+
+    svg {
+        fill: currentcolor !important;
+    }
+
+    :global(.cds--side-nav__link-text) {
+        color: inherit !important;
+    }
+}
+
+//
+// Content
+//
+
+.main {
+    margin-inline-start: $sidenav-width !important;
+    padding-inline: mini-units(3);
+
+    @include breakpoint-down(lg) {
+        height: 100%;
+        margin-inline: 0 !important;
+    }
+}
+
+//
+// Responsive
+//
+
+@media (width <= 680px) {
+    .headerAction .label {
+        display: none;
+    }
+
+    .main {
+        padding-inline: mini-units(2);
+    }
+}

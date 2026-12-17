@@ -1,0 +1,19 @@
+name = "Llama"
+description = "Classic media player aesthetic"
+
+[palette]
+background = "#151520"
+layer1 = "#1c1c2e"
+layer2 = "#242438"
+text_primary = "#c8c8dd"
+text_secondary = "#6a6a88"
+accent = "#4a7a4a"
+
+[assets.button_normal]
+color = "#2a2a4e"
+
+[assets.button_pressed]
+color = "#080810"
+
+[assets.art_frame]
+color = "#4a5a6b"

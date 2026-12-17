@@ -1,0 +1,1195 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+// Copyright (C) 2026  Braiins Forge s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+use std::{
+    collections::{BTreeSet, HashMap},
+    fmt::{Display, Formatter},
+    ops::{Deref, DerefMut},
+    pin::Pin,
+    str::FromStr,
+    sync::Arc,
+    time::Duration,
+};
+
+use anyhow::anyhow;
+use bmc_scheduler::{
+    Cron, JobScheduler,
+    scheduler::{JobConfig, Schedule, Task},
+};
+use bmc_shared_time::time::Timezone;
+use bmc_shared_time::time::WeekDay;
+use bmc_widget_protocol::NextAlarm;
+use chrono::{NaiveTime, Timelike};
+use itertools::Itertools;
+use serde::{Deserialize, Serialize};
+use thiserror::Error;
+use tokio::{
+    sync::{
+        Mutex, RwLock,
+        broadcast::{self},
+        mpsc,
+    },
+    task::JoinHandle,
+    time::Instant,
+};
+use tokio_util::sync::CancellationToken;
+use tracing::{error, info, warn};
+use uuid::Uuid;
+
+use crate::{
+    config::ConfigHandle,
+    sound::{SoundController, Sounds},
+};
+
+const CHANNEL_CAPACITY: usize = 8;
+
+#[derive(Debug, Clone, Serialize, Deserialize, Eq, PartialEq, Hash)]
+#[serde(transparent)]
+pub struct AlarmId(String);
+
+impl AlarmId {
+    #[must_use]
+    pub fn generate() -> Self {
+        Self(Uuid::new_v4().to_string())
+    }
+}
+
+impl Display for AlarmId {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+impl FromStr for AlarmId {
+    type Err = anyhow::Error;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        if value.is_empty() {
+            Err(anyhow!("Empty string"))
+        } else {
+            Ok(Self(value.to_owned()))
+        }
+    }
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub(crate) struct AlarmData {
+    pub(crate) id: AlarmId,
+    pub(crate) enabled: bool,
+    pub(crate) name: String,
+    pub(crate) time: NaiveTime,
+    /// Ordered, so writing the config back yields the same bytes.
+    /// A hash set's order varies per process.
+    pub(crate) repeat: BTreeSet<WeekDay>,
+    pub(crate) sound: Option<Sounds>,
+    pub(crate) snooze_options: Option<SnoozeOptions>,
+}
+
+impl AlarmData {
+    pub(crate) fn new(
+        enabled: bool,
+        name: String,
+        time: NaiveTime,
+        repeat: BTreeSet<WeekDay>,
+        sound: Option<Sounds>,
+        snooze_options: Option<SnoozeOptions>,
+    ) -> Self {
+        Self {
+            id: AlarmId::generate(),
+            enabled,
+            name,
+            time,
+            repeat,
+            sound,
+            snooze_options,
+        }
+    }
+
+    pub(crate) fn new_with_id(
+        id: AlarmId,
+        enabled: bool,
+        name: String,
+        time: NaiveTime,
+        repeat: BTreeSet<WeekDay>,
+        sound: Option<Sounds>,
+        snooze_options: Option<SnoozeOptions>,
+    ) -> Self {
+        Self {
+            id,
+            enabled,
+            name,
+            time,
+            repeat,
+            sound,
+            snooze_options,
+        }
+    }
+
+    fn weekdays_to_number_string(set: &BTreeSet<WeekDay>) -> String {
+        set.iter()
+            .copied()
+            .map(WeekDay::as_number_string)
+            .collect::<Vec<_>>()
+            .join(",")
+    }
+
+    pub fn cron(&self) -> anyhow::Result<Cron> {
+        let minute = self.time.minute().to_string();
+        let hour = self.time.hour().to_string();
+
+        let days = if self.repeat.is_empty() {
+            "*".to_owned()
+        } else {
+            Self::weekdays_to_number_string(&self.repeat)
+        };
+        Ok(Cron::from_str(&format!("0 {minute} {hour} * * {days}"))?)
+    }
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub(crate) struct SnoozeOptions {
+    pub(crate) limit: SnoozeLimit,
+    pub(crate) duration: SnoozeDuration,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub(crate) enum SnoozeLimit {
+    Forever,
+    Three,
+    Five,
+}
+
+impl SnoozeLimit {
+    pub(crate) fn limit(&self) -> Option<u32> {
+        match self {
+            SnoozeLimit::Forever => None,
+            SnoozeLimit::Three => Some(3),
+            SnoozeLimit::Five => Some(5),
+        }
+    }
+}
+
+#[expect(clippy::enum_variant_names)]
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub(crate) enum SnoozeDuration {
+    FiveMinutes,
+    TenMinutes,
+    FifteenMinutes,
+    ThirtyMinutes,
+}
+
+impl SnoozeDuration {
+    fn duration(&self) -> Duration {
+        match self {
+            SnoozeDuration::FiveMinutes => Duration::from_mins(5),
+            SnoozeDuration::TenMinutes => Duration::from_mins(10),
+            SnoozeDuration::FifteenMinutes => Duration::from_mins(15),
+            SnoozeDuration::ThirtyMinutes => Duration::from_mins(30),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub enum AlarmCmd {
+    StopCurrent,
+    Stop { id: AlarmId },
+    Snooze,
+}
+
+#[derive(Clone, Debug)]
+pub enum AlarmEvent {
+    Stopped { id: AlarmId },
+    Snoozed,
+    Started { alarm: ActiveAlarm },
+}
+
+#[derive(Clone, Debug)]
+pub struct AlarmBus {
+    tx_commands: broadcast::Sender<AlarmCmd>,
+    tx_events: broadcast::Sender<AlarmEvent>,
+}
+
+impl AlarmBus {
+    pub fn new() -> Self {
+        let (tx_commands, _rx) = broadcast::channel(CHANNEL_CAPACITY);
+        let (tx_events, _rx) = broadcast::channel(CHANNEL_CAPACITY);
+        Self {
+            tx_commands,
+            tx_events,
+        }
+    }
+
+    pub fn stop_current(&self) {
+        if let Err(err) = self.tx_commands.send(AlarmCmd::StopCurrent) {
+            warn!(error = %err, "Failed to send StopCurrent command, no active receivers");
+        }
+    }
+
+    /// Dismiss `id` if it is the alarm currently ringing.
+    pub fn stop_alarm(&self, id: &AlarmId) {
+        if let Err(err) = self.tx_commands.send(AlarmCmd::Stop { id: id.clone() }) {
+            warn!(alarm_id = %id, error = %err, "Failed to send Stop command, no active receivers");
+        }
+    }
+
+    pub fn snooze(&self) {
+        if let Err(err) = self.tx_commands.send(AlarmCmd::Snooze) {
+            warn!(error = %err, "Failed to send Snooze command, no active receivers");
+        }
+    }
+
+    pub fn send_event(&self, event: AlarmEvent) {
+        if let Err(err) = self.tx_events.send(event) {
+            warn!(error = %err, "Failed to send alarm event, no active receivers");
+        }
+    }
+
+    pub fn subscribe_commands(&self) -> broadcast::Receiver<AlarmCmd> {
+        self.tx_commands.subscribe()
+    }
+
+    pub fn subscribe_events(&self) -> broadcast::Receiver<AlarmEvent> {
+        self.tx_events.subscribe()
+    }
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct ActiveAlarm {
+    pub(crate) data: AlarmData,
+    pub(crate) snooze_count: u32,
+}
+
+impl Deref for ActiveAlarm {
+    type Target = AlarmData;
+
+    fn deref(&self) -> &Self::Target {
+        &self.data
+    }
+}
+
+impl DerefMut for ActiveAlarm {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.data
+    }
+}
+
+impl AsRef<AlarmData> for ActiveAlarm {
+    fn as_ref(&self) -> &AlarmData {
+        self
+    }
+}
+
+impl AsMut<AlarmData> for ActiveAlarm {
+    fn as_mut(&mut self) -> &mut AlarmData {
+        self
+    }
+}
+
+impl From<AlarmData> for ActiveAlarm {
+    fn from(value: AlarmData) -> Self {
+        Self {
+            data: value,
+            snooze_count: 0,
+        }
+    }
+}
+
+impl ActiveAlarm {
+    /// Whether this firing may still be snoozed: snooze is configured,
+    /// and the per-firing count is below the limit (`Forever` has none).
+    pub(crate) fn snooze_allowed(&self) -> bool {
+        self.snooze_options
+            .as_ref()
+            .is_some_and(|opts| opts.limit.limit().is_none_or(|max| self.snooze_count < max))
+    }
+}
+
+#[derive(Debug)]
+pub(crate) struct CurrentRunningAlarm {
+    pub(crate) alarm: ActiveAlarm,
+    pub(crate) cancellation_token: CancellationToken,
+    pub(crate) sound_join_handle: Option<JoinHandle<()>>,
+    pub(crate) timeout_join_handle: JoinHandle<()>,
+}
+
+impl CurrentRunningAlarm {
+    fn new(
+        alarm: ActiveAlarm,
+        cancellation_token: CancellationToken,
+        sound_join_handle: Option<JoinHandle<()>>,
+        timeout_join_handle: JoinHandle<()>,
+    ) -> Self {
+        Self {
+            alarm,
+            cancellation_token,
+            sound_join_handle,
+            timeout_join_handle,
+        }
+    }
+
+    async fn cancel(self) {
+        self.cancellation_token.cancel();
+        if let Some(handle) = self.sound_join_handle
+            && let Err(err) = handle.await
+        {
+            warn!(alarm_id = %self.alarm.id, error = %err, "Sound task panicked during cancellation");
+        }
+        if let Err(err) = self.timeout_join_handle.await {
+            warn!(alarm_id = %self.alarm.id, error = %err, "Timeout task panicked during cancellation");
+        }
+    }
+}
+
+/// Per-scheduled-alarm bookkeeping: cron job id + display name.
+#[derive(Clone, Debug)]
+struct ScheduledAlarm {
+    job_id: Uuid,
+    name: String,
+}
+
+/// Outstanding snooze waiting to re-fire. `cancel`
+/// halts the spawned sleep task on stop / removal
+/// so the alarm doesn't re-fire after the user stops it.
+#[derive(Debug)]
+struct PendingSnooze {
+    cancel: CancellationToken,
+    fire_at_utc_ms: i64,
+    name: String,
+}
+
+#[derive(Clone, Debug)]
+struct AlarmScheduler {
+    scheduler: JobScheduler,
+    active_alarms: Arc<Mutex<HashMap<AlarmId, ScheduledAlarm>>>,
+    alarm_bus: AlarmBus,
+    timezone_receiver: tokio::sync::watch::Receiver<Timezone>,
+    alarm_sender: mpsc::Sender<ActiveAlarm>,
+    current_alarm: Arc<Mutex<Option<CurrentRunningAlarm>>>,
+    sound_controller: SoundController,
+    next_alarm_sender: tokio::sync::watch::Sender<Option<NextAlarm>>,
+    /// Snoozes that haven't fired yet, keyed by alarm id.
+    pending_snoozes: Arc<Mutex<HashMap<AlarmId, PendingSnooze>>>,
+}
+
+impl AlarmScheduler {
+    const SCHEDULER_SOURCE: &str = "Alarm";
+    const ALARM_TIMEOUT: Duration = Duration::from_mins(10);
+
+    fn init(
+        scheduler: JobScheduler,
+        alarm_bus: AlarmBus,
+        timezone_receiver: tokio::sync::watch::Receiver<Timezone>,
+        sound_controller: SoundController,
+    ) -> Self {
+        let (alarm_sender, alarm_receiver) = mpsc::channel(1);
+        let (next_alarm_sender, _) = tokio::sync::watch::channel(None);
+
+        let this = Self {
+            scheduler,
+            active_alarms: Arc::default(),
+            alarm_bus,
+            timezone_receiver,
+            alarm_sender,
+            current_alarm: Arc::default(),
+            sound_controller,
+            next_alarm_sender,
+            pending_snoozes: Arc::default(),
+        };
+
+        this.spawn_timezone_listener();
+        this.spawn_alarm_handle(alarm_receiver);
+        this.spawn_command_handle();
+
+        this
+    }
+
+    fn spawn_timezone_listener(&self) {
+        tokio::spawn({
+            let mut self_ = self.clone();
+            async move {
+                while let Ok(()) = self_.timezone_receiver.changed().await {
+                    self_.recompute_next_alarm_time().await;
+                }
+            }
+        });
+    }
+
+    fn spawn_alarm_handle(&self, mut alarm_receiver: mpsc::Receiver<ActiveAlarm>) {
+        tokio::spawn({
+            let self_ = self.clone();
+            async move {
+                while let Some(active_alarm) = alarm_receiver.recv().await {
+                    let alarm_id = &active_alarm.id;
+                    let alarm_name = &active_alarm.name;
+                    let alarm_time = active_alarm.time;
+                    let snooze_count = active_alarm.snooze_count;
+                    info!(
+                        alarm_id = %alarm_id,
+                        alarm_name = %alarm_name,
+                        alarm_time = %alarm_time,
+                        snooze_count = snooze_count,
+                        "Starting alarm"
+                    );
+
+                    // A firing already queued here outruns a removal or disable:
+                    // a snooze re-fire clears its pending entry before sending,
+                    // so cancelling the snooze no longer stops it.
+                    if !self_
+                        .active_alarms
+                        .lock()
+                        .await
+                        .contains_key(&active_alarm.id)
+                    {
+                        continue;
+                    }
+
+                    self_.cancel_current_alarm().await;
+
+                    let token = CancellationToken::new();
+
+                    // NOTE: Spawn task with playing alarm sound.
+                    // Reason why this task isn't in the tokio::select! section below is
+                    // that bmc-audio crate uses tokio::select! internally for playing sound
+                    // and cancelling of the process. Having this part in tokio::select!
+                    // could lead to errors when cancelling sound playing.
+                    let sound_join_handle = if let Some(sound) = active_alarm.data.sound.clone() {
+                        Some(tokio::spawn({
+                            let sound_controller = self_.sound_controller.clone();
+                            let token = token.clone();
+
+                            async move { sound_controller.play_until_cancelled(sound, token).await }
+                        }))
+                    } else {
+                        None
+                    };
+
+                    // NOTE: Spawn timeout for the alarm
+                    let timeout_join_handle = tokio::spawn({
+                        let alarm_id = active_alarm.id.clone();
+                        let alarm_bus = self_.alarm_bus.clone();
+                        let token = token.clone();
+                        let current_alarm = self_.current_alarm.clone();
+
+                        async move {
+                            let deadline =
+                                tokio::time::sleep_until(Instant::now() + Self::ALARM_TIMEOUT);
+                            tokio::pin!(deadline);
+
+                            tokio::select! {
+                                () = token.cancelled() => {
+                                    info!(alarm_id = %alarm_id, "Alarm cancelled before timeout");
+                                }
+                                () = &mut deadline => {
+                                    info!(alarm_id = %alarm_id, timeout_minutes = 10, "Alarm timed out, auto-stopping");
+                                    token.cancel();
+                                    // A dismiss landing this same instant may already hold the alarm;
+                                    // then it owns the `Stopped`, and this branch has nothing to announce.
+                                    let mut slot = current_alarm.lock().await;
+                                    if slot.take_if(|c| c.alarm.id == alarm_id).is_some() {
+                                        alarm_bus.send_event(AlarmEvent::Stopped { id: alarm_id });
+                                    }
+                                }
+                            }
+                        }
+                    });
+
+                    // Store the slot before announcing the alarm, and emit
+                    // while still holding the lock: a dismiss/snooze racing in
+                    // after `Started` must find the slot populated (or it
+                    // silently no-ops), and must not be able to take it before
+                    // the emit (listeners would see Stopped before Started).
+                    {
+                        let mut current_alarm_guard = self_.current_alarm.lock().await;
+                        *current_alarm_guard = Some(CurrentRunningAlarm::new(
+                            active_alarm.clone(),
+                            token,
+                            sound_join_handle,
+                            timeout_join_handle,
+                        ));
+                        self_.alarm_bus.send_event(AlarmEvent::Started {
+                            alarm: active_alarm,
+                        });
+                    }
+
+                    self_.recompute_next_alarm_time().await;
+                }
+            }
+        });
+    }
+
+    fn spawn_command_handle(&self) {
+        tokio::spawn({
+            let self_ = self.clone();
+            let mut rx = self_.alarm_bus.subscribe_commands();
+
+            async move {
+                loop {
+                    let cmd = match rx.recv().await {
+                        Ok(cmd) => cmd,
+                        // Lagging only drops stale commands; the handler must
+                        // survive, or nothing can ever stop/snooze an alarm
+                        // again (a burst of taps overflows the 8-slot buffer).
+                        Err(broadcast::error::RecvError::Lagged(n)) => {
+                            warn!(skipped = n, "alarm command receiver lagged");
+                            continue;
+                        }
+                        Err(broadcast::error::RecvError::Closed) => break,
+                    };
+                    match cmd {
+                        AlarmCmd::StopCurrent => {
+                            info!("Received StopCurrent command");
+                            self_.cancel_current_alarm().await;
+                        }
+                        AlarmCmd::Stop { id } => {
+                            info!(alarm_id = %id, "Received Stop command");
+                            // `remove()` drops the pending snooze as well, but it may run too early:
+                            // a Snooze queued before this command registers its entry only after the join.
+                            // This arm runs after that Snooze, so it is the drop that sees the entry.
+                            let pending = self_.pending_snoozes.lock().await.remove(&id);
+                            if let Some(pending) = pending {
+                                pending.cancel.cancel();
+                                self_.recompute_next_alarm_time().await;
+                            }
+                            self_
+                                .stop_current_if(|current| current.alarm.id == id)
+                                .await;
+                        }
+                        AlarmCmd::Snooze => self_.handle_snooze_command().await,
+                    }
+                }
+            }
+        });
+    }
+
+    /// If snooze limit is not reached yet, stop the running alarm
+    /// and register a cancellable pending snooze that re-fires through
+    /// `alarm_sender`. Re-snoozing the same alarm cancels the prior pending entry.
+    async fn handle_snooze_command(&self) {
+        info!("Received Snooze command");
+        let active_alarm = {
+            let mut current_alarm = self.current_alarm.lock().await;
+            let Some(active_alarm) = current_alarm.as_ref() else {
+                return;
+            };
+
+            // Snooze must be both enabled and under its limit. Checking here --
+            // before anything is taken, cancelled, or a `Snoozed` event is sent
+            // -- leaves the alarm ringing (only "Stop" applies) when snooze is
+            // not on offer, so a stale or spurious snooze request cannot silence
+            // a no-snooze alarm with nothing left to re-fire.
+            if !active_alarm.alarm.snooze_allowed() {
+                return;
+            }
+
+            let active_alarm = current_alarm
+                .take()
+                .expect("BUG: alarm present, checked above");
+            // Under the guard for the same reason `stop_current_if` sends `Stopped` there.
+            self.alarm_bus.send_event(AlarmEvent::Snoozed);
+            active_alarm
+        };
+
+        let mut alarm = active_alarm.alarm.clone();
+        active_alarm.cancel().await;
+
+        let snooze = alarm
+            .snooze_options
+            .as_ref()
+            .expect("BUG: snooze_allowed guarantees snooze_options is Some");
+        let duration = snooze.duration.duration();
+        let fire_at_utc_ms = chrono::Utc::now().timestamp_millis().saturating_add(
+            i64::try_from(duration.as_millis()).expect("BUG: snooze duration must fit in i64 ms"),
+        );
+        let cancel = CancellationToken::new();
+        let alarm_id = alarm.id.clone();
+        alarm.snooze_count += 1;
+        let snooze_count = alarm.snooze_count;
+
+        let stale = self.pending_snoozes.lock().await.insert(
+            alarm_id.clone(),
+            PendingSnooze {
+                cancel: cancel.clone(),
+                fire_at_utc_ms,
+                name: alarm.name.clone(),
+            },
+        );
+        if let Some(stale) = stale {
+            stale.cancel.cancel();
+        }
+        self.recompute_next_alarm_time().await;
+
+        let self_ = self.clone();
+        let alarm_id_log = alarm_id.clone();
+        tokio::spawn(async move {
+            info!(
+                alarm_id = %alarm_id_log,
+                snooze_count = snooze_count,
+                snooze_duration_secs = duration.as_secs(),
+                "Alarm snoozed, will retrigger after duration"
+            );
+            tokio::select! {
+                () = tokio::time::sleep(duration) => {
+                    self_.pending_snoozes.lock().await.remove(&alarm_id);
+                    self_.recompute_next_alarm_time().await;
+                    if let Err(err) = self_.alarm_sender.send(alarm).await {
+                        warn!(error = %err, "Failed to trigger snoozed alarm");
+                    }
+                }
+                () = cancel.cancelled() => {
+                    info!(
+                        alarm_id = %alarm_id_log,
+                        "Snoozed alarm cancelled before retrigger"
+                    );
+                }
+            }
+        });
+    }
+
+    async fn cancel_current_alarm(&self) {
+        if let Some(alarm) = self.stop_current_if(|_| true).await {
+            info!(alarm_id = %alarm.id, alarm_name = %alarm.name, "Cancelled active alarm");
+        }
+    }
+
+    /// Stop the ringing alarm if `matches` accepts it.
+    ///
+    /// `Stopped` is sent under the guard that empties the slot,
+    /// `Started` under the one that fills it, so the lock orders them:
+    /// a firing that lands mid-stop never announces itself first.
+    /// Listeners match `Stopped` without the id,
+    /// so the reverse order would dismiss the new alarm while it rings.
+    /// The joins run with the guard gone: the timeout task's deadline branch takes this lock.
+    async fn stop_current_if(
+        &self,
+        matches: impl FnOnce(&CurrentRunningAlarm) -> bool,
+    ) -> Option<ActiveAlarm> {
+        let stopped = {
+            let mut slot = self.current_alarm.lock().await;
+            let stopped = slot.take_if(|current| matches(current));
+            if let Some(stopped) = &stopped {
+                self.alarm_bus.send_event(AlarmEvent::Stopped {
+                    id: stopped.alarm.id.clone(),
+                });
+            }
+            stopped
+        }?;
+
+        let alarm = stopped.alarm.clone();
+        stopped.cancel().await;
+        Some(alarm)
+    }
+
+    async fn schedule(&self, alarm_data: AlarmData) -> anyhow::Result<()> {
+        let cron = alarm_data.cron()?;
+        let sender = self.alarm_sender.clone();
+
+        let task = {
+            let sender = sender.clone();
+            let alarm_data = alarm_data.clone();
+            move || {
+                let sender = sender.clone();
+                let alarm_data = alarm_data.clone();
+                Box::pin(async move {
+                    if let Err(err) = sender.send(alarm_data.into()).await {
+                        warn!(error = %err, "Failed to trigger scheduled alarm");
+                    }
+                }) as Pin<Box<dyn Future<Output = ()> + Send>>
+            }
+        };
+
+        let schedule_id = self
+            .scheduler
+            .schedule(
+                Schedule::Cron(cron),
+                Task::Async(Box::new(task)),
+                JobConfig::new(Self::SCHEDULER_SOURCE),
+            )
+            .await?;
+
+        self.active_alarms.lock().await.insert(
+            alarm_data.id.clone(),
+            ScheduledAlarm {
+                job_id: schedule_id,
+                name: alarm_data.name.clone(),
+            },
+        );
+
+        info!(
+            alarm_id = %alarm_data.id,
+            alarm_name = %alarm_data.name,
+            alarm_time = %alarm_data.time,
+            "Alarm scheduled successfully"
+        );
+
+        self.recompute_next_alarm_time().await;
+
+        Ok(())
+    }
+
+    async fn remove(&self, id: &AlarmId) -> anyhow::Result<()> {
+        // Guard dropped first: the cancel below touches the crontab,
+        // and every firing takes this lock.
+        let scheduled = self.active_alarms.lock().await.remove(id);
+        let cancel_result = if let Some(scheduled) = scheduled {
+            self.alarm_bus.stop_alarm(id);
+
+            self.scheduler
+                .cancel(&scheduled.job_id)
+                .await
+                .map_err(|e| anyhow!("Failed to remove scheduled alarm, err: {e}"))
+        } else {
+            Ok(())
+        };
+
+        // A surviving snooze would show the removed alarm on the widget as next;
+        // its re-fire is caught by the `active_alarms` check on every firing.
+        // Runs even on a failed cancel: the alarm has already left `active_alarms`.
+        if let Some(pending) = self.pending_snoozes.lock().await.remove(id) {
+            pending.cancel.cancel();
+        }
+
+        self.recompute_next_alarm_time().await;
+        cancel_result
+    }
+
+    async fn recompute_next_alarm_time(&self) {
+        recompute_and_broadcast_next_alarm(
+            &self.scheduler,
+            Self::SCHEDULER_SOURCE,
+            &self.active_alarms,
+            &self.pending_snoozes,
+            &self.next_alarm_sender,
+        )
+        .await;
+    }
+}
+
+/// Resolve the soonest pending alarm across the scheduler
+/// and any in-flight snoozes, then broadcast it on `next_alarm_sender`.
+///
+/// Extracted from `AlarmScheduler::recompute_next_alarm_time`
+/// so the behavior is unit-testable without standing up
+/// the full controller.
+async fn recompute_and_broadcast_next_alarm(
+    scheduler: &JobScheduler,
+    scheduler_source: &str,
+    active_alarms: &Mutex<HashMap<AlarmId, ScheduledAlarm>>,
+    pending_snoozes: &Mutex<HashMap<AlarmId, PendingSnooze>>,
+    next_alarm_sender: &tokio::sync::watch::Sender<Option<NextAlarm>>,
+) {
+    // Scheduler-side lookup failures (transport error, empty list, or race window
+    // where `jobs_by_source` reports a job_id that `active_alarms` no longer holds)
+    // all collapse to "no scheduler candidate". The snooze merge below still runs,
+    // so a pending snooze is never masked by a scheduler-side miss.
+    let scheduler_next = match scheduler.jobs_by_source(scheduler_source).await {
+        Err(e) => {
+            error!(?e, "Failed to get scheduled alarms from scheduler");
+            None
+        }
+        Ok(alarms) => {
+            let next = alarms
+                .into_iter()
+                .filter_map(|alarm| alarm.next_tick.map(|t| (t, alarm.job_id)))
+                .sorted_by_key(|(t, _)| *t)
+                .next();
+            if let Some((next_tick, job_id)) = next {
+                // Linear scan over the small configured alarm set.
+                let name = active_alarms
+                    .lock()
+                    .await
+                    .values()
+                    .find(|s| s.job_id == job_id)
+                    .map(|s| s.name.clone());
+                if let Some(name) = name {
+                    Some(NextAlarm {
+                        fire_at_utc_ms: next_tick.timestamp_millis(),
+                        name,
+                    })
+                } else {
+                    warn!(
+                        ?job_id,
+                        "Scheduler reports alarm not present in active_alarms; \
+                         dropping scheduler-side candidate and broadcasting any snooze",
+                    );
+                    None
+                }
+            } else {
+                None
+            }
+        }
+    };
+
+    // Snoozes are off-scheduler;
+    // merge them in so the broadcast reflects
+    // whichever firing is actually soonest.
+    let snooze_candidates: Vec<NextAlarm> = pending_snoozes
+        .lock()
+        .await
+        .values()
+        .map(|s| NextAlarm {
+            fire_at_utc_ms: s.fire_at_utc_ms,
+            name: s.name.clone(),
+        })
+        .collect();
+    let next_alarm = pick_soonest_next_alarm(scheduler_next, snooze_candidates);
+
+    info!(next_alarm = ?next_alarm, "Recomputed next alarm time");
+    // Fired on every scheduler tick, even on no changes to the next alarm.
+    next_alarm_sender.send_if_modified(|current| {
+        if *current == next_alarm {
+            false
+        } else {
+            *current = next_alarm;
+            true
+        }
+    });
+}
+
+/// Soonest firing across scheduler-derived candidate + pending
+/// snoozes. Pure for testability; ties broken by `min_by_key` order.
+fn pick_soonest_next_alarm(
+    scheduler_next: Option<NextAlarm>,
+    pending_snoozes: Vec<NextAlarm>,
+) -> Option<NextAlarm> {
+    pending_snoozes
+        .into_iter()
+        .chain(scheduler_next)
+        .min_by_key(|n| n.fire_at_utc_ms)
+}
+
+#[derive(Debug)]
+pub(crate) enum AlarmBackend {
+    Supported(AlarmController),
+    Unsupported {
+        // Held only to keep the channel open; closing it signals shutdown.
+        next_alarm_sender: tokio::sync::watch::Sender<Option<NextAlarm>>,
+    },
+}
+
+impl AlarmBackend {
+    pub(crate) async fn init(
+        alarm_supported: bool,
+        config_handle: Arc<RwLock<ConfigHandle>>,
+        scheduler: JobScheduler,
+        sound_controller: SoundController,
+        alarm_bus: AlarmBus,
+        timezone_receiver: tokio::sync::watch::Receiver<Timezone>,
+    ) -> Self {
+        if alarm_supported {
+            Self::Supported(
+                AlarmController::init(
+                    config_handle,
+                    scheduler,
+                    sound_controller,
+                    alarm_bus,
+                    timezone_receiver,
+                )
+                .await,
+            )
+        } else {
+            let (next_alarm_sender, _) = tokio::sync::watch::channel(None);
+            Self::Unsupported { next_alarm_sender }
+        }
+    }
+
+    pub(crate) fn controller(&self) -> Option<AlarmController> {
+        match self {
+            Self::Supported(controller) => Some(controller.clone()),
+            Self::Unsupported { .. } => None,
+        }
+    }
+
+    pub(crate) fn subscribe_next_alarm(&self) -> tokio::sync::watch::Receiver<Option<NextAlarm>> {
+        match self {
+            Self::Supported(controller) => controller.subscribe_next_alarm(),
+            Self::Unsupported { next_alarm_sender } => next_alarm_sender.subscribe(),
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+pub(crate) struct AlarmController {
+    config_handle: Arc<RwLock<ConfigHandle>>,
+    scheduler: AlarmScheduler,
+}
+
+impl AlarmController {
+    pub(crate) async fn init(
+        config_handle: Arc<RwLock<ConfigHandle>>,
+        scheduler: JobScheduler,
+        sound_controller: SoundController,
+        alarm_bus: AlarmBus,
+        timezone_receiver: tokio::sync::watch::Receiver<Timezone>,
+    ) -> Self {
+        let scheduler = AlarmScheduler::init(
+            scheduler,
+            alarm_bus.clone(),
+            timezone_receiver,
+            sound_controller,
+        );
+
+        for alarm_data in config_handle
+            .clone()
+            .read()
+            .await
+            .alarms()
+            .into_iter()
+            .filter(|alarm| alarm.enabled)
+        {
+            let alarm_id = alarm_data.id.clone();
+            if let Err(err) = scheduler.schedule(alarm_data).await {
+                error!(%alarm_id, ?err, "Failed to schedule alarm job");
+            }
+        }
+
+        let controller = Self {
+            config_handle,
+            scheduler,
+        };
+
+        let self_ = controller.clone();
+
+        tokio::spawn(async move {
+            let mut rx = alarm_bus.subscribe_events();
+
+            loop {
+                let event = match rx.recv().await {
+                    Ok(event) => event,
+                    // Skipping stale events must not kill the subscriber; only
+                    // a closed bus ends it.
+                    Err(broadcast::error::RecvError::Lagged(n)) => {
+                        warn!(skipped = n, "alarm event receiver lagged");
+                        continue;
+                    }
+                    Err(broadcast::error::RecvError::Closed) => break,
+                };
+                if let AlarmEvent::Stopped { id } = event {
+                    // NOTE: Alarm that is not repeatable needs to be deactivated after it was triggered
+                    if let Some(alarm) = self_.alarms().await.iter().find(|alarm| alarm.id == id)
+                        && alarm.repeat.is_empty()
+                        && let Err(err) = self_.set_enabled(id.clone(), false).await
+                    {
+                        warn!(alarm_id = %id, error = ?err, "Failed to disable non-repeating alarm after it was triggered");
+                    }
+                }
+            }
+        });
+
+        controller
+    }
+
+    /// Subscribe to the soonest-to-fire alarm watch channel.
+    pub(crate) fn subscribe_next_alarm(&self) -> tokio::sync::watch::Receiver<Option<NextAlarm>> {
+        self.scheduler.next_alarm_sender.subscribe()
+    }
+
+    pub(crate) async fn alarms(&self) -> Vec<AlarmData> {
+        self.config_handle.read().await.alarms()
+    }
+
+    pub(crate) async fn add_alarm(&self, alarm_data: AlarmData) -> Result<(), AlarmError> {
+        let mut config = self.config_handle.write().await;
+        let mut temp_config = config.clone();
+
+        let alarm_id = alarm_data.id.clone();
+
+        if alarm_data.enabled {
+            self.scheduler
+                .schedule(alarm_data.clone())
+                .await
+                .map_err(|err| {
+                    error!(alarm_id = %alarm_id, error = ?err, "Failed to schedule alarm");
+                    AlarmError::ScheduleAlarm
+                })?;
+        }
+
+        temp_config.add_alarm(alarm_data);
+
+        if let Err(err) = temp_config.save().await {
+            error!(alarm_id = %alarm_id, error = ?err, "Failed to save alarm configuration");
+
+            _ = self
+                .scheduler
+                .remove(&alarm_id)
+                .await
+                .inspect_err(|err| error!(alarm_id = %alarm_id, error = ?err, "Failed to remove alarm from scheduler during rollback"));
+
+            return Err(AlarmError::SyncToStorage);
+        }
+        *config = temp_config;
+
+        info!(alarm_id = %alarm_id, "Alarm created successfully");
+
+        Ok(())
+    }
+
+    pub(crate) async fn set_alarm(&self, alarm_data: AlarmData) -> Result<(), AlarmError> {
+        let mut config = self.config_handle.write().await;
+        let mut temp_config = config.clone();
+
+        let alarm_id = alarm_data.id.clone();
+
+        if !config
+            .alarms()
+            .iter()
+            .any(|existing| existing.id == alarm_id)
+        {
+            warn!(alarm_id = %alarm_id, "Failed to update alarm: Alarm not found");
+            return Err(AlarmError::NotFound);
+        }
+
+        self.scheduler.remove(&alarm_id).await.map_err(|err| {
+            warn!(alarm_id = %alarm_id, error = ?err, "Failed to remove alarm from scheduler");
+            AlarmError::RemoveAlarm
+        })?;
+
+        if alarm_data.enabled {
+            self.scheduler
+                .schedule(alarm_data.clone())
+                .await
+                .map_err(|err| {
+                    warn!(alarm_id = %alarm_id, error = ?err, "Failed to schedule updated alarm");
+                    AlarmError::ScheduleAlarm
+                })?;
+        }
+
+        temp_config.set_alarm(alarm_data);
+
+        if let Err(err) = temp_config.save().await {
+            warn!(alarm_id = %alarm_id, error = ?err, "Failed to save updated alarm configuration");
+
+            _ = self
+                .scheduler
+                .remove(&alarm_id)
+                .await
+                .inspect_err(|err| warn!(alarm_id = %alarm_id, error = ?err, "Failed to remove alarm from scheduler during rollback"));
+
+            return Err(AlarmError::SyncToStorage);
+        }
+
+        *config = temp_config;
+
+        info!(alarm_id = %alarm_id, "Alarm updated successfully");
+
+        Ok(())
+    }
+
+    pub(crate) async fn remove_alarm(&self, alarm_id: AlarmId) -> Result<(), AlarmError> {
+        let mut config = self.config_handle.write().await;
+        let mut temp_config = config.clone();
+
+        if !config.alarms().iter().any(|alarm| alarm.id == alarm_id) {
+            warn!(alarm_id = %alarm_id, "Failed to remove alarm: Alarm not found");
+            return Err(AlarmError::NotFound);
+        }
+
+        self.scheduler.remove(&alarm_id).await.map_err(|err| {
+            warn!(alarm_id = %alarm_id, error = ?err, "Failed to remove alarm from scheduler");
+            AlarmError::RemoveAlarm
+        })?;
+
+        temp_config.remove_alarm(&alarm_id);
+
+        temp_config.save().await.map_err(|err| {
+            warn!(alarm_id = %alarm_id, error = ?err, "Failed to save configuration after removing alarm");
+            AlarmError::SyncToStorage
+        })?;
+
+        *config = temp_config;
+
+        info!(alarm_id = %alarm_id, "Alarm removed successfully");
+
+        Ok(())
+    }
+
+    pub(crate) async fn set_enabled(
+        &self,
+        alarm_id: AlarmId,
+        enabled: bool,
+    ) -> Result<(), AlarmError> {
+        let mut config = self.config_handle.write().await;
+        let mut temp_config = config.clone();
+
+        let mut alarm_data = config
+            .alarms()
+            .into_iter()
+            .find(|alarm| alarm.id == alarm_id)
+            .ok_or_else(|| {
+                warn!(alarm_id = %alarm_id, "Failed to set alarm enabled state: Alarm not found");
+                AlarmError::NotFound
+            })?;
+
+        alarm_data.enabled = enabled;
+
+        self.scheduler.remove(&alarm_data.id).await.map_err(|err| {
+            warn!(alarm_id = %alarm_id, error = ?err, "Failed to remove alarm from scheduler");
+            AlarmError::RemoveAlarm
+        })?;
+
+        if alarm_data.enabled {
+            self.scheduler
+                .schedule(alarm_data.clone())
+                .await
+                .map_err(|err| {
+                    warn!(alarm_id = %alarm_id, error = ?err, "Failed to schedule alarm after enabling");
+                    AlarmError::ScheduleAlarm
+                })?;
+        }
+
+        temp_config.set_alarm(alarm_data);
+
+        if let Err(err) = temp_config.save().await {
+            warn!(alarm_id = %alarm_id, error = ?err, enabled = enabled, "Failed to save alarm enabled state");
+
+            _ = self
+                .scheduler
+                .remove(&alarm_id)
+                .await
+                .inspect_err(|err| warn!(alarm_id = %alarm_id, error = ?err, "Failed to remove alarm from scheduler during rollback"));
+
+            return Err(AlarmError::SyncToStorage);
+        }
+        *config = temp_config;
+
+        if enabled {
+            info!(alarm_id = %alarm_id, "Alarm enabled successfully");
+        } else {
+            info!(alarm_id = %alarm_id, "Alarm disabled successfully");
+        }
+
+        Ok(())
+    }
+}
+
+#[derive(Error, Debug)]
+pub(crate) enum AlarmError {
+    #[error("Failed to save configuration.")]
+    SyncToStorage,
+    #[error("Alarm not found")]
+    NotFound,
+    #[error("Failed to schedule alarm")]
+    ScheduleAlarm,
+    #[error("Failed to remove alarm")]
+    RemoveAlarm,
+}
+
+#[cfg(test)]
+pub(crate) mod tests;

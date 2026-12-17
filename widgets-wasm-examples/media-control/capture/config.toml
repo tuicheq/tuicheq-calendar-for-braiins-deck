@@ -1,0 +1,9 @@
+settle_delay = 10
+
+[fixtures.bmc100-full]
+path = "fixtures/bmc100-full.jsonl.gz"
+target = "bmc100:full"
+
+[fixtures.bmc100-large]
+path = "fixtures/bmc100-large.jsonl.gz"
+target = "bmc100:large"

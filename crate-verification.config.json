@@ -1,0 +1,4 @@
+{
+  "_note": "Upstream tracking of ii-net/ii-net-drv (bos-main open/utils-rs) ended when networking was rewritten into the in-repo bmc-net crates (BOS-3938). No vendored subtrees are currently tracked.",
+  "vendored_subtrees": {}
+}

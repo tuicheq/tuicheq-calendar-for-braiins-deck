@@ -1,0 +1,89 @@
+[package]
+name = "bmc-openwrt"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+authors = ["Braiins <braiins@braiins.com>"]
+
+# Non-Rust sources read at compile time; the nix source filter keeps only
+# rust/toml/lock unless a crate opts extra files in here.
+[package.metadata.nix]
+include = [
+    "src/compositor/render/frame_diff.frag",
+    "src/compositor/render/scanout_swizzle.frag",
+    "src/assets/bmm101_empty_scene_text.png",
+    "src/assets/bmm_logo.png",
+    "src/assets/deck_logo.png",
+    "src/assets/loading_scene_text.png",
+]
+
+
+[dependencies]
+anyhow.workspace = true
+async-stream.workspace = true
+async-trait.workspace = true
+axum-extra.workspace = true
+bmc.workspace = true
+bmc-button.workspace = true
+bmc-gpio.workspace = true
+bmc-gpu-render-lock.workspace = true
+bmc-kobject.workspace = true
+bmc-led = { workspace = true, features = ["apa102_spi"] }
+bmc-log.workspace = true
+bmc-net.workspace = true
+bmc-net-drv.workspace = true
+bmc-net-types.workspace = true
+bmc-platform = { workspace = true, features = ["backlight", "linux-input"] }
+bmc-shared-time.workspace = true
+bmc-shared-utils.workspace = true
+bmc-support.workspace = true
+bmc-support-openwrt.workspace = true
+bmc-upgrade.workspace = true
+bmc-widget-protocol.workspace = true
+calloop.workspace = true
+clap.workspace = true
+deck-alarm-v1 = { workspace = true }
+deck-device-info-v1 = { workspace = true }
+deck-localization-v1 = { workspace = true }
+deck-platform-v1 = { workspace = true }
+deck-screen-edge-v1 = { workspace = true }
+deck-settings-v1 = { workspace = true }
+deck-upgrade-v1 = { workspace = true }
+deck-wifi-setup-v1 = { workspace = true }
+drm.workspace = true
+flume.workspace = true
+futures.workspace = true
+get_if_addrs.workspace = true
+gpiod.workspace = true
+iana-time-zone.workspace = true
+ii-stopwatch.workspace = true
+image = { workspace = true, features = ["png"] }
+input.workspace = true
+libc.workspace = true
+log.workspace = true
+merge-streams.workspace = true
+netlink-sys = { workspace = true, features = ["tokio_socket"] }
+pw_hash.workspace = true
+rustix.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+smithay.workspace = true
+sysfs_gpio = { workspace = true, features = ["async-tokio"] }
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+tokio-util = { workspace = true, features = ["io-util"] }
+tracing.workspace = true
+
+[dev-dependencies]
+bmc-field-schema.workspace = true
+bmc-kobject = { workspace = true, features = ["test-support"] }
+tempfile.workspace = true
+wayland-client.workspace = true
+wayland-protocols-wlr = { workspace = true, features = ["client"] }
+
+[features]
+profiling = ["ii-stopwatch/enabled", "bmc-gpu-render-lock/profiling"]
+
+[lints]
+workspace = true

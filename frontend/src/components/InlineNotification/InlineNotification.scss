@@ -1,0 +1,120 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+
+.root {
+    composes: vertical from 'styles/layout.scss';
+
+    background: var(--notif-bg) !important;
+    color: var(--notif-fg) !important;
+
+    margin-top: -0.25rem;
+    font-size: to-rem(14px);
+    line-height: to-rem(18px);
+    text-align: start;
+
+    &::before {
+        opacity: 0;
+    }
+
+    a:focus {
+        outline: 1px solid currentcolor;
+        outline-offset: 2px;
+    }
+
+    :global {
+        .cds--actionable-notification__subtitle {
+            color: inherit;
+        }
+
+        .cds--actionable-notification__close-button {
+            &:focus {
+                outline-color: var(--notif-fg) !important;
+            }
+            svg {
+                fill: $icon-inverse !important;
+            }
+        }
+
+        .cds--link {
+            color: $braiins-violet-50 !important;
+        }
+    }
+}
+
+.stretch {
+    width: 100% !important;
+    min-width: unset !important;
+    max-width: 100% !important;
+}
+
+//
+// Colors
+//
+
+@mixin theme($accent) {
+    border-inline-start: 3px solid $accent;
+
+    // carbon-components-react use `::before`
+    // to create a secondary thinner border
+    &::before {
+        border-color: $accent;
+    }
+
+    :global(.cds--inline-notification__icon) {
+        fill: $accent;
+    }
+
+    // `.cds--btn` outranks Carbon's tertiary-inverse action button, which is blue in every state
+    :global(.cds--actionable-notification__action-button.cds--btn) {
+        background-color: $button-primary;
+        border: 1px solid $button-primary;
+        color: $text-on-color;
+        padding: mini-units(1) mini-units(2) !important;
+
+        &:hover {
+            background-color: $button-primary-hover;
+            color: $text-on-color;
+        }
+
+        &:focus,
+        &:active {
+            background-color: $button-primary-active;
+            color: $text-on-color;
+        }
+    }
+}
+div.root.info {
+    @include theme($braiins-accent-violet);
+}
+div.root.warning {
+    @include theme($braiins-alert-orange);
+}
+div.root.error {
+    @include theme($braiins-alert-red);
+}
+div.root.success {
+    @include theme($braiins-alert-green);
+}
+
+.children:not(:first-child) {
+    margin-block-start: mini-units(1);
+}

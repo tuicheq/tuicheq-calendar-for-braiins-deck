@@ -1,0 +1,118 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+// Copyright (C) 2026  Braiins Forge s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+@use 'styles/var/shadows';
+
+.form {
+    composes: inline vertical from 'styles/layout.scss';
+    text-align: start;
+    inline-size: 100%;
+    gap: mini-units(3);
+}
+
+.rules {
+    composes: inline vertical from 'styles/layout.scss';
+    gap: mini-units(1);
+    text-wrap: balance;
+
+    h2 {
+        @include type-style(heading-03);
+    }
+    h3 {
+        @include type-style(heading-02);
+    }
+
+    ul {
+        list-style-type: disc;
+        list-style-position: outside;
+        margin-inline-start: mini-units(3);
+        line-height: 1.5;
+    }
+
+    p {
+        @include type-style(body-short-01);
+        max-width: 500px;
+        text-wrap: balance;
+    }
+}
+
+.configHelp {
+    composes: inline vertical from 'styles/layout.scss';
+    gap: mini-units(1);
+    color: $text-secondary;
+    text-wrap: balance;
+
+    h1,
+    h2,
+    h3 {
+        @include type-style(heading-02);
+        color: $text-primary;
+    }
+
+    p {
+        @include type-style(body-short-01);
+    }
+
+    ul {
+        list-style-type: disc;
+        list-style-position: outside;
+        margin-inline-start: mini-units(3);
+        line-height: 1.5;
+    }
+
+    code {
+        @include type-style(code-01);
+    }
+}
+
+.modal :global(.cds--modal-header) {
+    border-block-end: 1px solid $border-subtle;
+    padding-block: mini-units(2);
+}
+
+.note {
+    composes: horizontal from 'styles/layout.scss';
+    gap: mini-units(1);
+    color: $text-secondary;
+}
+
+//
+// Account
+//
+
+.withIcon {
+    composes: horizontal center from 'styles/layout.scss';
+    gap: mini-units(1);
+}
+
+.accountElement {
+    composes: horizontal center from 'styles/layout.scss';
+    gap: mini-units(2);
+}
+.accountElementName {
+    composes: withIcon;
+    color: $text-primary;
+}
+.accountElementDate {
+    composes: withIcon;
+    color: $text-secondary;
+}

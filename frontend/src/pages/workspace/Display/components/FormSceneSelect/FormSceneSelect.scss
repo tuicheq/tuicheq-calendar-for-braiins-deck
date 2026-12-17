@@ -1,0 +1,219 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+// Copyright (C) 2026  Braiins Forge s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+@use 'styles/var/transition';
+
+.dialogBody {
+    padding: 0;
+}
+
+.tab {
+    composes: horizontal center from 'styles/layout.scss';
+    gap: mini-units(1);
+}
+
+//
+// Widgets grid
+//
+
+.grid {
+    display: grid;
+    container-type: inline-size;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: mini-units(1);
+    margin: mini-units(2) mini-units(2) mini-units(3);
+}
+
+.empty {
+    padding: mini-units(4) mini-units(2);
+    text-align: center;
+    color: $text-secondary;
+}
+
+.cell {
+    --color-background: #{$layer-02};
+    --color-border: #{$layer-02};
+
+    display: flex;
+    gap: mini-units(2);
+    padding: mini-units(2);
+
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+
+    cursor: pointer;
+    appearance: none;
+    background-color: var(--color-background);
+    color: $text-primary;
+    text-align: start;
+
+    transition: all 250ms transition.$ease-in-out;
+
+    &:hover {
+        --color-background: #{$layer-accent-01};
+        --color-border: #{$border-strong};
+    }
+    &:focus {
+        --color-background: #{$layer-accent-01};
+        outline: 1px dotted $focus;
+        outline-offset: -2px;
+    }
+
+    &.skeleton {
+        min-block-size: to-rem(116px);
+        background-color: $layer-02;
+        pointer-events: none;
+    }
+
+    .icon {
+        display: flex;
+        align-items: flex-start;
+    }
+
+    .content {
+        display: flex;
+        flex-flow: column nowrap;
+        gap: mini-units(0.5);
+    }
+    .title {
+        @include type-style(heading-03);
+        // Grow (don't clip) when an optional subname wraps to a second line.
+        min-height: to-rem(22px);
+    }
+    .desc {
+        @include type-style(body-short-01);
+        text-wrap: balance;
+        color: $text-secondary;
+    }
+}
+
+//
+// Category filter pills
+//
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: mini-units(1);
+    padding: mini-units(2) mini-units(2) mini-units(3);
+}
+
+.pill {
+    @include type-style(label-01);
+
+    display: inline-flex;
+    align-items: center;
+    padding: mini-units(0.5) mini-units(2);
+
+    border: 1px solid $border-strong;
+    border-radius: to-rem(16px);
+
+    cursor: pointer;
+    appearance: none;
+    background-color: transparent;
+    color: $text-secondary;
+
+    transition: all 250ms transition.$ease-in-out;
+
+    &:hover {
+        background-color: $layer-accent-01;
+        color: $text-primary;
+    }
+    &:focus {
+        outline: 1px dotted $focus;
+        outline-offset: -2px;
+    }
+}
+
+.pillActive {
+    border-color: $interactive;
+    background-color: $layer-accent-01;
+    color: $text-primary;
+}
+
+//
+// Manifest widgets section
+//
+
+.manifestSection {
+    padding: 0 mini-units(2);
+
+    h1 {
+        @include type-style(label-01);
+        color: $text-secondary;
+    }
+
+    .grid {
+        margin: mini-units(1) 0 mini-units(3);
+    }
+}
+
+//
+// Remote tab
+//
+
+.remoteSection {
+    composes: vertical from 'styles/layout.scss';
+    gap: mini-units(4);
+    padding: 0 mini-units(2) mini-units(3);
+}
+
+.remoteInstall {
+    .remoteIntro {
+        p {
+            @include type-style(body-short-02);
+            color: $text-secondary;
+        }
+    }
+
+    .remoteInputBox {
+        display: flex;
+        align-items: start;
+        gap: mini-units(2);
+
+        margin-top: mini-units(2);
+        padding: mini-units(2);
+        background-color: $layer-02;
+
+        label {
+            font-weight: bold;
+        }
+
+        // Because the input sibling can have errors, we have to align to top
+        // and offset the button from there, as otherwise it would be misaligned
+        // with the input when error text is present.
+        button {
+            margin-block-start: mini-units(3);
+        }
+    }
+}
+
+.remoteRecent {
+    h1 {
+        @include type-style(label-01);
+        color: $text-secondary;
+    }
+
+    .grid {
+        margin: mini-units(2) 0 0;
+    }
+}

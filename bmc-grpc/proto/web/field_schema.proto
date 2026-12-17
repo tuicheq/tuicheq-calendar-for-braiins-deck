@@ -1,0 +1,215 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+// Copyright (C) 2026  Braiins Forge s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+syntax = "proto3";
+
+package braiins.bmc.web;
+
+import "google/protobuf/empty.proto";
+
+// Shared schema-driven form field vocabulary — the wire mirror of the Rust `bmc-field-schema` crate.
+// Reused by every schema that wants the same declarative form rendering: widget manifest params and
+// credential-type fields.
+
+// is_optional and per-variant default_value combine to express the four
+// possible param states:
+//
+//   is_optional=false + default_value present: required field with default
+//   is_optional=false + default_value absent:  manifest rejected at load, except an array, which defaults to the empty list
+//   is_optional=true  + default_value present: optional, default-on-add
+//   is_optional=true  + default_value absent:  optional, null-on-add
+//
+// On the wire FieldValue.null_value is only legal for is_optional=true.
+message ManifestParamDefinition {
+  string key = 1;
+  string name = 2;
+  optional string description = 3;
+  bool is_optional = 4;
+  oneof kind {
+    ParamString param_string = 5;
+    ParamDouble param_double = 6;
+    ParamInteger param_integer = 7;
+    ParamBoolean param_boolean = 8;
+    ParamTimezone param_timezone = 9;
+    ParamArray param_array = 10;
+    ParamFile param_file = 11;
+  }
+}
+
+// Never optional: min_items = 0 allows an empty list.
+message ParamArray {
+  ArrayItemKind items = 1;
+  uint32 min_items = 2;
+  uint32 max_items = 3;
+  repeated FieldValue default_value = 4;
+  // Unset: repeats are allowed.
+  oneof unique_items {
+    // No item may equal an earlier one;
+    // object items compare every field.
+    google.protobuf.Empty whole = 5;
+    // No object row may match an earlier one on all of these fields.
+    UniqueKeys by = 6;
+  }
+}
+
+message UniqueKeys {
+  repeated string keys = 1;
+}
+
+// A newly added item starts at the item kind's default_value.
+message ArrayItemKind {
+  oneof kind {
+    ParamString param_string = 1;
+    ParamDouble param_double = 2;
+    ParamInteger param_integer = 3;
+    ParamBoolean param_boolean = 4;
+    ParamTimezone param_timezone = 5;
+    ParamObject param_object = 6;
+    ParamFile param_file = 7;
+  }
+}
+
+message ParamObject {
+  repeated ObjectFieldDefinition fields = 1;
+}
+
+// A ManifestParamDefinition narrowed to scalar kinds, so objects never nest.
+message ObjectFieldDefinition {
+  string key = 1;
+  string name = 2;
+  optional string description = 3;
+  bool is_optional = 4;
+  oneof kind {
+    ParamString param_string = 5;
+    ParamDouble param_double = 6;
+    ParamInteger param_integer = 7;
+    ParamBoolean param_boolean = 8;
+    ParamTimezone param_timezone = 9;
+    ParamFile param_file = 10;
+  }
+}
+
+message ParamString {
+  optional StringFormat format = 1;
+  repeated StringOption enum_values = 2;
+  optional string default_value = 3;
+  optional string placeholder = 4;
+  optional EnumControl enum_control = 5;
+  // Counted in characters (Unicode code points).
+  optional uint32 min_length = 6;
+  optional uint32 max_length = 7;
+}
+
+enum EnumControl {
+  ENUM_CONTROL_UNSPECIFIED = 0;
+  ENUM_CONTROL_DROPDOWN = 1;
+  ENUM_CONTROL_RADIO = 2;
+}
+
+message StringOption {
+  string value = 1;
+  string label = 2;
+}
+
+enum StringFormat {
+  STRING_FORMAT_UNSPECIFIED = 0;
+  STRING_FORMAT_DATE = 1;
+  STRING_FORMAT_TIME = 2;
+  STRING_FORMAT_EMAIL = 3;
+  STRING_FORMAT_URI = 4;
+  STRING_FORMAT_PASSWORD = 5;
+}
+
+message ParamDouble {
+  optional double min = 1;
+  optional double max = 2;
+  optional double step = 3;
+  repeated DoubleOption enum_values = 4;
+  optional double default_value = 5;
+  optional string placeholder = 6;
+  optional EnumControl enum_control = 7;
+  // What the number counts, such as "%".
+  optional string unit = 8;
+}
+
+message DoubleOption {
+  double value = 1;
+  string label = 2;
+}
+
+message ParamInteger {
+  optional int32 min = 1;
+  optional int32 max = 2;
+  optional int32 step = 3;
+  repeated IntegerOption enum_values = 4;
+  optional int32 default_value = 5;
+  optional string placeholder = 6;
+  optional EnumControl enum_control = 7;
+  // What the number counts, such as "s".
+  optional string unit = 8;
+}
+
+message IntegerOption {
+  int32 value = 1;
+  string label = 2;
+}
+
+message ParamBoolean {
+  optional bool default_value = 1;
+}
+
+message ParamTimezone {
+  optional string default_value = 1;
+  optional string placeholder = 2;
+}
+
+// A file the operator uploads. Its value is a string FieldValue:
+// the SHA-256 of the picked file in 64 lowercase hex digits.
+// It names the stored upload, a re-encode, and is no checksum of its bytes.
+message ParamFile {
+  FileFormat format = 1;
+}
+
+enum FileFormat {
+  FILE_FORMAT_UNSPECIFIED = 0;
+  FILE_FORMAT_IMAGE = 1;
+}
+
+// A value for a field declared by a ManifestParamDefinition.
+message FieldValue {
+  oneof kind {
+    google.protobuf.Empty null_value = 1;
+    bool boolean_value = 2;
+    int32 integer_value = 3;
+    double double_value = 4;
+    string string_value = 5;
+    FieldValueList list_value = 6;
+    FieldValues object_value = 7;
+  }
+}
+
+message FieldValueList {
+  repeated FieldValue items = 1;
+}
+
+message FieldValues {
+  map<string, FieldValue> fields = 1;
+}

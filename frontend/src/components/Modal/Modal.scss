@@ -1,0 +1,84 @@
+// Copyright (C) 2025  Braiins Systems s.r.o.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Braiins Systems s.r.o. and Braiins Forge s.r.o. each reserve the right
+// to grant any party a license to this program, or any part thereof,
+// under any terms, and such a grant shall be considered distinct from
+// the grant above.
+
+@use 'styles/carbon' as *;
+
+.hideCloseButton :global(.cds--modal-close) {
+    display: none !important;
+}
+.cancelContentPadding :global(.cds--modal-content) {
+    padding: 0 !important;
+}
+
+.inlineModal {
+    position: relative !important;
+    inset: unset !important;
+    inline-size: auto !important;
+    block-size: auto !important;
+    padding: mini-units(2) !important;
+
+    :global(.cds--modal-container) {
+        position: relative !important;
+        transform: none !important;
+        max-height: none !important;
+        inline-size: auto !important;
+        block-size: auto !important;
+    }
+}
+
+.cancelBodyOverflowShadow :global(.cds--modal-scroll-content) {
+    // Carbon now adds some kind of overflow-shadow mask
+    // to the modal mody, but we don't want that here.
+    mask-image: none !important;
+    outline: none !important;
+}
+
+.root :global {
+    // Carbon outlines the focused modal content, but we don't want that here.
+    .cds--modal-content {
+        outline: none !important;
+    }
+
+    // Patch for the modal footer buttons.
+    // The goal is to make them darker in dark theme for the text to be more readable.
+    .cds--modal-footer.cds--btn-set {
+        .cds--btn {
+            align-items: center;
+            box-shadow: none;
+        }
+
+        .cds--btn[disabled] {
+            border-color: $layer-accent-01 !important;
+            background: $layer-accent-01 !important;
+            color: $text-secondary !important;
+
+            // Patch for the "InlineLoading" component in the footer button.
+            // The goal is to remove the background circle & to force color inheritance on the description text.
+            .cds--loading__background {
+                fill: none !important;
+                stroke: none !important;
+            }
+
+            .cds--inline-loading__text {
+                color: inherit !important;
+            }
+        }
+    }
+}

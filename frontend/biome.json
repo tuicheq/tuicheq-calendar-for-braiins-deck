@@ -1,0 +1,188 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.6/schema.json",
+
+    "files": {
+        "includes": [
+            "**",
+            "!**/@data",
+            "!**/lang/*.json",
+            "!**/package.json",
+            "!**/pnpm-workspace.yaml",
+            "!**/*.md",
+            "!**/.vscode",
+            "!**/.claude",
+            "!**/result",
+            "!src/proto/gen"
+        ]
+    },
+
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "preset": "recommended",
+
+            "correctness": {
+                "noChildrenProp": "off",
+                "noInnerDeclarations": "warn",
+                "noUndeclaredVariables": "off",
+                "noUnreachableSuper": "off",
+                "noUnusedVariables": { "level": "info", "options": { "ignoreRestSiblings": true } },
+                "noVoidTypeReturn": "off",
+                "useExhaustiveDependencies": "warn",
+                "useUniqueElementIds": "off",
+                "noNestedComponentDefinitions": "off"
+            },
+
+            "suspicious": {
+                "noArrayIndexKey": "off",
+                "noAssignInExpressions": "off",
+                "noConfusingVoidType": "off",
+                "noEmptyInterface": "off",
+                "noExplicitAny": "off",
+                "noIrregularWhitespace": "warn",
+                "noShadowRestrictedNames": "off"
+            },
+
+            "style": {
+                "noInferrableTypes": "off",
+                "noNonNullAssertion": "warn",
+                "noParameterAssign": "warn",
+                "noRestrictedImports": {
+                    "level": "error",
+                    "options": {
+                        "paths": {
+                            "@carbon/react": {
+                                "message": "`@/components` has its own component by this name; import that one, or say in a `biome-ignore` why Carbon's is wanted here.",
+                                "importNames": [
+                                    "Button",
+                                    "Checkbox",
+                                    "ComboBox",
+                                    "CopyButton",
+                                    "DataTable",
+                                    "DataTableSkeleton",
+                                    "Dropdown",
+                                    "FileUploader",
+                                    "InlineLoading",
+                                    "InlineNotification",
+                                    "Link",
+                                    "Loading",
+                                    "Modal",
+                                    "NumberInput",
+                                    "OverflowMenu",
+                                    "PasswordInput",
+                                    "ProgressStep",
+                                    "Slider",
+                                    "Tabs",
+                                    "Toggle",
+                                    "Tooltip"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "noUnusedTemplateLiteral": "error",
+                "noUselessElse": "off",
+                "useAsConstAssertion": "error",
+                "useBlockStatements": "off",
+                "useDefaultParameterLast": "off",
+                "useEnumInitializers": "error",
+                "useExponentiationOperator": "warn",
+                "useFragmentSyntax": "off",
+                "useNumberNamespace": "error",
+                "useSelfClosingElements": "error",
+                "useSingleVarDeclarator": "error",
+                "useTrimStartEnd": "warn"
+            },
+
+            "a11y": {
+                "noAccessKey": "error",
+                "noLabelWithoutControl": "off",
+                "noStaticElementInteractions": "off",
+                "noSvgWithoutTitle": "off",
+                "useAnchorContent": "off",
+                "useKeyWithClickEvents": "warn",
+                "useSemanticElements": "off",
+                "useValidAnchor": "off"
+            },
+
+            "complexity": {
+                "noForEach": "off",
+                "noUselessFragments": "off",
+                "noUselessLoneBlockStatements": "off",
+                "noUselessSwitchCase": "off",
+                "useSimplifiedLogicExpression": "off"
+            },
+
+            "performance": {
+                "noAccumulatingSpread": "off",
+                "noDelete": "off"
+            },
+
+            "nursery": {
+                "noFloatingPromises": "error"
+            }
+        }
+    },
+
+    "formatter": {
+        "enabled": true,
+        "useEditorconfig": true,
+        "formatWithErrors": false,
+        "attributePosition": "auto",
+        "includes": ["**", "!**/package.json"],
+        "lineWidth": 120,
+        "indentWidth": 4,
+        "indentStyle": "space"
+    },
+
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single",
+            "quoteProperties": "asNeeded",
+            "trailingCommas": "all",
+            "semicolons": "always",
+            "arrowParentheses": "asNeeded",
+            "jsxQuoteStyle": "double",
+            "bracketSpacing": true
+        }
+    },
+
+    "assist": {
+        "enabled": true,
+        "actions": {
+            "preset": "recommended",
+            "source": { "organizeImports": "off" }
+        }
+    },
+
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true,
+        "defaultBranch": "master"
+    },
+
+    "json": {
+        "formatter": { "enabled": true },
+        "parser": {
+            "allowComments": true,
+            "allowTrailingCommas": true
+        },
+        "linter": { "enabled": false }
+    },
+
+    "css": {
+        "formatter": { "enabled": false },
+        "linter": { "enabled": false }
+    },
+
+    "graphql": {
+        "formatter": {
+            "enabled": true,
+            "bracketSpacing": true
+        },
+        "linter": {
+            "enabled": true
+        }
+    }
+}

@@ -1,0 +1,117 @@
+[package]
+name = "bmc"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+authors = ["Braiins <braiins@braiins.com>"]
+
+# Non-Rust fixtures read by this crate's own tests.
+[package.metadata.nix]
+include = [
+    "../assets/intl/pseudo/**",
+    "tests/fixtures/active_widget_limit_v0.json",
+    "tests/fixtures/legacy_config_sample.json",
+    # Globbed, not listed: the golden suite discovers its cases by reading
+    # this directory, so a case whose files the filter dropped would be
+    # silently untested rather than failing the build.
+    "tests/fixtures/migration/*.json",
+]
+
+[features]
+manifest-tests = []
+
+[[bin]]
+name = "bmc-migrate-config"
+path = "src/bin/migrate_config.rs"
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+axum.workspace = true
+axum-extra = { workspace = true, features = [
+    "cookie",
+    "form",
+    "multipart",
+    "typed-header",
+] }
+base64.workspace = true
+bmc-audio.workspace = true
+bmc-button.workspace = true
+bmc-field-schema.workspace = true
+bmc-grpc = { workspace = true, features = ["server"] }
+bmc-intl.workspace = true
+bmc-ipc.workspace = true
+bmc-led = { workspace = true, features = ["driver"] }
+bmc-log.workspace = true
+bmc-net.workspace = true
+bmc-net-types.workspace = true
+bmc-nix.workspace = true
+bmc-platform = { workspace = true, features = ["backlight"] }
+bmc-scheduler.workspace = true
+bmc-shared-time.workspace = true
+bmc-shared-utils.workspace = true
+bmc-upgrade = { workspace = true, features = ["disk-check"] }
+bmc-upgrade-types.workspace = true
+bmc-widget.workspace = true
+bmc-widget-manifest.workspace = true
+bmc-widget-protocol.workspace = true
+buffa.workspace = true
+buffa-types.workspace = true
+chrono = { workspace = true }
+chrono-tz.workspace = true
+connectrpc.workspace = true
+eventsource-stream.workspace = true
+futures.workspace = true
+http.workspace = true
+humantime-serde.workspace = true
+hyper = { workspace = true, features = ["client", "http1"] }
+hyper-util.workspace = true
+image.workspace = true
+indexmap.workspace = true
+itertools.workspace = true
+libc.workspace = true
+mime_guess.workspace = true
+rand.workspace = true
+reqwest = { workspace = true, features = ["stream"] }
+semver.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+strum.workspace = true
+tap.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["full"] }
+tokio-stream = { workspace = true, features = ["time"] }
+tokio-util = { workspace = true, features = ["full"] }
+tower = { workspace = true, features = ["steer"] }
+tower-cookies.workspace = true
+tower-http = { workspace = true, features = [
+    "compression-br",
+    "compression-deflate",
+    "compression-gzip",
+    "compression-zstd",
+    "normalize-path",
+] }
+tracing.workspace = true
+# Used by the `bmc-migrate-config` bin to surface the migration's
+# per-widget `warn!` output; also by the widget-capture test harness.
+tracing-subscriber = { workspace = true, features = ["env-filter"] }
+url.workspace = true
+uuid.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+nix = { workspace = true, features = ["time"] }
+
+[dev-dependencies]
+async-stream.workspace = true
+bmc-field-schema = { workspace = true, features = ["test-support"] }
+bmc-grpc = { workspace = true, features = ["client"] }
+bmc-intl-pseudo.workspace = true
+bmc-upgrade = { workspace = true, features = ["test-support"] }
+bytes.workspace = true
+indoc.workspace = true
+proptest.workspace = true
+similar-asserts.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true
