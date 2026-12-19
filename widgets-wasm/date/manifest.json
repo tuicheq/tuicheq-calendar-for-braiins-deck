@@ -1,7 +1,7 @@
 {
   "$schema": "../../bmc-widget-manifest/manifest.schema.json",
   "uid": "d10f14bc-4f39-415c-831d-bea567ff05e6",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "Tuicheq calendar for Braiins Deck",
   "description": "Today's month and day, filling the widget face.",
   "author": {
